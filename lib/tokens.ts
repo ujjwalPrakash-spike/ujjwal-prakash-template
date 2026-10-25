@@ -8,6 +8,7 @@ export const NAV_HEIGHT_MOBILE = 56;
 export const NAV_HEIGHT_MOBILE_SCROLLED = 52;
 export const NAV_INSET = "clamp(20px, 5vw, 80px)";
 export const HEADER_STACK_HEIGHT = 120;
+export const STICKY_OFFSET_MERCH = 128; // 56px scrolled nav + 48px filter bar + 24px gap
 export const ACCENT_BLUE = "#93c5fd";
 
 export const TOKENS = {
@@ -19,6 +20,7 @@ export const TOKENS = {
   scrollMarginTop: "120px",
   headerHeight: NAV_HEIGHT,
   headerHeightScrolled: NAV_HEIGHT_SCROLLED,
+  stickyOffsetMerch: STICKY_OFFSET_MERCH,
   indexHeight: 56,
   ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
   durationLine: 1.1,
