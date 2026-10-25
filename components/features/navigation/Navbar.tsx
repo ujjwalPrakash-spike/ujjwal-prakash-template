@@ -32,31 +32,34 @@ export function Navbar({
   transparent = false,
 }: NavbarProps) {
   void tone;
-  void variant;
   void stickyScrolled;
+  void transparent;
 
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
-  const isScrolled = useScrolled(24, true);
+  const isBar = variant === "bar";
+  const isScrolled = useScrolled(24, isBar);
   const shouldReduceMotion = useReducedMotion();
 
-  const isSolid = !transparent || isScrolled;
+  // On the main hero (variant="default"): transparent background, relative positioning
+  // On other pages (variant="bar"): solid black bg-neutral-950, fixed positioning
+  const headerClass = isBar
+    ? `fixed top-0 left-0 right-0 w-full z-[110] bg-neutral-950 border-b border-white/10 transition-all ${
+        isScrolled ? "h-14" : "h-16"
+      }`
+    : "relative w-full z-50 bg-transparent border-b border-transparent py-2 sm:py-3";
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-[110] transition-all duration-300 ${
-          isSolid
-            ? "bg-neutral-950/90 backdrop-blur-md border-b border-white/10"
-            : "bg-transparent border-b border-transparent"
-        } ${isScrolled ? "h-14" : "h-16"}`}
+        className={headerClass}
         style={{
           transitionDuration: shouldReduceMotion ? "0ms" : "250ms",
         }}
       >
         <div
           className="grid grid-cols-3 items-center w-full max-w-[1920px] mx-auto h-full"
-          style={{ paddingInline: NAV_INSET }}
+          style={{ paddingInline: isBar ? NAV_INSET : undefined }}
         >
           {/* Left Column: Social Icons */}
           <div className="flex items-center gap-3 sm:gap-4 justify-start">
@@ -80,7 +83,7 @@ export function Navbar({
           {/* Center Column: Logo Badge */}
           <div className="flex items-center justify-center">
             <LogoBadge
-              size={isScrolled ? "bar-scrolled" : "bar"}
+              size={isBar && isScrolled ? "bar-scrolled" : "bar"}
               onClick={() => {
                 if (isMenuOpen) setIsMenuOpen(false);
               }}
