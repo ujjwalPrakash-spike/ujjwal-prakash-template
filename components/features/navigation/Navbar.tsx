@@ -62,7 +62,7 @@ export function Navbar({
           style={{ paddingInline: isBar ? NAV_INSET : undefined }}
         >
           {/* Left Column: Social Icons */}
-          <div className="flex items-center gap-3 sm:gap-4 justify-start">
+          <div className="flex items-center gap-4 sm:gap-5 justify-start">
             {NAVBAR_SOCIALS.map((social) => {
               const Icon = social.icon;
               return (
@@ -72,9 +72,9 @@ export function Navbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="text-white/70 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded p-1"
+                  className="text-white/80 hover:text-white transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded p-1 hover:scale-110"
                 >
-                  <Icon size={18} stroke={1.5} />
+                  <Icon size={24} stroke={1.75} />
                 </a>
               );
             })}
