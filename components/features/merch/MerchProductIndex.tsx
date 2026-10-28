@@ -335,7 +335,7 @@ export function MerchProductIndex({
                 <div
                   role="tablist"
                   aria-label="Product image thumbnails"
-                  className="flex items-center gap-2 pt-3 shrink-0 overflow-x-auto no-scrollbar"
+                  className="flex items-center gap-2.5 py-1.5 shrink-0 overflow-x-auto no-scrollbar"
                 >
                   {activeProductImages.slice(0, 5).map((img, i) => {
                     const isSelected = i === activeImageIndex;
@@ -349,29 +349,25 @@ export function MerchProductIndex({
                         onClick={() => setActiveImageIndex(i)}
                         onMouseEnter={() => setActiveImageIndex(i)}
                         onFocus={() => setActiveImageIndex(i)}
-                        style={{ borderRadius: TOKENS.radiusPortrait }}
-                        className={`relative w-14 h-14 bg-white/5 shrink-0 overflow-hidden p-1.5 flex items-center justify-center cursor-pointer transition-all outline-none ${
+                        className={`relative w-14 h-14 rounded-full shrink-0 p-1 flex items-center justify-center cursor-pointer transition-all outline-none ${
                           isSelected
-                            ? "ring-1 ring-[#93c5fd] bg-white/10"
-                            : "opacity-60 hover:opacity-100"
+                            ? "ring-2 ring-[#93c5fd] ring-offset-2 ring-offset-neutral-950 bg-white/10"
+                            : "bg-white/5 opacity-60 hover:opacity-100"
                         }`}
                       >
-                        {img.src ? (
-                          <div className="relative w-full h-full">
+                        <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-white/10">
+                          {img.src ? (
                             <Image
                               src={img.src}
                               alt={img.alt}
                               fill
                               sizes="56px"
-                              className="object-contain select-none pointer-events-none"
+                              className="object-contain select-none pointer-events-none p-1"
                             />
-                          </div>
-                        ) : (
-                          <div
-                            style={{ aspectRatio: `${img.width} / ${img.height}` }}
-                            className="w-full h-full bg-white/10 rounded"
-                          />
-                        )}
+                          ) : (
+                            <div className="w-full h-full rounded-full bg-white/10" />
+                          )}
+                        </div>
                       </button>
                     );
                   })}
