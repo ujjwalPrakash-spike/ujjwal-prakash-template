@@ -10,12 +10,21 @@ export interface ProductSpec {
   value: string;
 }
 
+export interface ProductImage {
+  src?: string;
+  width: number;
+  height: number;
+  alt: string;
+  color?: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
   name: string;
   price: number;
   category: "apparel" | "gear" | "limited";
+  images: ProductImage[];
   image?: string;
   hoverImage?: string;
   colors?: ProductColor[];

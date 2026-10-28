@@ -1,4 +1,4 @@
-// Streamlined sticky filter bar with category tabs, search, and dynamic navbar offset.
+// Streamlined sticky filter bar with category tabs, view toggle (List | Grid), search, and dynamic navbar offset.
 "use client";
 
 import React from "react";
@@ -8,6 +8,7 @@ import { TOKENS } from "@/lib/tokens";
 
 export type CategoryFilter = "all" | "apparel" | "gear" | "limited";
 export type SortOption = "featured" | "price-asc" | "price-desc";
+export type ViewMode = "list" | "grid";
 
 interface CategoryCount {
   id: CategoryFilter;
@@ -24,6 +25,8 @@ interface MerchFilterBarProps {
   activeSort: SortOption;
   onSortChange: (sort: SortOption) => void;
   resultCount: number;
+  viewMode: ViewMode;
+  onViewModeChange: (mode: ViewMode) => void;
 }
 
 export function MerchFilterBar({
@@ -35,6 +38,8 @@ export function MerchFilterBar({
   activeSort,
   onSortChange,
   resultCount,
+  viewMode,
+  onViewModeChange,
 }: MerchFilterBarProps) {
   const isScrolled = useScrolled(24);
 
@@ -79,26 +84,59 @@ export function MerchFilterBar({
           })}
         </nav>
 
-        {/* Right Controls: Sort & Search */}
-        <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto">
+        {/* Right Controls: View Toggle (List | Grid), Sort & Search */}
+        <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
+          {/* View Toggle (List | Grid) */}
+          <div
+            role="group"
+            aria-label="Catalogue view options"
+            className="flex items-center gap-1 bg-white/5 border border-white/15 rounded-full px-2 py-1 text-[12px] font-mono text-white/70 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => onViewModeChange("list")}
+              aria-pressed={viewMode === "list"}
+              className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
+                viewMode === "list"
+                  ? "bg-white/15 text-white font-medium"
+                  : "text-white/50 hover:text-white"
+              }`}
+            >
+              List
+            </button>
+            <span className="text-white/20 select-none">|</span>
+            <button
+              type="button"
+              onClick={() => onViewModeChange("grid")}
+              aria-pressed={viewMode === "grid"}
+              className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
+                viewMode === "grid"
+                  ? "bg-white/15 text-white font-medium"
+                  : "text-white/50 hover:text-white"
+              }`}
+            >
+              Grid
+            </button>
+          </div>
+
           {/* Sort Select */}
           <select
             value={activeSort}
             onChange={(e) => onSortChange(e.target.value as SortOption)}
             aria-label="Sort objects"
-            className="h-10 px-3 bg-white/5 border border-white/15 rounded-full text-[12px] font-mono text-white/80 outline-none focus:ring-1 focus:ring-[#93c5fd] cursor-pointer shrink-0"
+            className="h-9 px-3 bg-white/5 border border-white/15 rounded-full text-[12px] font-mono text-white/80 outline-none focus:ring-1 focus:ring-[#93c5fd] cursor-pointer shrink-0"
           >
-            <option value="featured" className="bg-neutral-900 text-white">Sort: Featured</option>
+            <option value="featured" className="bg-neutral-900 text-white">Featured</option>
             <option value="price-asc" className="bg-neutral-900 text-white">Price: Low to High</option>
             <option value="price-desc" className="bg-neutral-900 text-white">Price: High to Low</option>
           </select>
 
           {/* Search Input */}
-          <div className="flex-1 md:w-56 lg:w-64">
+          <div className="flex-1 md:w-52 lg:w-60">
             <SearchInput
               value={searchQuery}
               onChange={onSearchChange}
-              placeholder="Search products or specs..."
+              placeholder="Search products..."
               label="Search products"
               tone="dark"
               resultCount={resultCount}

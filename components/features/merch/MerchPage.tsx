@@ -1,11 +1,11 @@
-// Master client component managing catalogue state, URL synchronization, and drawer overlays.
+// Master client component managing catalogue state, URL synchronization, view mode (List|Grid), and drawer overlays.
 "use client";
 
 import React, { useState, useMemo, useCallback } from "react";
 import type { Product } from "@/lib/merch/types";
 import { PRODUCTS } from "@/lib/merch/data";
 import { MerchHero } from "./MerchHero";
-import { MerchFilterBar, type CategoryFilter, type SortOption } from "./MerchFilterBar";
+import { MerchFilterBar, type CategoryFilter, type SortOption, type ViewMode } from "./MerchFilterBar";
 import { MerchProductIndex } from "./MerchProductIndex";
 import { MerchQuickView } from "./MerchQuickView";
 import { MerchFeatured } from "./MerchFeatured";
@@ -13,20 +13,36 @@ import { MerchDetailsStrip } from "./MerchDetailsStrip";
 import { MerchClosing } from "./MerchClosing";
 
 export function MerchPage() {
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    if (typeof window === "undefined") return "list";
+    const urlView = new URLSearchParams(window.location.search).get("view");
+    if (urlView === "list" || urlView === "grid") return urlView;
+    try {
+      const saved = localStorage.getItem("merch-view-mode");
+      if (saved === "list" || saved === "grid") return saved;
+    } catch {
+      // Ignore localStorage read errors
+    }
+    return "list";
+  });
+
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>(() => {
     if (typeof window === "undefined") return "all";
     const cat = new URLSearchParams(window.location.search).get("category");
     return cat === "apparel" || cat === "gear" || cat === "limited" ? cat : "all";
   });
+
   const [searchQuery, setSearchQuery] = useState(() => {
     if (typeof window === "undefined") return "";
     return new URLSearchParams(window.location.search).get("q") || "";
   });
+
   const [activeSort, setActiveSort] = useState<SortOption>(() => {
     if (typeof window === "undefined") return "featured";
     const sort = new URLSearchParams(window.location.search).get("sort");
     return sort === "price-asc" || sort === "price-desc" || sort === "featured" ? sort : "featured";
   });
+
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(() => {
     if (typeof window === "undefined") return null;
     const slug = new URLSearchParams(window.location.search).get("product");
@@ -35,12 +51,13 @@ export function MerchPage() {
 
   // Sync state to URL via history.replaceState
   const syncUrl = useCallback(
-    (cat: CategoryFilter, sort: SortOption, q: string, slug?: string) => {
+    (cat: CategoryFilter, sort: SortOption, q: string, vMode: ViewMode, slug?: string) => {
       if (typeof window === "undefined") return;
       const params = new URLSearchParams();
       if (cat !== "all") params.set("category", cat);
       if (sort !== "featured") params.set("sort", sort);
       if (q.trim()) params.set("q", q.trim());
+      if (vMode !== "list") params.set("view", vMode);
       if (slug) params.set("product", slug);
 
       const queryStr = params.toString();
@@ -50,29 +67,39 @@ export function MerchPage() {
     []
   );
 
+  const handleViewModeChange = (mode: ViewMode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem("merch-view-mode", mode);
+    } catch {
+      // Ignore localStorage write errors
+    }
+    syncUrl(activeCategory, activeSort, searchQuery, mode, quickViewProduct?.slug);
+  };
+
   const handleCategoryChange = (cat: CategoryFilter) => {
     setActiveCategory(cat);
-    syncUrl(cat, activeSort, searchQuery, quickViewProduct?.slug);
+    syncUrl(cat, activeSort, searchQuery, viewMode, quickViewProduct?.slug);
   };
 
   const handleSearchChange = (q: string) => {
     setSearchQuery(q);
-    syncUrl(activeCategory, activeSort, q, quickViewProduct?.slug);
+    syncUrl(activeCategory, activeSort, q, viewMode, quickViewProduct?.slug);
   };
 
   const handleSortChange = (sort: SortOption) => {
     setActiveSort(sort);
-    syncUrl(activeCategory, sort, searchQuery, quickViewProduct?.slug);
+    syncUrl(activeCategory, sort, searchQuery, viewMode, quickViewProduct?.slug);
   };
 
   const handleOpenQuickView = (product: Product) => {
     setQuickViewProduct(product);
-    syncUrl(activeCategory, activeSort, searchQuery, product.slug);
+    syncUrl(activeCategory, activeSort, searchQuery, viewMode, product.slug);
   };
 
   const handleCloseQuickView = () => {
     setQuickViewProduct(null);
-    syncUrl(activeCategory, activeSort, searchQuery);
+    syncUrl(activeCategory, activeSort, searchQuery, viewMode);
   };
 
   // Filter and sort products
@@ -148,7 +175,7 @@ export function MerchPage() {
       {/* 01. Hero */}
       <MerchHero />
 
-      {/* 02. Sticky Filter Bar */}
+      {/* 02. Sticky Filter Bar with View Mode Toggle */}
       <MerchFilterBar
         categories={categoriesList}
         activeCategory={activeCategory}
@@ -158,17 +185,20 @@ export function MerchPage() {
         activeSort={activeSort}
         onSortChange={handleSortChange}
         resultCount={filteredProducts.length}
+        viewMode={viewMode}
+        onViewModeChange={handleViewModeChange}
       />
 
-      {/* 03. Product Index */}
+      {/* 03. Product Index (List or Grid) */}
       <MerchProductIndex
         products={filteredProducts}
+        viewMode={viewMode}
         onSelectProduct={handleOpenQuickView}
         onClearFilters={() => {
           setActiveCategory("all");
           setSearchQuery("");
           setActiveSort("featured");
-          syncUrl("all", "featured", "");
+          syncUrl("all", "featured", "", viewMode);
         }}
       />
 
