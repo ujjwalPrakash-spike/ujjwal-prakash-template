@@ -7,6 +7,6 @@ export const SITE_METADATA = {
 } as const;
 
 export const HERO_CONFIG = {
-  videoUrl: "/template/backgroundhero.mp4",
-  posterUrl: "/template/backgroundhero-poster.jpg",
+  videoUrl: "/videos/hero-rexy.mp4",
+  posterUrl: "/videos/hero-rexy-poster.jpg",
 } as const;
