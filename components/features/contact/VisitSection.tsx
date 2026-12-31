@@ -28,7 +28,7 @@ export function VisitSection() {
           {/* Left Column: Address and hours in large type */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div className="space-y-6">
-              <span className="block font-mono text-[12px] uppercase tracking-[0.16em] text-[#93c5fd]">
+              <span className="block font-mono text-[12px] uppercase tracking-[0.16em] text-accent-signal">
                 {visitSection.title}
               </span>
 
@@ -50,7 +50,7 @@ export function VisitSection() {
                 href={address.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[16px] text-[#93c5fd] hover:text-white transition-colors underline underline-offset-8 decoration-[#93c5fd]/40 hover:decoration-white font-mono"
+                className="inline-flex items-center gap-2 text-[16px] text-accent-signal hover:text-white transition-colors underline underline-offset-8 decoration-accent-signal/40 hover:decoration-white font-mono"
               >
                 <span>{address.mapLabel}</span>
                 <span aria-hidden="true">&rarr;</span>

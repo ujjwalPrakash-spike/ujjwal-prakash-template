@@ -1,6 +1,6 @@
 "use client";
 
-// Accessible accordion component for 9 academic programmes.
+// Accessible accordion displaying the engineering principles.
 
 import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -44,7 +44,7 @@ export function ProgrammeAccordion({
                 aria-controls={`acc-panel-${prog.id}`}
                 onClick={() => toggle(prog.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className="w-full py-6 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left group focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-4 rounded"
+                className="w-full py-6 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left group focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-4 rounded"
               >
                 <div className="flex items-baseline gap-4 sm:gap-6">
                   <span className="font-mono text-sm text-neutral-950/40 shrink-0">
@@ -83,25 +83,25 @@ export function ProgrammeAccordion({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                       {prog.admission ? (
                         <div>
-                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Admission</span>
+                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Focus</span>
                           <span className="text-[15px] text-neutral-950/80">{prog.admission}</span>
                         </div>
                       ) : null}
                       {prog.duration ? (
                         <div>
-                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Duration</span>
+                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Cycle</span>
                           <span className="text-[15px] text-neutral-950/80">{prog.duration}</span>
                         </div>
                       ) : null}
                       {prog.eligibility ? (
                         <div>
-                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Eligibility</span>
+                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Method</span>
                           <span className="text-[15px] text-neutral-950/80">{prog.eligibility}</span>
                         </div>
                       ) : null}
                       {prog.internships ? (
                         <div>
-                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Internships</span>
+                          <span className="block text-[12px] uppercase tracking-wider text-neutral-950/50 mb-1">Output</span>
                           <span className="text-[15px] text-neutral-950/80">{prog.internships}</span>
                         </div>
                       ) : null}

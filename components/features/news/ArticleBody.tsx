@@ -75,7 +75,7 @@ export function ArticleBody({ post }: ArticleBodyProps) {
         paddingRight: TOKENS.paddingInline,
         paddingBlock: "clamp(64px, 10vh, 120px)",
       }}
-      className="relative w-full bg-neutral-50 text-neutral-950"
+      className="relative w-full bg-paper text-neutral-950"
     >
       <div className="w-full max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

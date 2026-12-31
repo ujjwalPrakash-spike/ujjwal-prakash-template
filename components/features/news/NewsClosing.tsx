@@ -10,7 +10,7 @@ import { TOKENS } from "@/lib/tokens";
 export function NewsClosing() {
   return (
     <section
-      aria-label="News Inquiries & Subscriptions"
+      aria-label="Explore the visual archive"
       style={{
         paddingLeft: TOKENS.paddingInline,
         paddingRight: TOKENS.paddingInline,
@@ -34,7 +34,7 @@ export function NewsClosing() {
         <div className="border-t border-b border-white/15">
           <Link
             href={NEWS_CONFIG.closing.linkHref}
-            className="group flex items-center justify-between py-8 md:py-12 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm transition-colors"
+            className="group flex items-center justify-between py-8 md:py-12 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm transition-colors"
           >
             <span
               className="font-sans font-medium tracking-tight text-white transition-transform duration-300 ease-out group-hover:translate-x-3"

@@ -38,7 +38,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             />
             {/* Custom box border */}
             <div
-              className={`w-5 h-5 rounded-[4px] border flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#93c5fd] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-neutral-950 ${
+              className={`w-5 h-5 rounded-[4px] border flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-accent-signal peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-neutral-950 ${
                 hasError
                   ? "border-[var(--danger,#FF6B6B)] bg-transparent"
                   : checked

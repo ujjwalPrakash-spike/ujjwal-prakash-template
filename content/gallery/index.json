@@ -1,30 +1,13 @@
 {
-  "films": [
-    {
-      "title": "Chassis 04 Telemetry Shakedown",
-      "duration": "03:42",
-      "provider": "Vimeo",
-      "videoUrl": "https://vimeo.com/76979871",
-      "poster": "/template/backgroundhero-poster.jpg",
-      "description": "High-speed aerodynamic telemetry capture at Circuit Paul Ricard."
-    },
-    {
-      "title": "Nocturnal Autoclave Curing Process",
-      "duration": "05:18",
-      "provider": "MP4",
-      "videoUrl": "/template/backgroundhero.mp4",
-      "poster": "/template/_ (8).jpeg",
-      "description": "Composite carbon weave autoclave pre-preg curing sequence."
-    }
-  ],
+  "films": [],
   "photos": [
     {
-      "title": "Kinetic Pavilion Monocoque",
-      "image": "/template/backgroundhero-poster.jpg",
-      "category": "Structure",
-      "caption": "Specimen AH-SPEC-01 Aerodynamic Testbed",
-      "width": 1920,
-      "height": 1080
+      "title": "Track in motion",
+      "image": "/media/curated/track/race-speed.webp",
+      "category": "Kinetics",
+      "caption": "A panning photograph of a race car",
+      "width": 1000,
+      "height": 667
     },
     {
       "title": "Aero Hull Assembly",

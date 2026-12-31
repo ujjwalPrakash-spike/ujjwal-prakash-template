@@ -1,4 +1,5 @@
 // Dynamic route for /gallery/[slug] with static pre-rendering, metadata, JSON-LD, and EventPage.
+import { getAvailableFilms } from "@/lib/media/local-films";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventPage } from "@/components/features/gallery/EventPage";
@@ -23,13 +24,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!event) {
     return {
-      title: "Exhibition Not Found | APEX.WORKS",
+      title: "Collection not found | APEX.WORKS",
     };
   }
 
   const title = `${event.title} | APEX.WORKS`;
   const description =
-    event.summary || `${event.title} (${event.series}) photographed on location in ${event.location}.`;
+    event.summary || `${event.title} is a ${event.series.toLowerCase()} visual study.`;
 
   return {
     title,
@@ -58,7 +59,6 @@ export default async function EventRoute({ params }: PageProps) {
     name: event.title,
     description: event.summary,
     datePublished: event.date,
-    contentLocation: event.location,
     image: event.photos.map((p) => p.src).filter(Boolean),
   };
 
@@ -68,7 +68,7 @@ export default async function EventRoute({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <EventPage event={event} />
+      <EventPage event={event} films={getAvailableFilms()} />
     </>
   );
 }

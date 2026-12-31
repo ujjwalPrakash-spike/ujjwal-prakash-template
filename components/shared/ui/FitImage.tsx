@@ -57,7 +57,7 @@ export function FitImage({
         onClick
           ? "cursor-zoom-in outline-none focus-visible:ring-2 " +
             (isDark
-              ? "focus-visible:ring-[#93c5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+              ? "focus-visible:ring-accent-signal focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
               : "focus-visible:ring-neutral-950 focus-visible:ring-offset-2")
           : ""
       } ${className}`}

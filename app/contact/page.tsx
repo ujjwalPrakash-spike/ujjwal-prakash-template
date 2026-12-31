@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactRoute() {
   return (
-    <main className="relative w-full bg-neutral-950 text-white selection:bg-[#93c5fd] selection:text-neutral-950">
+    <main className="relative w-full bg-neutral-950 text-white selection:bg-accent-signal selection:text-neutral-950">
       <ContactPage />
     </main>
   );

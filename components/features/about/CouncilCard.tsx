@@ -1,6 +1,6 @@
 "use client";
 
-// Individual council card with logo tile and expandable text.
+// Editorial culture card with a photograph and expandable text.
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -12,13 +12,13 @@ export function CouncilCard({ council }: { council: StudentCouncil }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="h-[72px] w-[72px] rounded-2xl bg-neutral-950/5 flex items-center justify-center p-2.5 overflow-hidden border border-neutral-950/10 shrink-0">
+      <div className="relative aspect-[4/3] w-full bg-neutral-950/5 overflow-hidden">
         <Image
           src={council.logo}
           alt={council.alt}
-          width={64}
-          height={64}
-          className="w-full h-full object-contain"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="w-full h-full object-cover"
         />
       </div>
 
@@ -38,7 +38,7 @@ export function CouncilCard({ council }: { council: StudentCouncil }) {
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="text-[13px] text-[#93c5fd] hover:underline self-start font-medium"
+          className="text-[13px] text-neutral-950 underline underline-offset-4 self-start font-medium"
         >
           {expanded ? "Read less" : "Read more"}
         </button>

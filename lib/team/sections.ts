@@ -1,4 +1,4 @@
-// Section definitions for the team directory index navigation.
+// Section definitions for the team concept directory.
 
 export interface TeamSection {
   id: string;
@@ -9,22 +9,22 @@ export interface TeamSection {
 export const TEAM_SECTIONS: TeamSection[] = [
   {
     id: "drivers",
-    title: "Drivers",
-    subtitle: "Factory racing pilots commanding high-speed limits.",
+    title: "Driving programme",
+    subtitle: "Racecraft, consistency and clear vehicle feedback.",
   },
   {
     id: "principals",
-    title: "Principals & Directors",
-    subtitle: "Strategic leadership, vehicle architecture, and studio creative vision.",
+    title: "Team direction",
+    subtitle: "The disciplines that coordinate the whole race programme.",
   },
   {
     id: "engineering",
-    title: "Engineering & Aerodynamics",
-    subtitle: "Computational fluid dynamics, telemetry architectures, and composite craft.",
+    title: "Engineering",
+    subtitle: "The detailed work that shapes a reliable machine.",
   },
   {
     id: "creative",
-    title: "Creative & Brand Atelier",
-    subtitle: "Editorial lookbooks, limited apparel drops, and spatial design.",
+    title: "Creative studio",
+    subtitle: "Editorial, photography and a considered visual identity.",
   },
 ];

@@ -2,14 +2,14 @@
 
 export type Surface = "dark" | "light";
 
-export const NAV_HEIGHT = 64;
-export const NAV_HEIGHT_SCROLLED = 56;
-export const NAV_HEIGHT_MOBILE = 56;
-export const NAV_HEIGHT_MOBILE_SCROLLED = 52;
+export const NAV_HEIGHT = 76;
+export const NAV_HEIGHT_SCROLLED = 76;
+export const NAV_HEIGHT_MOBILE = 76;
+export const NAV_HEIGHT_MOBILE_SCROLLED = 76;
 export const NAV_INSET = "clamp(20px, 5vw, 80px)";
-export const HEADER_STACK_HEIGHT = 120;
-export const STICKY_OFFSET_MERCH = 128; // 56px scrolled nav + 48px filter bar + 24px gap
-export const ACCENT_BLUE = "#93c5fd";
+export const HEADER_STACK_HEIGHT = 132;
+export const STICKY_OFFSET_MERCH = 148; // 76px rail + 48px filter bar + 24px gap
+export const ACCENT_BLUE = "#d9fe43";
 
 export const TOKENS = {
   containerMax: "1440px",
@@ -41,11 +41,11 @@ export const SURFACES: Record<Surface, {
     text: "text-white",
     textMuted: "text-white/60",
     hairline: "bg-white/10",
-    accent: "#93c5fd",
-    focus: "focus-visible:outline-[#93c5fd]",
+    accent: "#d9fe43",
+    focus: "focus-visible:outline-accent-signal",
   },
   light: {
-    bg: "bg-neutral-50",
+    bg: "bg-paper",
     text: "text-neutral-950",
     textMuted: "text-neutral-950/60",
     hairline: "bg-neutral-950/10",

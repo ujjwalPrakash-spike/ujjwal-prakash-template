@@ -3,7 +3,7 @@ title: "Chassis Telemetry Protocol v4 Deployed"
 date: "2026-03-15T00:00:00.000Z"
 category: "KINETICS"
 excerpt: "New real-time sensor array integration delivers sub-millisecond strain gauge analysis across the front aerodynamic splitter."
-heroImage: "/template/backgroundhero-poster.jpg"
+heroImage: "/media/curated/track/race-speed.webp"
 heroAlt: "Chassis Telemetry Rig"
 ---
 

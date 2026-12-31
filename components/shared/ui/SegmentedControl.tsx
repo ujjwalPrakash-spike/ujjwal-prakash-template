@@ -77,7 +77,7 @@ export function SegmentedControl<T extends string>({
                 ? "text-white/65 hover:text-white hover:bg-white/[0.06]"
                 : "text-neutral-950/65 hover:text-neutral-950 hover:bg-neutral-950/[0.06]"
             } focus-visible:outline-2 focus-visible:outline-offset-2 ${
-              isDark ? "focus-visible:outline-[#93c5fd]" : "focus-visible:outline-neutral-950"
+              isDark ? "focus-visible:outline-accent-signal" : "focus-visible:outline-neutral-950"
             }`}
           >
             <span>{opt.label}</span>

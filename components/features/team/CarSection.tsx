@@ -34,7 +34,7 @@ export function CarSection() {
     <section
       ref={sectionRef}
       id="car"
-      aria-label="Machine Architecture"
+      aria-label="GT3 design study"
       className="relative w-full bg-neutral-950 text-white overflow-hidden"
       style={{
         paddingInline: TOKENS.paddingInline,
@@ -46,7 +46,7 @@ export function CarSection() {
         {/* Top Meta Strip: Eyebrow + Single Right-Aligned Sentence */}
         <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 mb-4 md:mb-6">
           <p className="font-sans text-[13px] uppercase tracking-[0.12em] text-white/50 shrink-0">
-            The car
+            Design study
           </p>
           <p className="font-sans text-[16px] md:text-[17px] text-white/75 max-w-[44ch] md:text-right leading-relaxed">
             {CAR_DATA.line}
@@ -91,12 +91,12 @@ export function CarSection() {
           </motion.div>
         </div>
 
-        {/* Specs Strip */}
+        {/* Design themes */}
         <div className="w-full mt-10 md:mt-14">
           <RevealLine tone="dark" className="mb-6 md:mb-8" />
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-white/10">
-            {CAR_DATA.specs.slice(0, 5).map((spec, i) => {
+            {CAR_DATA.specs.map((spec, i) => {
               const numValue = Number(spec.value);
               const isNumeric = !Number.isNaN(numValue) && spec.value.trim() !== "";
 

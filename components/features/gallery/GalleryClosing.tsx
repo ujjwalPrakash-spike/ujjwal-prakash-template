@@ -10,7 +10,7 @@ import { TOKENS } from "@/lib/tokens";
 export function GalleryClosing() {
   return (
     <section
-      aria-label="Atelier Inquiries"
+      aria-label="More from APEX WORKS"
       style={{
         paddingLeft: TOKENS.paddingInline,
         paddingRight: TOKENS.paddingInline,
@@ -33,7 +33,7 @@ export function GalleryClosing() {
         <div className="pt-6">
           <Link
             href={GALLERY_CONFIG.contactLink}
-            className="group flex items-center justify-between py-6 sm:py-8 border-y border-white/15 hover:border-white transition-colors outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="group flex items-center justify-between py-6 sm:py-8 border-y border-white/15 hover:border-white transition-colors outline-none focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <span
               className="font-sans font-medium text-white tracking-tight group-hover:translate-x-2 transition-transform duration-300"

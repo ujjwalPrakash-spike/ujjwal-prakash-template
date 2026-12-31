@@ -1,7 +1,6 @@
-/**
- * Student councils and festivals ported verbatim from the old About page.
- * To reorder or modify: edit STUDENT_COUNCILS and CAMPUS_FESTIVALS below.
- */
+// Image-led paddock culture stories and race weekend chapters.
+
+const MEDIA = "/media/curated";
 
 export interface StudentCouncil {
   id: string;
@@ -14,77 +13,53 @@ export interface StudentCouncil {
 export interface CampusFestival {
   id: string;
   title: string;
-  logo: string;
-  alt: string;
   description: string;
 }
 
 export const STUDENT_COUNCILS: StudentCouncil[] = [
   {
-    id: "snt",
-    title: "Science & Technology",
-    logo: "/images/about/logos/snt.jpeg",
-    alt: "Science and Technology Council logo",
+    id: "garage",
+    title: "Inside the garage",
+    logo: `${MEDIA}/track/pitlane.webp`,
+    alt: "Rear of a race car inside the garage",
     description:
-      "Our Science and Technology Council connects student activity to the broader technological forum. We Invest in our students right from the first year, guiding them through workshops and events, and developing their technical skills. In this process, we also plan and implement projects that address modern challenges in science and technology.",
+      "Before anything reaches the circuit, the car is prepared, checked and understood. This quieter side of racing is a world of tools, notes and small decisions.",
   },
   {
-    id: "games",
-    title: "Games & Sports",
-    logo: "/images/about/logos/games.jpeg",
-    alt: "Games and Sports Council logo",
+    id: "track",
+    title: "Trackside",
+    logo: `${MEDIA}/track/race-corner.webp`,
+    alt: "Motorsport action on track",
     description:
-      "Our Games and Sports Council has always been in front for the all-round development of our people, by constant persuasion of professional coaches. We strive for nurturing the spirit of sportsmanship amongst our students, for building their self-confidence and to emerge as winners. We have facilities of international standards to create an amazing atmosphere for sports and consequently our students have created a streak of winning the last three Inter IIT Sports Meets. The council regularly organises competitive and non-competitive events for promoting sports.",
+      "The circuit gives the work its context. Every corner creates a different demand, while the changing light and weather give the weekend its own character.",
   },
   {
-    id: "mnc",
-    title: "Media and Culture",
-    logo: "/images/about/logos/mnc.jpeg",
-    alt: "Media and Cultural Council logo",
+    id: "details",
+    title: "The small details",
+    logo: `${MEDIA}/track/driver-gloves.webp`,
+    alt: "Racing suit and gloves in close-up",
     description:
-      "Our Media and Cultural Council keeps busy throughout the year. On an annual calendar punctuated by scores of workshops and classes, the Council marks its platforms to pursue various cultural endeavours. The students train themselves to perform before audiences and to understand and appreciate different cultural elements and trends. The Council also promotes competitions with other prime colleges in inter collegiate cultural festivals.",
-  },
-  {
-    id: "ecell",
-    title: "Entrepreneurial Activities",
-    logo: "/images/about/logos/ecell.jpeg",
-    alt: "Entrepreneurship Cell logo",
-    description:
-      "IIT Kanpur works hard towards imbibing an entrepreneurial drive among its students. The institute along with the students run E-Cell and conduct activities. These activities include technical & non-technical workshops, hackathons, lectures and hangouts with eminent entrepreneurs. On campus incubation centres, regular alumni mentorship and a reliable pipeline for funding make the institute a thriving entrepreneurial center.",
-  },
-  {
-    id: "vox",
-    title: "Vox Populi",
-    logo: "/images/about/logos/vox.jpeg",
-    alt: "Vox Populi editorial advisory board pen logo",
-    description:
-      "It was envisioned as an advisory board which would give advice and help to different publications and editorials in the institute. Through this forum, editors can channelize their thoughts, bring up more ideas and publicize their work. It tends to serve as a common platform where people share ideas to improve and streamline their publications.",
+      "A cleanly machined part, a worn glove, a set of markings on a tyre: the details reveal the work that often goes unseen.",
   },
 ];
 
 export const CAMPUS_FESTIVALS: CampusFestival[] = [
   {
-    id: "techkriti",
-    title: "Techkriti",
-    logo: "/images/about/logos/techkriti.jpeg",
-    alt: "Techkriti annual technical and entrepreneurial festival logo",
+    id: "friday",
+    title: "Prepare",
     description:
-      "IITK has a unique intellectual mix. IIT Kanpur's annual Technical & Entrepreneurial Techkriti was first organized in 1955. Today, it is one of the Largest of its kind in Asia, attracting competitors from all corners of India and from various places around the world. Apart from the cut-throat competition of exotic softwares, erudite electronic gizmos and robust robots, we have had guest lectures and talks that include names such as Marshall Strabala, Jeff Lieberman, Dr. Richard Stallman, Dr. APJ Abdul Kalam, Alvin E. Roth, and Wing Commander Rakesh Sharma among others.",
+      "Early in the weekend, preparation and practice establish the foundation. The team makes the car familiar, repeatable and ready for harder running.",
   },
   {
-    id: "antaragni",
-    title: "Antaragni",
-    logo: "/images/about/logos/antaragni.jpeg",
-    alt: "Antaragni cultural festival logo",
+    id: "saturday",
+    title: "Find pace",
     description:
-      '"Unleash the Fire Within". Antaragni was born in 1966 as the Cult fest (a generic name for the first and only event of its kind then). The festival is in its 54th edition and has became a permanent fixture in the cultural calendars of all the premier colleges of India. Antaragni\'s multihued competitions are contested by the leading teams of these colleges. Our shows cover the traditional arts with the modern reimaginations, the Indian roots with the foreign influences, and the glamorous lifestyle with the socially relevant themes. The issues we raise resonate in the panel discussions in this four-day long festival.',
+      "Session by session, the pieces come together. Concentration shifts toward understanding the conditions and bringing out the potential of the package.",
   },
   {
-    id: "udghosh",
-    title: "Udghosh",
-    logo: "/images/about/logos/udghosh.jpeg",
-    alt: "Udghosh annual sports meet logo",
+    id: "sunday",
+    title: "Execute",
     description:
-      "This is the annual sports meet of IIT Kanpur. It is an exhibition of sporting fervour, and success in the meet has been ratified by the success of many of its winners higher up in the sporting hierarchy. It offers a common platform for the students of numerous educational institutions from all over the country to exhibit and hone their skills in the sport arena. It attracts huge participation under its banner from across the country. The institute has, in all, four sprawling well-maintained grounds. This includes two cricket grounds, one for football, and one for Hockey, volley courts, two basketball courts, complete with night-lights and seating facility.",
+      "Race day is the point where preparation, communication and judgement meet. It is the culmination of many small things done well.",
   },
 ];

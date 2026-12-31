@@ -149,7 +149,7 @@ export function MerchQuickView({
         role="dialog"
         aria-modal="true"
         aria-label={`${product.name} Details`}
-        className="fixed inset-0 z-50 flex justify-end"
+        className="fixed inset-0 z-[150] flex justify-end"
       >
         {/* Backdrop */}
         <div
@@ -171,7 +171,7 @@ export function MerchQuickView({
                 onClick={onPrev}
                 disabled={!onPrev}
                 aria-label="Previous product"
-                className="p-2 text-white/60 hover:text-white disabled:opacity-20 transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+                className="p-2 text-white/60 hover:text-white disabled:opacity-20 transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-accent-signal"
               >
                 <IconArrowLeft size={18} />
               </button>
@@ -180,7 +180,7 @@ export function MerchQuickView({
                 onClick={onNext}
                 disabled={!onNext}
                 aria-label="Next product"
-                className="p-2 text-white/60 hover:text-white disabled:opacity-20 transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+                className="p-2 text-white/60 hover:text-white disabled:opacity-20 transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-accent-signal"
               >
                 <IconArrowRight size={18} />
               </button>
@@ -194,7 +194,7 @@ export function MerchQuickView({
               type="button"
               onClick={onClose}
               aria-label="Close drawer"
-              className="p-2 text-white/60 hover:text-white transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+              className="p-2 text-white/60 hover:text-white transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-accent-signal"
             >
               <IconX size={20} />
             </button>
@@ -241,7 +241,7 @@ export function MerchQuickView({
                         onClick={() => setActiveImageIndex(i)}
                         className={`relative w-12 h-12 rounded-full shrink-0 p-1 flex items-center justify-center cursor-pointer transition-all outline-none ${
                           isSelected
-                            ? "ring-2 ring-[#93c5fd] ring-offset-2 ring-offset-neutral-950 bg-white/10"
+                            ? "ring-2 ring-accent-signal ring-offset-2 ring-offset-neutral-950 bg-white/10"
                             : "bg-white/5 opacity-60 hover:opacity-100"
                         }`}
                       >
@@ -268,7 +268,7 @@ export function MerchQuickView({
             {/* Title & Metadata */}
             <div className="space-y-3 pb-6 border-b border-white/10">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-[#93c5fd]">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-accent-signal">
                   {product.category}
                 </span>
                 {product.badge && (
@@ -316,7 +316,7 @@ export function MerchQuickView({
                         aria-label={`Select ${color.name}`}
                         className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                           isSelected
-                            ? "ring-2 ring-[#93c5fd] ring-offset-2 ring-offset-neutral-950 scale-105"
+                            ? "ring-2 ring-accent-signal ring-offset-2 ring-offset-neutral-950 scale-105"
                             : "hover:scale-105 opacity-80 hover:opacity-100"
                         }`}
                         style={{ backgroundColor: color.hex }}
@@ -345,7 +345,7 @@ export function MerchQuickView({
                         onClick={() => setSizeOverride({ id: product.id, val: size })}
                         className={`h-10 px-4 rounded border font-mono text-xs transition-colors cursor-pointer ${
                           isSelected
-                            ? "border-[#93c5fd] bg-white/10 text-white font-semibold"
+                            ? "border-accent-signal bg-white/10 text-white font-semibold"
                             : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"
                         }`}
                       >
@@ -370,7 +370,7 @@ export function MerchQuickView({
                 href={product.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full h-14 bg-white text-neutral-950 hover:bg-neutral-200 transition-colors font-mono text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 rounded focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+                className="w-full h-14 bg-white text-neutral-950 hover:bg-neutral-200 transition-colors font-mono text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 rounded focus-visible:outline-2 focus-visible:outline-accent-signal"
                 style={{ borderRadius: TOKENS.radiusPortrait }}
               >
                 <span>Buy</span>

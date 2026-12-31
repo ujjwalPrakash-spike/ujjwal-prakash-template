@@ -1,3 +1,4 @@
+// Editorial chapter cards with scroll-linked depth and photography.
 "use client";
 
 import * as React from "react";
@@ -12,7 +13,7 @@ import {
 } from "framer-motion";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { LeadershipCardItem } from "@/lib/home/leadership";
-import { TOKENS } from "@/lib/tokens";
+
 
 interface LeadershipCardProps {
   card: LeadershipCardItem;
@@ -47,7 +48,7 @@ export function LeadershipCard({
   const stackOpacityTransform = useTransform(
     scrollYProgress,
     [0, 1],
-    [1, 0.6]
+    [1, 0.9]
   );
 
   // Parallax: translates image inside card -6% to 6%
@@ -99,28 +100,28 @@ export function LeadershipCard({
   return (
     <div
       ref={containerRef}
-      className="sticky w-full"
+      className="relative md:motion-safe:sticky md:motion-safe:top-[var(--stack-top)] w-full"
       style={{
-        top: `calc(clamp(72px, 10vh, 96px) + ${index * 24}px)`,
+        "--stack-top": `calc(var(--nav-h) + 10px + ${index * 18}px)`,
         zIndex: index + 1,
-      }}
+      } as React.CSSProperties}
     >
       <motion.div
         variants={cardEntranceVariants}
-        initial="hidden"
+        initial={reduceMotion ? false : "hidden"}
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
         style={{
           scale: cardScale,
           opacity: cardOpacity,
-          borderRadius: TOKENS.radiusPortrait,
+          borderRadius: "0px",
         }}
-        className="group relative w-full h-[clamp(420px,78svh,820px)] max-md:h-[clamp(380px,72svh,560px)] min-h-[360px] overflow-hidden bg-neutral-950 text-white select-none shadow-none border-0"
+        className="group relative w-full h-[clamp(360px,calc(100svh_-_145px),760px)] max-md:h-[clamp(320px,52svh,460px)] min-h-[320px] overflow-hidden bg-neutral-950 text-white select-none shadow-none border-0"
       >
         <Link
           href={card.href}
           aria-label={`${card.title}, ${card.category}`}
-          className="block w-full h-full relative focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd] focus-visible:ring-offset-4 rounded-[inherit]"
+          className="block w-full h-full relative focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-signal focus-visible:ring-offset-4 rounded-[inherit]"
         >
           {/* Full-bleed Oversized Image Container (enables -6% to 6% parallax) */}
           <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
@@ -133,7 +134,7 @@ export function LeadershipCard({
                   src={card.image}
                   alt={card.imageAlt || card.title}
                   fill
-                  priority={index === 0}
+                  loading="lazy"
                   sizes="(max-width: 768px) 100vw, (max-width: 1440px) 90vw, 1280px"
                   className="object-cover"
                 />
@@ -145,7 +146,7 @@ export function LeadershipCard({
 
           {/* Flat Scrim: Tuned at 40% neutral-950 for >= 4.5:1 text contrast */}
           <div
-            className="absolute inset-0 bg-neutral-950/40 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/10 to-neutral-950/25 pointer-events-none"
             aria-hidden="true"
           />
 
@@ -174,7 +175,7 @@ export function LeadershipCard({
               </div>
 
               {/* Single Short Line */}
-              <p className="mt-3 text-[16px] max-md:text-[14px] leading-relaxed text-white/80 max-w-[60ch] line-clamp-1">
+              <p className="mt-3 text-[16px] max-md:text-[14px] leading-relaxed text-white/80 max-w-[60ch] line-clamp-2">
                 {card.line}
               </p>
 
@@ -184,7 +185,7 @@ export function LeadershipCard({
                   View
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 -bottom-0.5 w-full h-[1px] bg-[#93c5fd] scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100"
+                    className="absolute left-0 -bottom-0.5 w-full h-[1px] bg-accent-signal scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100"
                   />
                 </span>
                 <IconArrowUpRight

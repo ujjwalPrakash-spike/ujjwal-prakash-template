@@ -3,7 +3,6 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Navbar } from "@/components/features/navigation/Navbar";
 import { CountUp } from "@/components/shared/motion/CountUp";
 import { TOKENS } from "@/lib/tokens";
 import { MERCH_CONFIG } from "@/lib/merch/config";
@@ -21,8 +20,7 @@ export function MerchHero() {
   ];
 
   return (
-    <section className="relative w-full min-h-[80svh] bg-neutral-950 text-white flex flex-col justify-between overflow-hidden pt-16">
-      <Navbar tone="dark" variant="bar" />
+    <section className="relative w-full min-h-[80svh] bg-neutral-950 text-white flex flex-col justify-between overflow-hidden pt-[var(--nav-h)]">
 
       {/* Spacer to push content towards bottom */}
       <div className="flex-1 min-h-[8vh]" />

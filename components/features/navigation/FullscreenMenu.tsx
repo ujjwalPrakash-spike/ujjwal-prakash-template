@@ -176,7 +176,7 @@ export function FullscreenMenu({
       initial="closed"
       animate="open"
       exit="closed"
-      className="fixed inset-0 z-[120] w-full h-[100svh] bg-neutral-950 text-white grid grid-rows-[64px_1fr_auto] overflow-hidden lg:overflow-hidden max-lg:overflow-y-auto max-h-[100svh] [overscroll-behavior:contain] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden selection:bg-[#93c5fd] selection:text-neutral-950"
+      className="fixed inset-0 z-[120] w-full h-[100svh] bg-neutral-950 text-white grid grid-rows-[64px_1fr_auto] overflow-hidden lg:overflow-hidden max-lg:overflow-y-auto max-h-[100svh] [overscroll-behavior:contain] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden selection:bg-accent-signal selection:text-neutral-950"
     >
       {/* Row 1: Unified Header (Logo + Close X Button) */}
       <header
@@ -198,7 +198,7 @@ export function FullscreenMenu({
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="group inline-flex items-center gap-3 min-h-[44px] min-w-[44px] px-2 py-2 rounded-full text-white hover:opacity-85 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-2 transition-all cursor-pointer select-none"
+          className="group inline-flex items-center gap-3 min-h-[44px] min-w-[44px] px-2 py-2 rounded-full text-white hover:opacity-85 focus:outline-none focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-2 transition-all cursor-pointer select-none"
         >
           <span className="hidden md:inline-block text-[13px] font-mono uppercase tracking-[0.12em] text-white/80 group-hover:text-white transition-colors">
             Close
@@ -297,7 +297,7 @@ export function FullscreenMenu({
                         onMouseLeave={() => setActiveItem(null)}
                         onFocus={() => setActiveItem(link)}
                         onBlur={() => setActiveItem(null)}
-                        className={`inline-grid grid-cols-[auto_1fr] items-start gap-3 py-1 outline-none text-white transition-[opacity,transform] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-4 rounded-sm ${
+                        className={`inline-grid grid-cols-[auto_1fr] items-start gap-3 py-1 outline-none text-white transition-[opacity,transform] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-4 rounded-sm ${
                           reduceMotion
                             ? ""
                             : "hover:translate-x-4 focus-visible:translate-x-4 [@media(hover:none)]:!translate-x-0"
@@ -320,7 +320,7 @@ export function FullscreenMenu({
                             {link.label}
                           </motion.span>
 
-                          {/* Current Route Underline: 1px #93c5fd, 6px below baseline, grows from left */}
+                          {/* Current Route Underline: 1px #d9fe43, 6px below baseline, grows from left */}
                           {isActive && (
                             <motion.span
                               aria-hidden="true"
@@ -332,7 +332,7 @@ export function FullscreenMenu({
                                 ease: EASE_CUBIC,
                               }}
                               style={{ originX: 0 }}
-                              className="absolute left-0 bottom-0 w-full h-[1px] bg-[#93c5fd]"
+                              className="absolute left-0 bottom-0 w-full h-[1px] bg-accent-signal"
                             />
                           )}
                         </div>
@@ -371,7 +371,7 @@ export function FullscreenMenu({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="w-11 h-11 flex items-center justify-center rounded-full text-white/60 hover:text-white transition-colors duration-200 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-2"
+                className="w-11 h-11 flex items-center justify-center rounded-full text-white/60 hover:text-white transition-colors duration-200 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-2"
               >
                 <SocialIcon platform={social.platform} />
               </a>
@@ -386,7 +386,7 @@ export function FullscreenMenu({
                   key={i}
                   href={sec.href}
                   onClick={onClose}
-                  className="text-[15px] text-white/60 hover:text-white transition-colors duration-200 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-2"
+                  className="text-[15px] text-white/60 hover:text-white transition-colors duration-200 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-2"
                 >
                   {sec.label}
                 </Link>

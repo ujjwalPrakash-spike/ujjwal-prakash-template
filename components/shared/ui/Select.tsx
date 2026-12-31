@@ -62,7 +62,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           className={`w-full bg-transparent text-[17px] text-white py-3 pr-10 border-b transition-all duration-200 outline-none appearance-none rounded-none cursor-pointer ${
             hasError
               ? "border-b-2 border-[var(--danger,#FF6B6B)]"
-              : "border-white/20 focus:border-b-2 focus:border-[#93c5fd]"
+              : "border-white/20 focus:border-b-2 focus:border-accent-signal"
           } ${className}`}
           {...props}
         >
@@ -81,7 +81,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
             </option>
           ))}
         </select>
-        <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-white/50 group-focus-within:text-[#93c5fd]">
+        <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-white/50 group-focus-within:text-accent-signal">
           <IconChevronDown size={18} stroke={1.5} />
         </div>
       </div>

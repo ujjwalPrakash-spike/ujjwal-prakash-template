@@ -94,7 +94,7 @@ export function Accordion({
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 className={`w-full py-6 sm:py-7 flex items-center justify-between gap-6 text-left group focus-visible:outline-2 focus-visible:outline-offset-4 rounded cursor-pointer ${
                   isDark
-                    ? "focus-visible:outline-[#93c5fd]"
+                    ? "focus-visible:outline-accent-signal"
                     : "focus-visible:outline-neutral-950"
                 }`}
               >

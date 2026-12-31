@@ -34,7 +34,7 @@ export function ContinueStories({ previous, next, related }: ContinueStoriesProp
             {previous ? (
               <Link
                 href={`/news/${previous.slug}`}
-                className="group flex flex-col justify-between h-full outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm"
+                className="group flex flex-col justify-between h-full outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-white/50">
@@ -64,7 +64,7 @@ export function ContinueStories({ previous, next, related }: ContinueStoriesProp
             {next ? (
               <Link
                 href={`/news/${next.slug}`}
-                className="group flex flex-col justify-between h-full outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm"
+                className="group flex flex-col justify-between h-full outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-white/50">
@@ -104,7 +104,7 @@ export function ContinueStories({ previous, next, related }: ContinueStoriesProp
                     key={post.slug}
                     href={`/news/${post.slug}`}
                     aria-label={`${post.title}, ${dateStr}`}
-                    className="group block relative w-full py-6 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm"
+                    className="group block relative w-full py-6 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm"
                   >
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
                       <div className="md:col-span-2 flex md:flex-col justify-between md:justify-start gap-1">
@@ -159,13 +159,13 @@ export function ContinueStories({ previous, next, related }: ContinueStoriesProp
         <div>
           <Link
             href="/news"
-            className="group flex items-center justify-between py-8 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm border-b border-white/10 hover:border-white/20 transition-colors"
+            className="group flex items-center justify-between py-8 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm border-b border-white/10 hover:border-white/20 transition-colors"
           >
             <span
               className="font-sans font-medium tracking-tight text-white transition-transform duration-300 group-hover:translate-x-3"
               style={{ fontSize: "clamp(1.5rem, 3.2vw, 2.75rem)" }}
             >
-              All News & Dispatches
+              All journal stories
             </span>
             <ArrowCircle size={56} tone="dark" direction="right" />
           </Link>

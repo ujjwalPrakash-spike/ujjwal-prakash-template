@@ -18,14 +18,14 @@ export function EmptyResults({
 
   return (
     <div className={`py-12 text-center flex flex-col items-center gap-3 ${className}`}>
-      <p className="text-white/60 dark:text-white/60 text-neutral-950/60 text-[15px]">
+      <p className="text-current opacity-70 text-[15px]">
         {displayMessage}
       </p>
       {onClear ? (
         <button
           type="button"
           onClick={onClear}
-          className="text-xs uppercase tracking-wider font-semibold text-[#93c5fd] hover:underline"
+          className="text-xs uppercase tracking-wider font-semibold text-current underline underline-offset-4 hover:opacity-70"
         >
           Clear search
         </button>

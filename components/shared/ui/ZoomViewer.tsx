@@ -175,7 +175,7 @@ export function ZoomViewer({
             type="button"
             onClick={onClose}
             aria-label="Close zoom viewer"
-            className="p-2.5 text-white/70 hover:text-white transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="p-2.5 text-white/70 hover:text-white transition-colors rounded-full focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <IconX size={24} />
           </button>
@@ -187,7 +187,7 @@ export function ZoomViewer({
             type="button"
             onClick={handlePrev}
             aria-label="Previous image"
-            className="absolute left-4 sm:left-6 z-20 p-3 text-white/60 hover:text-white transition-colors rounded-full bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="absolute left-4 sm:left-6 z-20 p-3 text-white/60 hover:text-white transition-colors rounded-full bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <IconChevronLeft size={24} />
           </button>
@@ -199,7 +199,7 @@ export function ZoomViewer({
             type="button"
             onClick={handleNext}
             aria-label="Next image"
-            className="absolute right-4 sm:right-6 z-20 p-3 text-white/60 hover:text-white transition-colors rounded-full bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="absolute right-4 sm:right-6 z-20 p-3 text-white/60 hover:text-white transition-colors rounded-full bg-white/5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <IconChevronRight size={24} />
           </button>

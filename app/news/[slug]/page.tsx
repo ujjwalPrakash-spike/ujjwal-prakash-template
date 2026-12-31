@@ -59,15 +59,15 @@ export default async function NewsArticleRoute({ params }: PageProps) {
   // Structured Data: Schema.org NewsArticle
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.date,
     author: [
       {
-        "@type": "Person",
-        name: post.author || "APEX Atelier Editorial",
+        "@type": "Organization",
+        name: post.author || "APEX WORKS Editorial",
       },
     ],
     image: post.cover ? [post.cover] : [],
@@ -78,7 +78,7 @@ export default async function NewsArticleRoute({ params }: PageProps) {
   };
 
   return (
-    <main className="relative w-full bg-neutral-950 text-white selection:bg-[#93c5fd] selection:text-neutral-950">
+    <main className="relative w-full bg-neutral-950 text-white selection:bg-accent-signal selection:text-neutral-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

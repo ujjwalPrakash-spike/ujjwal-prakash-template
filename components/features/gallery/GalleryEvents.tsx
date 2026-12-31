@@ -28,9 +28,9 @@ function EventCard({ event, index }: { event: GalleryEvent; index: number }) {
 
   const parallaxY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
 
-  // Alternate aspect ratio: 4/5 default, 4/3 on every 3rd item
+  // A subtle ratio change keeps the image rhythm from becoming uniform.
   const isAltAspect = (index + 1) % 3 === 0;
-  const aspectClass = isAltAspect ? "lg:aspect-[4/3]" : "lg:aspect-[4/5]";
+  const aspectClass = isAltAspect ? "md:aspect-[21/15]" : "md:aspect-[4/3]";
 
   const formattedDate = formatGalleryDate(event.date);
   const photoCountLabel = `${event.photos.length} photos`;
@@ -40,24 +40,24 @@ function EventCard({ event, index }: { event: GalleryEvent; index: number }) {
       ref={cardRef}
       href={`/gallery/${event.slug}`}
       aria-label={`${event.title}, ${formattedDate}, ${photoCountLabel}`}
-      className="group flex flex-col w-full text-white outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-8 rounded-lg cursor-pointer"
+      className="group flex flex-col w-full text-white outline-none focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-8 rounded-lg cursor-pointer"
     >
       {/* Cover Image Frame */}
       <div
         style={{ borderRadius: TOKENS.radiusPortrait }}
-        className={`relative w-full aspect-[4/3] ${aspectClass} overflow-hidden bg-white/[0.05]`}
+        className={`relative w-full aspect-[16/10] ${aspectClass} overflow-hidden bg-white/[0.05]`}
       >
         <motion.div
           style={{ y: reduceMotion ? 0 : parallaxY }}
-          className="relative w-full h-[110%] -top-[5%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="relative w-full h-[110%] -top-[5%] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
         >
           {event.cover ? (
             <Image
               src={event.cover}
               alt={event.coverAlt}
               fill
-              priority={index < 2}
-              sizes="(max-width: 1024px) 100vw, 700px"
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
           ) : (
@@ -68,13 +68,13 @@ function EventCard({ event, index }: { event: GalleryEvent; index: number }) {
         {/* Hover View Label with Arrow (bottom-left, fades in on pointer hover only) */}
         <div className="hidden lg:flex absolute bottom-5 left-5 items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-950/80 backdrop-blur-md text-xs font-mono uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
           <span>View</span>
-          <IconArrowUpRight size={14} className="text-[#93c5fd]" />
+          <IconArrowUpRight size={14} className="text-accent-signal" />
         </div>
       </div>
 
       {/* Meta Block Below Image */}
       <div className="mt-4 sm:mt-5 flex flex-col gap-2">
-        {/* Row 1: Title (shifts right 8px on hover, max 2 lines) */}
+        <span className="font-mono text-[11px] text-white/50 tracking-wider uppercase">{event.series}</span>
         <h3
           className="font-sans font-medium tracking-[-0.03em] leading-[1.1] text-white transition-transform duration-300 group-hover:translate-x-2"
           style={{ fontSize: "clamp(1.5rem, 2.4vw, 2.25rem)" }}
@@ -82,12 +82,10 @@ function EventCard({ event, index }: { event: GalleryEvent; index: number }) {
           {event.title}
         </h3>
 
-        {/* Row 2: Date + Location (left), Photo count (right) */}
-        <div className="flex items-center justify-between text-[13px] font-mono text-white/55">
-          <span>
-            {formattedDate} · {event.location}
-          </span>
-          <span className="tabular-nums shrink-0">{photoCountLabel}</span>
+        <p className="max-w-[50ch] text-sm leading-relaxed text-white/65">{event.summary}</p>
+        <div className="mt-2 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs font-mono text-white/55">
+          <span>{event.location}</span>
+          <span className="tabular-nums shrink-0">{photoCountLabel} <IconArrowUpRight size={15} className="inline-block align-text-bottom ml-1 text-white/75" /></span>
         </div>
       </div>
     </Link>
@@ -99,48 +97,29 @@ export function GalleryEvents({ events, onClearFilters }: GalleryEventsProps) {
     return (
       <div className="py-24 max-w-xl mx-auto px-6">
         <EmptyResults
-          message="No exhibitions match your selected filter criteria."
+          message="No collections match your selected filters."
           onClear={onClearFilters}
         />
       </div>
     );
   }
 
-  // Split into 2 columns for >=1024px offset layout
-  const col1 = events.filter((_, idx) => idx % 2 === 0);
-  const col2 = events.filter((_, idx) => idx % 2 === 1);
-
   return (
     <section
-      aria-label="Exhibitions and Spatial Events"
-      style={{
-        paddingLeft: TOKENS.paddingInline,
-        paddingRight: TOKENS.paddingInline,
-      }}
-      className="w-full max-w-[1440px] mx-auto py-16 sm:py-24 lg:py-32"
+      aria-label="Visual collections"
+      style={{ paddingInline: TOKENS.paddingInline }}
+      className="w-full max-w-[1440px] mx-auto py-12 sm:py-20 lg:pb-36"
     >
-      {/* Mobile / Tablet: Single Column List (<1024px) */}
-      <div className="flex flex-col gap-12 sm:gap-16 lg:hidden">
-        {events.map((event, idx) => (
-          <EventCard key={event.slug} event={event} index={idx} />
-        ))}
+      <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
+        <h2 className="text-2xl tracking-tight font-medium sm:text-4xl">Selected studies</h2>
+        <span className="font-mono text-xs text-white/50">{events.length} COLLECTIONS</span>
       </div>
-
-      {/* Desktop: 2-Column Offset Editorial Layout (>=1024px, Column 2 offset down by 14vh) */}
-      <div className="hidden lg:grid grid-cols-2 gap-16 xl:gap-24 items-start">
-        {/* Column 1 */}
-        <div className="flex flex-col gap-24">
-          {col1.map((event, idx) => (
-            <EventCard key={event.slug} event={event} index={idx * 2} />
-          ))}
-        </div>
-
-        {/* Column 2 (Offset down by 14vh) */}
-        <div className="flex flex-col gap-24 pt-[14vh]">
-          {col2.map((event, idx) => (
-            <EventCard key={event.slug} event={event} index={idx * 2 + 1} />
-          ))}
-        </div>
+      <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2 md:gap-y-16 lg:gap-x-20">
+        {events.map((event, index) => (
+          <div key={event.slug} className={index % 2 === 1 ? "lg:translate-y-16" : ""}>
+            <EventCard event={event} index={index} />
+          </div>
+        ))}
       </div>
     </section>
   );

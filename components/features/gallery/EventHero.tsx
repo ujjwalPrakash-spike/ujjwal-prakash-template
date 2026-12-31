@@ -33,7 +33,7 @@ export function EventHero({ event }: EventHeroProps) {
   return (
     <section
       ref={heroRef}
-      aria-label={`${event.title} Exhibition Header`}
+      aria-label={`${event.title} Collection header`}
       style={{
         paddingLeft: NAV_INSET,
         paddingRight: NAV_INSET,
@@ -54,7 +54,7 @@ export function EventHero({ event }: EventHeroProps) {
               src={event.cover}
               alt={event.coverAlt}
               fill
-              priority
+              preload
               sizes="100vw"
               className="object-cover"
             />
@@ -71,12 +71,12 @@ export function EventHero({ event }: EventHeroProps) {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         <Link
           href="/gallery"
-          className="group inline-flex items-center gap-2.5 text-[13px] font-mono uppercase tracking-wider text-white/70 hover:text-white transition-colors py-2 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm"
+          className="group inline-flex items-center gap-2.5 text-[13px] font-mono uppercase tracking-wider text-white/70 hover:text-white transition-colors py-2 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm"
         >
           <IconArrowLeft size={16} className="text-white/60 group-hover:text-white transition-colors" />
           <span className="relative">
             Gallery Archive
-            <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#93c5fd] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+            <span className="absolute bottom-0 left-0 w-full h-[1px] bg-accent-signal scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
           </span>
         </Link>
       </div>
@@ -85,7 +85,7 @@ export function EventHero({ event }: EventHeroProps) {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto flex flex-col justify-end mt-16 sm:mt-24">
         {/* Eyebrow / Series */}
         <div className="mb-3 sm:mb-4">
-          <span className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.14em] text-[#93c5fd]">
+          <span className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.14em] text-accent-signal">
             {event.series}
           </span>
         </div>

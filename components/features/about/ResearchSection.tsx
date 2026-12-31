@@ -1,4 +1,4 @@
-// Chapter 03: Research and Development on dark surface.
+// Chapter 03: Engineering and development on a dark surface.
 
 import React from "react";
 import Image from "next/image";
@@ -29,7 +29,7 @@ export function ResearchSection({
       <div className="mx-auto max-w-[1440px]">
         <ChapterHeader index={content.index} title={content.title} tone="dark" />
 
-        {/* Intro copy and Cleanroom Image */}
+        {/* Intro copy and car image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16 lg:mb-24">
           <div className="lg:col-span-7 flex flex-col gap-6">
             {content.paragraphs.map((p, idx) => (
@@ -54,10 +54,10 @@ export function ResearchSection({
           </div>
         </div>
 
-        {/* Typographic index of 15 Centres and Facilities */}
+        {/* Typographic index of engineering disciplines */}
         <div className="w-full">
           <h3 className="text-[13px] uppercase tracking-[0.12em] text-white/50 mb-8">
-            Centres and Facilities
+            Engineering disciplines
           </h3>
           <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 border-t border-white/10">
             {centres.map((centre) => (

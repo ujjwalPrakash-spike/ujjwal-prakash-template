@@ -15,7 +15,7 @@ Events live in [`lib/gallery/data.ts`](file:///home/ujjwal/Desktop/08%20Startups
   series: "Architecture & Spatial", // "Architecture & Spatial" | "Kinetic Systems" | "Material Research"
   date: "2026-05-20",               // ISO YYYY-MM-DD string
   location: "Zurich, Switzerland",
-  cover: "/template/backgroundhero-poster.jpg",
+  cover: "/media/curated/track/race-speed.webp",
   coverAlt: "Monolithic structural carbon chassis exhibition",
   summary: "A bespoke tension pavilion with automated aerodynamic surface baffles.",
   videos: ["film-01"],             // IDs from lib/gallery/films.ts
@@ -67,7 +67,7 @@ Films live in [`lib/gallery/films.ts`](file:///home/ujjwal/Desktop/08%20Startups
   duration: "05:14",
   provider: "youtube", // "youtube" | "vimeo"
   videoId: "dQw4w9WgXcQ",
-  poster: "/template/backgroundhero-poster.jpg" // Optional poster
+  poster: "/media/curated/track/race-speed.webp" // Optional poster
 }
 ```
 

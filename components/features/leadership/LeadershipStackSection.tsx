@@ -1,26 +1,23 @@
+// Scroll-linked archive cards connecting the homepage to the core site routes.
 import { LEADERSHIP_SECTION_DATA } from "@/lib/home/leadership";
 import { LeadershipCard } from "./LeadershipCard";
 
 export function LeadershipStackSection() {
-  const { sectionTag, heading, subheading, cards } =
+  const { heading, subheading, cards } =
     LEADERSHIP_SECTION_DATA;
 
   return (
-    <section className="relative w-full bg-white px-4 pt-20 sm:px-6 sm:pt-28 md:px-12 lg:px-20 pb-0 text-black">
-      <div className="mx-auto mb-16 max-w-7xl">
-        <div className="inline-flex items-center gap-2 rounded-md border border-black/10 bg-black/[0.03] px-3 py-1 text-xs font-semibold tracking-wider text-black/70 uppercase">
-          <span>{sectionTag}</span>
-        </div>
-
-        <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-neutral-950 sm:text-4xl md:text-5xl lg:text-6xl">
+    <section data-nav-surface="light" aria-labelledby="archive-heading" className="relative isolate w-full bg-paper px-[var(--nav-inset)] pt-[clamp(3.5rem,8vw,8rem)] pb-12 md:pb-20 text-black">
+      <div className="mx-auto mb-10 max-w-[1600px] grid gap-5 lg:grid-cols-[1.3fr_.7fr] lg:items-end lg:gap-14">
+        <h2 id="archive-heading" className="font-medium tracking-[-0.06em] text-neutral-950 text-[clamp(3rem,7vw,7rem)] leading-[0.95]">
           {heading}
         </h2>
-        <p className="mt-4 max-w-3xl text-base text-neutral-600 sm:text-lg md:text-xl leading-relaxed">
+        <p className="max-w-[38ch] text-lg text-neutral-600 lg:text-xl leading-snug">
           {subheading}
         </p>
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-col space-y-16 pb-32">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-6 md:gap-8">
         {cards.map((card, index) => (
           <LeadershipCard
             key={card.id}

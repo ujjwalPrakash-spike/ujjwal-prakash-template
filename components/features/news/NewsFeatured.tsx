@@ -47,7 +47,7 @@ export function NewsFeatured({ post }: NewsFeaturedProps) {
         <Link
           href={`/news/${post.slug}`}
           aria-label={`Featured: ${post.title}, ${dateStr}`}
-          className="group block outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-lg"
+          className="group block outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-lg"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             {/* Cols 1-8: Cover Aspect-[16/10] with Parallax & Hover Scale */}
@@ -62,9 +62,9 @@ export function NewsFeatured({ post }: NewsFeaturedProps) {
                       src={post.cover}
                       alt={post.coverAlt || post.title}
                       fill
-                      priority
+                      loading="lazy"
                       sizes="(max-width: 1024px) 100vw, 920px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
                     />
                   </motion.div>
                 </div>
@@ -78,7 +78,7 @@ export function NewsFeatured({ post }: NewsFeaturedProps) {
             {/* Cols 9-12: Editorial Text Block */}
             <div className="lg:col-span-4 flex flex-col justify-end">
               <span className="text-[13px] font-mono uppercase tracking-[0.12em] text-white/60 mb-3 block">
-                {post.category} FEATURED
+                FEATURED / {post.category}
               </span>
 
               <h2
@@ -102,11 +102,11 @@ export function NewsFeatured({ post }: NewsFeaturedProps) {
               <div className="inline-flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-white">
                 <span className="relative">
                   Read story
-                  <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#93c5fd] transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-accent-signal transition-all duration-300 group-hover:w-full" />
                 </span>
                 <IconArrowRight
                   size={16}
-                  className="transition-transform duration-300 group-hover:translate-x-1.5 text-[#93c5fd]"
+                  className="transition-transform duration-300 group-hover:translate-x-1.5 text-accent-signal"
                 />
               </div>
             </div>

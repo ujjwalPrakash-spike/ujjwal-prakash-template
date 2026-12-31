@@ -22,7 +22,7 @@ interface MerchProductIndexProps {
 
 export function MerchProductIndex({
   products,
-  viewMode = "list",
+  viewMode = "grid",
   onSelectProduct,
   onClearFilters,
 }: MerchProductIndexProps) {
@@ -58,7 +58,9 @@ export function MerchProductIndex({
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       // Don't intercept if user is typing in input or select
-      const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest("#catalogue")) return;
+      const tag = target.tagName.toLowerCase();
       if (tag === "input" || tag === "select" || tag === "textarea") return;
 
       if (viewMode === "list" && products.length > 0) {
@@ -92,7 +94,7 @@ export function MerchProductIndex({
         title="Catalogue"
         count={`${products.length} items`}
         tone="dark"
-        lead="Technical outerwear, trackside carry systems, and numbered objects. Select any item for complete specifications."
+        lead="A photographic concept collection. Select an object to see its visual reference and details."
       />
 
       {products.length === 0 ? (
@@ -130,9 +132,9 @@ export function MerchProductIndex({
                   aria-label={`${product.name}, ${formatMerchPrice(product.price)}`}
                   style={{
                     borderRadius: TOKENS.radiusPortrait,
-                    padding: "clamp(16px, 2.5vw, 32px)",
+                    padding: 0,
                   }}
-                  className="relative w-full aspect-[4/5] bg-white/5 overflow-hidden flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 transition-colors duration-300 group-hover:bg-white/[0.08]"
+                  className="relative w-full aspect-[4/5] bg-white/5 overflow-hidden flex items-center justify-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent-signal focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 transition-colors duration-300 group-hover:bg-white/[0.08]"
                 >
                   {/* Centered Product Image */}
                   <div className="relative w-full h-full flex items-center justify-center">
@@ -142,7 +144,7 @@ export function MerchProductIndex({
                         alt={primaryImage.alt || product.name}
                         fill
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 400px"
-                        className={`object-contain transition-transform duration-500 ease-out select-none pointer-events-none ${
+                        className={`object-cover transition-transform duration-500 ease-out select-none pointer-events-none ${
                           shouldReduceMotion ? "" : "group-hover:scale-[1.04]"
                         }`}
                       />
@@ -230,7 +232,7 @@ export function MerchProductIndex({
                     }}
                     onFocus={() => setActiveIndex(idx)}
                     aria-label={`${product.name}, ${formatMerchPrice(product.price)}`}
-                    className="w-full text-left py-[clamp(20px,3.2vh,34px)] border-b border-white/10 flex items-center justify-between group outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd] rounded-sm cursor-pointer"
+                    className="w-full text-left py-[clamp(20px,3.2vh,34px)] border-b border-white/10 flex items-center justify-between group outline-none focus-visible:ring-2 focus-visible:ring-accent-signal rounded-sm cursor-pointer"
                   >
                     <div className="flex items-center gap-4 sm:gap-6 flex-1 min-w-0 pr-4">
                       {/* Mobile thumbnail (hidden on desktop) */}
@@ -310,7 +312,7 @@ export function MerchProductIndex({
                 <span className="font-mono text-xs uppercase tracking-widest text-white/40">
                   {String(activeIndex + 1).padStart(2, "0")} / {String(products.length).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#93c5fd]">
+                <span className="font-mono text-xs uppercase tracking-widest text-accent-signal">
                   {activeProduct.category}
                 </span>
               </div>
@@ -351,7 +353,7 @@ export function MerchProductIndex({
                         onFocus={() => setActiveImageIndex(i)}
                         className={`relative w-14 h-14 rounded-full shrink-0 p-1 flex items-center justify-center cursor-pointer transition-all outline-none ${
                           isSelected
-                            ? "ring-2 ring-[#93c5fd] ring-offset-2 ring-offset-neutral-950 bg-white/10"
+                            ? "ring-2 ring-accent-signal ring-offset-2 ring-offset-neutral-950 bg-white/10"
                             : "bg-white/5 opacity-60 hover:opacity-100"
                         }`}
                       >

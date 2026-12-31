@@ -26,22 +26,22 @@ export function ArticleHero({ post }: ArticleHeroProps) {
         paddingLeft: TOKENS.paddingInline,
         paddingRight: TOKENS.paddingInline,
       }}
-      className="relative w-full min-h-[70svh] bg-neutral-950 text-white flex flex-col justify-between pt-24 pb-12 select-none"
+      className="relative w-full bg-neutral-950 text-white flex flex-col justify-between pt-24 pb-12 select-none"
     >
       <div className="w-full max-w-[1440px] mx-auto flex flex-col justify-between flex-1">
         {/* Back Link to /news */}
         <div className="mb-12">
           <Link
             href="/news"
-            className="group inline-flex items-center gap-2 text-[13px] font-mono text-white/70 hover:text-white transition-colors outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm py-1"
+            className="group inline-flex items-center gap-2 text-[13px] font-mono text-white/70 hover:text-white transition-colors outline-none focus-visible:outline-2 focus-visible:outline-accent-signal rounded-sm py-1"
           >
             <IconArrowLeft
               size={15}
-              className="transition-transform duration-300 group-hover:-translate-x-1 text-[#93c5fd]"
+              className="transition-transform duration-300 group-hover:-translate-x-1 text-accent-signal"
             />
             <span className="relative">
-              News & Dispatches
-              <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#93c5fd] transition-all duration-300 group-hover:w-full" />
+              Journal
+              <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-accent-signal transition-all duration-300 group-hover:w-full" />
             </span>
           </Link>
         </div>
@@ -50,7 +50,7 @@ export function ArticleHero({ post }: ArticleHeroProps) {
         <div className="flex flex-col justify-end">
           {/* Category Eyebrow */}
           <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 mb-4 block">
-            {post.category} DISPATCH
+            {post.category} / JOURNAL
           </span>
 
           {/* Monumental Article Title */}
@@ -69,7 +69,7 @@ export function ArticleHero({ post }: ArticleHeroProps) {
             {post.author && (
               <>
                 <span className="w-[1px] h-3.5 bg-white/15" />
-                <span className="text-white/80">DISPATCH BY {post.author.toUpperCase()}</span>
+                <span className="text-white/80">{post.author.toUpperCase()}</span>
               </>
             )}
           </div>
@@ -94,13 +94,13 @@ export function ArticleHero({ post }: ArticleHeroProps) {
               ease: TOKENS.ease,
             }}
             style={{ borderRadius: TOKENS.radiusImage }}
-            className="relative w-full aspect-[21/9] mt-12 overflow-hidden bg-white/[0.05]"
+            className="relative w-full aspect-[4/3] sm:aspect-[16/9] mt-8 sm:mt-12 overflow-hidden bg-white/[0.05]"
           >
             <Image
               src={post.cover}
               alt={post.coverAlt || post.title}
               fill
-              priority
+              preload
               sizes="(max-width: 1440px) 100vw, 1440px"
               className="object-cover"
             />

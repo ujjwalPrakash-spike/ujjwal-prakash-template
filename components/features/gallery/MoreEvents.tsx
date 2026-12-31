@@ -15,7 +15,7 @@ interface MoreEventsProps {
 export function MoreEvents({ prev, next }: MoreEventsProps) {
   return (
     <section
-      aria-label="Adjacent Exhibitions"
+      aria-label="Adjacent collections"
       style={{
         paddingLeft: NAV_INSET,
         paddingRight: NAV_INSET,
@@ -27,11 +27,11 @@ export function MoreEvents({ prev, next }: MoreEventsProps) {
         {prev && (
           <Link
             href={`/gallery/${prev.slug}`}
-            className="group flex flex-col sm:flex-row sm:items-center justify-between py-8 sm:py-10 transition-colors hover:text-[#93c5fd] outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="group flex flex-col sm:flex-row sm:items-center justify-between py-8 sm:py-10 transition-colors hover:text-accent-signal outline-none focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 group-hover:text-[#93c5fd] transition-colors">
-                Previous Exhibition
+              <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 group-hover:text-accent-signal transition-colors">
+                Previous collection
               </span>
               <h3
                 className="font-sans font-medium tracking-tight text-white group-hover:text-white transition-colors"
@@ -50,11 +50,11 @@ export function MoreEvents({ prev, next }: MoreEventsProps) {
         {next && (
           <Link
             href={`/gallery/${next.slug}`}
-            className="group flex flex-col sm:flex-row sm:items-center justify-between py-8 sm:py-10 transition-colors hover:text-[#93c5fd] outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="group flex flex-col sm:flex-row sm:items-center justify-between py-8 sm:py-10 transition-colors hover:text-accent-signal outline-none focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <div className="flex flex-col gap-2">
-              <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 group-hover:text-[#93c5fd] transition-colors">
-                Next Exhibition
+              <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 group-hover:text-accent-signal transition-colors">
+                Next collection
               </span>
               <h3
                 className="font-sans font-medium tracking-tight text-white group-hover:text-white transition-colors"
@@ -72,17 +72,17 @@ export function MoreEvents({ prev, next }: MoreEventsProps) {
         {/* All Galleries Row */}
         <Link
           href="/gallery"
-          className="group flex flex-col sm:flex-row sm:items-center justify-between py-8 sm:py-10 transition-colors hover:text-[#93c5fd] outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+          className="group flex flex-col sm:flex-row sm:items-center justify-between py-8 sm:py-10 transition-colors hover:text-accent-signal outline-none focus-visible:outline-2 focus-visible:outline-accent-signal"
         >
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 group-hover:text-[#93c5fd] transition-colors">
+            <span className="text-[13px] font-mono uppercase tracking-[0.14em] text-white/50 group-hover:text-accent-signal transition-colors">
               Index
             </span>
             <h3
               className="font-sans font-medium tracking-tight text-white group-hover:text-white transition-colors"
               style={{ fontSize: "clamp(1.5rem, 3vw, 2.75rem)" }}
             >
-              All Exhibition Archives
+              All collections
             </h3>
           </div>
           <div className="mt-4 sm:mt-0">

@@ -3,7 +3,6 @@
 
 import React, { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Navbar } from "@/components/features/navigation/Navbar";
 import { NewsHero } from "./NewsHero";
 import { NewsFilterBar } from "./NewsFilterBar";
 import { NewsFeatured } from "./NewsFeatured";
@@ -83,10 +82,12 @@ function NewsContent() {
     });
   }, [selectedCategory, selectedYear, searchQuery, selectedTag]);
 
-  const monthGroups = useMemo(
-    () => groupPostsByMonth(filteredPosts),
-    [filteredPosts]
+  // The featured article has its own placement; show it in the archive only when filtering.
+  const archivePosts = useMemo(
+    () => isFiltering ? filteredPosts : filteredPosts.filter((post) => post.slug !== featuredPost?.slug),
+    [filteredPosts, isFiltering, featuredPost]
   );
+  const monthGroups = useMemo(() => groupPostsByMonth(archivePosts), [archivePosts]);
 
   const handleClearFilters = () => {
     setSelectedCategory("all");
@@ -101,7 +102,6 @@ function NewsContent() {
 
   return (
     <div className="relative w-full min-h-screen bg-neutral-950 text-white flex flex-col">
-      <Navbar tone="dark" variant="bar" />
 
       {/* Hero */}
       <NewsHero
@@ -131,7 +131,7 @@ function NewsContent() {
       {/* Light Band Archive */}
       <NewsArchive
         groups={monthGroups}
-        totalFiltered={filteredPosts.length}
+        totalFiltered={archivePosts.length}
         onClearFilters={handleClearFilters}
       />
 

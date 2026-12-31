@@ -1,9 +1,9 @@
-// Type definitions for Gallery events, photo items, filter options, and films.
+// Typed media and collection definitions for the editorial archive.
 
-export type GallerySeries = "Architecture & Spatial" | "Kinetic Systems" | "Material Research";
+export type GallerySeries = "Track & Motion" | "Machine & Form" | "People & Practice";
 
 export interface GalleryPhoto {
-  src?: string;
+  src: string;
   width: number;
   height: number;
   alt: string;
@@ -14,24 +14,21 @@ export interface GalleryEvent {
   slug: string;
   title: string;
   series: GallerySeries;
-  date: string; // ISO date string (YYYY-MM-DD)
+  date: string;
   location: string;
-  cover?: string;
+  cover: string;
   coverAlt: string;
   summary?: string;
   photos: GalleryPhoto[];
-  videos?: string[]; // IDs referencing films
+  videos?: string[];
 }
-
-export type FilmProvider = "youtube" | "vimeo";
 
 export interface FilmItem {
   id: string;
   title: string;
-  duration: string;
-  provider: FilmProvider;
-  videoId: string;
-  poster?: string;
+  duration?: string;
+  src: string;
+  poster: string;
 }
 
 export type Density = "S" | "M" | "L";

@@ -1,11 +1,10 @@
 "use client";
 
-// Chapter 01: Complete "About IIT Kanpur" section combining Hero typography, facts, narrative, and campus imagery on dark surface.
+// Chapter 01: About Apex Works, its concept, and motorsport imagery.
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Navbar } from "@/components/features/navigation/Navbar";
 import { RevealText, RevealImage } from "@/components/shared/motion/Reveal";
 import { ABOUT_TOKENS } from "@/lib/about/tokens";
 import { ABOUT_HERO_CONTENT, ABOUT_INTRO_CONTENT } from "@/lib/about/content";
@@ -64,10 +63,9 @@ export function AboutHero({
   return (
     <section
       id="about"
-      aria-label="About IIT Kanpur"
-      className="relative w-full bg-neutral-950 text-white scroll-mt-[var(--header-stack-h)] pt-16"
+      aria-label="About Apex Works"
+      className="relative w-full bg-neutral-950 text-white scroll-mt-[var(--header-stack-h)] pt-[var(--nav-h)]"
     >
-      <Navbar tone="dark" variant="bar" />
 
       {/* Hero Header Block */}
       <div
@@ -127,7 +125,7 @@ export function AboutHero({
         </div>
       </div>
 
-      {/* Narrative & Campus Imagery Block */}
+      {/* Narrative & editorial image */}
       <div
         className="mx-auto max-w-[1440px]"
         style={{
@@ -158,7 +156,7 @@ export function AboutHero({
           </div>
         </div>
 
-        {/* Entrance wall image */}
+        {/* Circuit image */}
         <RevealImage className="relative w-full aspect-[4/3] sm:aspect-[21/9]">
           <Image
             src={introContent.image.src}

@@ -1,155 +1,20 @@
-"use client";
-
+// Persistent oversized editorial masthead anchoring the changing film sequence.
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { IconArrowDownRight } from "@tabler/icons-react";
 
 export function HeroContent() {
-  const shouldReduceMotion = useReducedMotion();
-  const cinematicEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-  const eyebrowVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.35 : 0.5,
-        delay: shouldReduceMotion ? 0.05 : 0.1,
-        ease: cinematicEase,
-      },
-    },
-  };
-
-  const line1Variants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 },
-    visible: {
-      y: "0%",
-      opacity: 1,
-      transition: {
-        duration: shouldReduceMotion ? 0.35 : 0.65,
-        delay: shouldReduceMotion ? 0.1 : 0.22,
-        ease: cinematicEase,
-      },
-    },
-  };
-
-  const line2Variants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0 },
-    visible: {
-      y: "0%",
-      opacity: 1,
-      transition: {
-        duration: shouldReduceMotion ? 0.35 : 0.65,
-        delay: shouldReduceMotion ? 0.15 : 0.31,
-        ease: cinematicEase,
-      },
-    },
-  };
-
-  const subcopyVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.35 : 0.55,
-        delay: shouldReduceMotion ? 0.2 : 0.48,
-        ease: cinematicEase,
-      },
-    },
-  };
-
-  const ctaVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.35 : 0.55,
-        delay: shouldReduceMotion ? 0.25 : 0.62,
-        ease: cinematicEase,
-      },
-    },
-  };
-
   return (
-    <div className="w-full flex flex-col items-center lg:items-start text-center lg:text-left gap-[clamp(10px,2vh,24px)] [@media(max-height:640px)]:gap-2.5">
-      {/* Eyebrow */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={eyebrowVariants}
-        className="inline-flex items-center gap-2 max-w-full [@media(max-height:520px)]:hidden"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#93c5fd] shrink-0" />
-        <span
-          className="font-mono font-semibold tracking-[0.14em] text-white/85 uppercase truncate sm:whitespace-normal"
-          style={{ fontSize: "clamp(10px, 1.1vw, 12px)" }}
-        >
-          ATELIER 2026
-        </span>
-      </motion.div>
-
-      {/* Two-line Headline */}
-      <h1
-        className="text-white font-semibold tracking-[-0.02em] leading-[1.05]"
-        style={{ fontSize: "clamp(2rem, min(4.6vw, 8vh), 4.75rem)" }}
-      >
-        <div className="overflow-hidden">
-          <motion.span
-            initial="hidden"
-            animate="visible"
-            variants={line1Variants}
-            className="block lg:whitespace-nowrap"
-          >
-            Engineering digital prestige
-          </motion.span>
-        </div>
-        <div className="overflow-hidden">
-          <motion.span
-            initial="hidden"
-            animate="visible"
-            variants={line2Variants}
-            className="block lg:whitespace-nowrap"
-          >
-            for speed and atelier.
-          </motion.span>
-        </div>
+    <div className="hero-masthead relative flex flex-col items-start">
+      <p className="font-mono uppercase text-[11px] sm:text-xs tracking-[0.15em] text-white/75 mb-5">Independent motorsport editorial</p>
+      <h1 className="font-medium text-[clamp(4.6rem,11.5vw,12.8rem)] leading-[0.78] tracking-[-0.085em] text-white">
+        Form<br />follows<br /><span className="text-accent-signal">speed.</span>
       </h1>
-
-      {/* Subcopy */}
-      <motion.p
-        initial="hidden"
-        animate="visible"
-        variants={subcopyVariants}
-        className="text-white/75 font-normal leading-relaxed max-w-[50ch] [@media(max-height:640px)]:hidden"
-        style={{ fontSize: "clamp(14px, min(1.15vw, 2.2vh), 18px)" }}
-      >
-        Ultra-high framerate web architecture, physics-based motion, and editorial commerce engineered for racing teams, luxury ateliers, and hardware pioneers.
-      </motion.p>
-
-      {/* CTAs */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={ctaVariants}
-        className="flex flex-col min-[480px]:flex-row items-stretch min-[480px]:items-center gap-3 w-full min-[480px]:w-auto"
-      >
-        <Link
-          href="/merch"
-          className="h-[clamp(40px,5.5vh,48px)] px-6 rounded-md bg-white text-black font-semibold text-sm inline-flex items-center justify-center hover:bg-neutral-200 transition-colors shadow-sm active:scale-95"
-        >
-          Explore Lookbook & Merch
+      <div className="mt-8 flex flex-col gap-5">
+        <p className="text-base lg:text-lg leading-snug max-w-[27ch] text-white/80">The craft behind the car. The people behind the race.</p>
+        <Link href="#frame-study" className="inline-flex self-start items-center gap-4 border-b border-accent-signal pb-2 text-sm font-medium text-accent-signal hover:text-white transition-colors">
+          Explore the frame dossier <IconArrowDownRight size={18} stroke={1.6} />
         </Link>
-        <Link
-          href="#specs"
-          className="h-[clamp(40px,5.5vh,48px)] px-6 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-sm inline-flex items-center justify-center hover:bg-white/20 transition-colors active:scale-95"
-        >
-          View Telemetry & Specs
-        </Link>
-      </motion.div>
+      </div>
     </div>
   );
 }
-
-export default HeroContent;

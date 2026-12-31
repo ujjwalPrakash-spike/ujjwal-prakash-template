@@ -1,7 +1,4 @@
-/**
- * Single source of truth for About page headline statistics.
- * To reorder or update entries: modify the FACTS array below.
- */
+// Headline facts describing the Apex Works editorial concept.
 
 export interface FactItem {
   value: string;
@@ -11,28 +8,8 @@ export interface FactItem {
 }
 
 export const ABOUT_FACTS: FactItem[] = [
-  {
-    value: "1959",
-    label: "Established",
-    source: "Old About Page",
-    countUp: false,
-  },
-  {
-    value: "413+",
-    label: "Faculty members",
-    source: "Old About Page",
-    countUp: true,
-  },
-  {
-    value: "45,000+",
-    label: "Alumni network",
-    source: "Old About Page",
-    countUp: true,
-  },
-  {
-    value: "Top 5",
-    label: "Engineering institutes over decades",
-    source: "Old About Page",
-    countUp: false,
-  },
+  { value: "GT", label: "Racing inspiration" },
+  { value: "01", label: "Shared philosophy" },
+  { value: "24H", label: "Endurance mindset" },
+  { value: "360°", label: "Track to workshop" },
 ];

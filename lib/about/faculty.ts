@@ -1,7 +1,4 @@
-/**
- * 7 Faculty Awards ported verbatim from the old About page.
- * To modify or add awards: update FACULTY_AWARDS below.
- */
+// Race-team roles and disciplines, not claims of real affiliations.
 
 export interface FacultyAward {
   id: string;
@@ -9,11 +6,12 @@ export interface FacultyAward {
 }
 
 export const FACULTY_AWARDS: FacultyAward[] = [
-  { id: "01", name: "Padma Vibhushan" },
-  { id: "02", name: "Padmashree" },
-  { id: "03", name: "S. S. Bhatnagar (more than ten in number)" },
-  { id: "04", name: "Fellowship of Indian Academy of Engineering" },
-  { id: "05", name: "Fellowship of Indian Academy of Science" },
-  { id: "06", name: "Fellowship of National Academy of Science" },
-  { id: "07", name: "Humboldt and JSPS Fellowships" },
+  { id: "01", name: "Race engineering" },
+  { id: "02", name: "Driving & development" },
+  { id: "03", name: "Race strategy" },
+  { id: "04", name: "Mechanical preparation" },
+  { id: "05", name: "Performance analysis" },
+  { id: "06", name: "Production & logistics" },
+  { id: "07", name: "Creative direction" },
+  { id: "08", name: "Trackside photography" },
 ];

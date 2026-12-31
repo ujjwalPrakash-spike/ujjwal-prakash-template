@@ -1,7 +1,4 @@
-/**
- * Complete list of Notable Alumni ported verbatim from the old About page.
- * To add or reorder alumni: edit NOTABLE_ALUMNI below.
- */
+// Race programme disciplines presented as a compact editorial index.
 
 export interface NotableAlumnus {
   id: string;
@@ -10,74 +7,14 @@ export interface NotableAlumnus {
 }
 
 export const NOTABLE_ALUMNI: NotableAlumnus[] = [
-  {
-    id: "01",
-    name: "N.R. Narayana Murthy",
-    role: "Founder of Infosys",
-  },
-  {
-    id: "02",
-    name: "Pradeep S. Sindhu",
-    role: "Founder, Vice Chairman & CTO - Juniper Networks",
-  },
-  {
-    id: "03",
-    name: "Dr Ashok Jhunjhunwala",
-    role: "Padma Shri & Professor of Electrical Engg at IIT Madras",
-  },
-  {
-    id: "04",
-    name: "Dr Ashoke Sen",
-    role: "FRS & Padma Shri, Famous String Theorist",
-  },
-  {
-    id: "05",
-    name: "Subir Bose",
-    role: "Managing Director - Berger Paints",
-  },
-  {
-    id: "06",
-    name: "Mahesh Behari Lal",
-    role: "Chairman & MD, Hindustan Petroleum Corporation Ltd.",
-  },
-  {
-    id: "07",
-    name: "Satish Kumar Kaura",
-    role: "Chairman - MD Samtel Colour Limited",
-  },
-  {
-    id: "08",
-    name: "Vijay Mahajan",
-    role: "Former Dean of the Indian School of Business",
-  },
-  {
-    id: "09",
-    name: "Duvvuri Subbarao",
-    role: "22nd Governor of Reserve Bank of India",
-  },
-  {
-    id: "10",
-    name: "Pawan Kumar Goenka",
-    role: "Chief Operating Officer (COO) of Mahindra & Mahindra Ltd.",
-  },
-  {
-    id: "11",
-    name: "Late Professor Rajiv Motwani",
-    role: "Stanford University - Backed the founders of Google & Paypal",
-  },
-  {
-    id: "12",
-    name: "Manindra Agarwal, Nitin Saxena & Neeraj Kayal",
-    role: "Gave the first deterministic primality-proving algorithm famously known as AKS Primality Test. Authors received the 2006 Godel Prize & the 2006 Fulkerson Prize for this result",
-  },
-  {
-    id: "13",
-    name: "Prof. Arvind",
-    role: "JOHNSON Professor, MIT, USA",
-  },
-  {
-    id: "14",
-    name: "Rajeev Chawla",
-    role: "Secretary of E-governance, Govt. of Karnataka",
-  },
+  { id: "01", name: "Circuit familiarisation", role: "Understand the layout, surface and rhythm before refining pace." },
+  { id: "02", name: "Baseline setup", role: "Establish a repeatable reference for the weekend." },
+  { id: "03", name: "Free practice", role: "Gather feedback and compare the effect of small changes." },
+  { id: "04", name: "Qualifying", role: "Find a clear operating window for a short run." },
+  { id: "05", name: "Stint planning", role: "Balance consistency, traffic, conditions and endurance." },
+  { id: "06", name: "Pit operations", role: "Make every stop a coordinated sequence of checks and tasks." },
+  { id: "07", name: "Race communication", role: "Keep the driver and pit wall working from a shared picture." },
+  { id: "08", name: "Post-session review", role: "Connect timing, telemetry and driver observations." },
+  { id: "09", name: "Reliability checks", role: "Examine the car systematically after each demanding session." },
+  { id: "10", name: "Continuous development", role: "Carry forward the observations worth testing again." },
 ];

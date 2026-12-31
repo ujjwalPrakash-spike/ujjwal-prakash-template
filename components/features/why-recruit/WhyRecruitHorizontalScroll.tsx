@@ -1,343 +1,42 @@
-"use client";
-
-import React, { useRef, useEffect, useState } from "react";
-import Link from "next/link";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
-import { WHY_RECRUIT_PANELS, type WhyRecruitPanel } from "@/lib/home/why-recruit";
-
-function FactPanel({
-  panel,
-  index,
-  total,
-}: {
-  panel: WhyRecruitPanel;
-  index: number;
-  total: number;
-}) {
-  const idx = String(index + 1).padStart(2, "0");
-
-  return (
-    <li className="shrink-0 w-[80vw] md:w-[80vw] lg:w-[80vw] h-full flex flex-col border-r border-white/10 last:border-r-0">
-      <div className="flex-1 flex flex-col px-[clamp(24px,6vw,96px)] pt-[clamp(24px,4vh,48px)] pb-[clamp(24px,5vh,56px)]">
-        {/* Top row: category + index */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-auto">
-          <span className="text-[13px] uppercase tracking-[0.12em] text-white/60 font-normal">
-            {panel.category}
-          </span>
-          <span className="text-[13px] text-white/45">
-            {idx} / {String(total).padStart(2, "0")}
-          </span>
-        </div>
-
-        {/* Bottom-anchored block */}
-        <div className="mt-auto flex flex-col items-start gap-[clamp(8px,1.5vh,16px)]">
-          {/* Number */}
-          <div
-            className="font-medium tracking-[-0.04em] leading-[0.9] tabular-nums text-white"
-            style={{ fontSize: "clamp(4rem, min(19vw, 30vh), 19rem)" }}
-          >
-            {panel.number}
-            {panel.suffix ? (
-              <span className="text-white/60" style={{ fontSize: "40%" }}>
-                {panel.suffix}
-              </span>
-            ) : null}
-          </div>
-
-          {/* Label */}
-          <p
-            className="font-medium text-white"
-            style={{ fontSize: "clamp(20px, 2.2vw, 32px)" }}
-          >
-            {panel.label}
-          </p>
-
-          {/* Context */}
-          <p
-            className="font-normal text-white/65 max-w-[42ch] [@media(max-height:640px)]:hidden"
-            style={{ fontSize: "clamp(15px, 1.25vw, 18px)" }}
-          >
-            {panel.context}
-          </p>
-        </div>
-      </div>
-    </li>
-  );
-}
-
-function IntroPanel() {
-  return (
-    <li className="shrink-0 w-[80vw] md:w-[80vw] lg:w-[80vw] h-full flex flex-col border-r border-white/10">
-      <div className="flex-1 flex flex-col px-[clamp(24px,6vw,96px)] pt-[clamp(24px,4vh,48px)] pb-[clamp(24px,5vh,56px)]">
-        {/* Top row */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-auto">
-          <span className="text-[13px] uppercase tracking-[0.12em] text-white/60 font-normal">
-            SPECIFICATIONS 2026
-          </span>
-          <span className="text-[13px] text-white/45">
-            OVERVIEW
-          </span>
-        </div>
-
-        {/* Bottom-anchored block */}
-        <div className="mt-auto flex flex-col items-start gap-[clamp(8px,1.5vh,16px)]">
-          <h2
-            className="font-medium tracking-[-0.03em] text-white leading-tight max-w-[14ch]"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}
-          >
-            Precision telemetry & physics.
-          </h2>
-          <p
-            className="text-white/75 font-normal"
-            style={{ fontSize: "clamp(15px, 1.25vw, 18px)" }}
-          >
-            Benchmarked at the limits of track engineering and digital luxury.
-          </p>
-          <p className="text-white/40 text-[13px] font-normal">
-            Figures: Dyno, wind tunnel, and laser track telemetry arrays.
-          </p>
-        </div>
-      </div>
-    </li>
-  );
-}
-
-function CtaPanel() {
-  return (
-    <li className="shrink-0 w-[90vw] h-full flex flex-col">
-      <div className="flex-1 flex flex-col px-[clamp(24px,6vw,96px)] pt-[clamp(24px,4vh,48px)] pb-[clamp(24px,5vh,56px)]">
-        {/* Top row matching all other panels */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-auto">
-          <span className="text-[13px] uppercase tracking-[0.12em] text-white/60 font-normal">
-            COMMISSION & ATELIER
-          </span>
-          <span className="text-[13px] text-white/45">
-            NEXT STEP
-          </span>
-        </div>
-
-        {/* Bottom-anchored block sharing exact baseline */}
-        <div className="mt-auto flex flex-col items-start gap-[clamp(8px,1.5vh,16px)]">
-          <h2
-            className="font-medium tracking-[-0.03em] text-white leading-tight"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}
-          >
-            Deploy for your brand.
-          </h2>
-          <p
-            className="text-white/75 font-normal max-w-[46ch]"
-            style={{ fontSize: "clamp(15px, 1.25vw, 18px)" }}
-          >
-            Bespoke digital architecture delivered in 48 hours for racing teams, luxury ateliers, and hardware pioneers.
-          </p>
-          <div className="flex flex-col min-[480px]:flex-row items-stretch min-[480px]:items-center gap-3 mt-2 w-full min-[480px]:w-auto">
-            <Link
-              href="/merch"
-              className="h-[clamp(40px,5.5vh,48px)] px-6 rounded-md bg-white text-black font-semibold text-sm inline-flex items-center justify-center hover:bg-neutral-200 transition-colors shadow-sm active:scale-95"
-            >
-              Explore Lookbook & Merch
-            </Link>
-            <Link
-              href="/about"
-              className="h-[clamp(40px,5.5vh,48px)] px-6 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-sm inline-flex items-center justify-center hover:bg-white/20 transition-colors active:scale-95"
-            >
-              Atelier Story & Philosophy
-            </Link>
-          </div>
-        </div>
-      </div>
-    </li>
-  );
-}
+// An image-led editorial introduction that replaces the old numerical claims.
+import Image from "next/image";
+import { WHY_RECRUIT_PANELS } from "@/lib/home/why-recruit";
 
 export function WhyRecruitHorizontalScroll({ className = "" }: { className?: string }) {
-  const shouldReduceMotion = useReducedMotion();
-  const panels = WHY_RECRUIT_PANELS;
-  const totalFact = panels.length;
-
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLOListElement | null>(null);
-  const [dims, setDims] = useState({ trackWidth: 0, viewportWidth: 1, isMobile: false });
-
-  useEffect(() => {
-    const update = () => {
-      const vw = window.innerWidth;
-      const tw = trackRef.current?.scrollWidth ?? 0;
-      setDims({ trackWidth: tw, viewportWidth: vw, isMobile: vw < 768 });
-    };
-
-    const raf = requestAnimationFrame(update);
-
-    window.addEventListener("resize", update);
-    const ro = new ResizeObserver(update);
-    if (trackRef.current) ro.observe(trackRef.current);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", update);
-      ro.disconnect();
-    };
-  }, []);
-
-  const { trackWidth, viewportWidth, isMobile } = dims;
-
-  const scrollRange = Math.max(1, trackWidth - viewportWidth);
-  const scrollHeight = Math.min(scrollRange, viewportWidth * 3);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  const x = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, -scrollRange]
-  );
-
-  // Mobile / reduced-motion: vertical stack
-  if (isMobile || shouldReduceMotion) {
-    return (
-      <section
-        id="specs"
-        className={`relative w-full bg-neutral-950 text-white ${className}`}
-      >
-        <ol className="flex flex-col">
-          <li className="min-h-[60svh] flex flex-col px-[clamp(24px,6vw,96px)] pt-[clamp(24px,4vh,48px)] pb-[clamp(24px,5vh,56px)] border-b border-white/10">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-auto">
-              <span className="text-[13px] uppercase tracking-[0.12em] text-white/60 font-normal">
-                SPECIFICATIONS 2026
-              </span>
-              <span className="text-[13px] text-white/45">
-                OVERVIEW
-              </span>
-            </div>
-            <div className="mt-auto flex flex-col items-start gap-[clamp(8px,1.5vh,16px)]">
-              <h2
-                className="font-medium tracking-[-0.03em] text-white leading-tight max-w-[14ch]"
-                style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}
-              >
-                Precision telemetry & physics.
-              </h2>
-              <p className="text-white/75 font-normal" style={{ fontSize: "clamp(15px, 1.25vw, 18px)" }}>
-                Benchmarked at the limits of track engineering and digital luxury.
-              </p>
-              <p className="text-white/40 text-[13px] font-normal">
-                Figures: Dyno, wind tunnel, and laser track telemetry arrays.
-              </p>
-            </div>
-          </li>
-
-          {panels.map((panel, i) => {
-            const idx = String(i + 1).padStart(2, "0");
-            return (
-              <li key={panel.id} className="min-h-[60svh] flex flex-col px-[clamp(24px,6vw,96px)] pt-[clamp(24px,4vh,48px)] pb-[clamp(24px,5vh,56px)] border-b border-white/10 last:border-b-0">
-                <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-auto">
-                  <span className="text-[13px] uppercase tracking-[0.12em] text-white/60 font-normal">
-                    {panel.category}
-                  </span>
-                  <span className="text-[13px] text-white/45">
-                    {idx} / {String(totalFact).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="mt-auto flex flex-col items-start gap-[clamp(8px,1.5vh,16px)]">
-                  <div
-                    className="font-medium tracking-[-0.04em] leading-[0.9] tabular-nums text-white"
-                    style={{ fontSize: "clamp(4rem, min(19vw, 30vh), 19rem)" }}
-                  >
-                    {panel.number}
-                    {panel.suffix ? (
-                      <span className="text-white/60" style={{ fontSize: "40%" }}>
-                        {panel.suffix}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="font-medium text-white" style={{ fontSize: "clamp(20px, 2.2vw, 32px)" }}>
-                    {panel.label}
-                  </p>
-                  <p
-                    className="font-normal text-white/65 max-w-[42ch] [@media(max-height:640px)]:hidden"
-                    style={{ fontSize: "clamp(15px, 1.25vw, 18px)" }}
-                  >
-                    {panel.context}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-
-          <li className="min-h-[60svh] flex flex-col px-[clamp(24px,6vw,96px)] pt-[clamp(24px,4vh,48px)] pb-[clamp(24px,5vh,56px)]">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-auto">
-              <span className="text-[13px] uppercase tracking-[0.12em] text-white/60 font-normal">
-                COMMISSION & ATELIER
-              </span>
-              <span className="text-[13px] text-white/45">
-                NEXT STEP
-              </span>
-            </div>
-            <div className="mt-auto flex flex-col items-start gap-[clamp(8px,1.5vh,16px)]">
-              <h2
-                className="font-medium tracking-[-0.03em] text-white leading-tight"
-                style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}
-              >
-                Deploy for your brand.
-              </h2>
-              <p className="text-white/75 font-normal max-w-[46ch]" style={{ fontSize: "clamp(15px, 1.25vw, 18px)" }}>
-                Bespoke digital architecture delivered in 48 hours for racing teams, luxury ateliers, and hardware pioneers.
-              </p>
-              <div className="flex flex-col min-[480px]:flex-row items-stretch min-[480px]:items-center gap-3 mt-2 w-full min-[480px]:w-auto">
-                <Link
-                  href="/merch"
-                  className="h-[clamp(40px,5.5vh,48px)] px-6 rounded-md bg-white text-black font-semibold text-sm inline-flex items-center justify-center hover:bg-neutral-200 transition-colors shadow-sm active:scale-95"
-                >
-                  Explore Lookbook & Merch
-                </Link>
-                <Link
-                  href="/about"
-                  className="h-[clamp(40px,5.5vh,48px)] px-6 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-sm inline-flex items-center justify-center hover:bg-white/20 transition-colors active:scale-95"
-                >
-                  Atelier Story & Philosophy
-                </Link>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </section>
-    );
-  }
-
-  // Desktop: pinned horizontal scroll
   return (
-    <section
-      ref={sectionRef}
-      id="specs"
-      className={`relative w-full bg-neutral-950 text-white ${className}`}
-      style={{ height: `${scrollHeight + viewportWidth}px` }}
-    >
-      <div className="sticky top-0 w-full h-svh overflow-hidden">
-        <motion.ol
-          ref={trackRef}
-          style={{ x }}
-          className="flex items-stretch h-full will-change-transform"
-        >
-          <IntroPanel />
-          {panels.map((panel, i) => (
-            <FactPanel
-              key={panel.id}
-              panel={panel}
-              index={i}
-              total={totalFact}
-            />
+    <section id="specs" className={`bg-paper text-neutral-950 py-20 md:py-32 ${className}`}>
+      <div className="mx-auto max-w-[1600px] px-[var(--nav-inset)]">
+        <div className="grid md:grid-cols-[1fr_2fr] gap-8 md:gap-20 mb-12 items-start">
+          <div className="border-t border-neutral-950/30 pt-4 font-mono text-xs uppercase tracking-widest">
+            <span className="inline-block w-2 h-2 bg-accent-signal mr-2" />
+            The point of view
+          </div>
+          <div>
+            <h2 className="font-medium tracking-[-0.065em] leading-[0.94] text-[clamp(3rem,7vw,7.5rem)] max-w-[13ch]">
+              Racing is more than the race.
+            </h2>
+            <p className="mt-6 max-w-[46ch] text-neutral-600 text-lg md:text-xl leading-relaxed">
+              APEX WORKS is a fictional editorial concept about the things that make motorsport compelling: the design, the people and the pursuit of a better lap.
+            </p>
+          </div>
+        </div>
+        <figure className="relative overflow-hidden aspect-[16/8] md:aspect-[16/6] bg-neutral-900">
+          <Image src="/media/curated/track/pitlane.webp" alt="A race car standing inside a garage" fill sizes="100vw" className="object-cover" />
+        </figure>
+        <div className="flex justify-between py-3 font-mono text-[10px] uppercase tracking-widest text-neutral-600 border-b border-neutral-950/20">
+          <span>Field notes / The garage</span>
+          <span>Trackside study</span>
+        </div>
+        <div className="grid sm:grid-cols-3 mt-12 md:mt-20 gap-8">
+          {WHY_RECRUIT_PANELS.map((panel, i) => (
+            <div className="border-t border-neutral-950/20 pt-5" key={panel.id}>
+              <div className="font-mono text-xs text-neutral-500 uppercase tracking-widest">0{i + 1} / {panel.category}</div>
+              <h3 className="text-2xl md:text-3xl font-medium tracking-tight mt-3">{panel.label}</h3>
+              <p className="text-neutral-600 mt-3 max-w-[35ch] leading-relaxed">{panel.context}</p>
+            </div>
           ))}
-          <CtaPanel />
-        </motion.ol>
+        </div>
       </div>
     </section>
   );
 }
-
-export default WhyRecruitHorizontalScroll;

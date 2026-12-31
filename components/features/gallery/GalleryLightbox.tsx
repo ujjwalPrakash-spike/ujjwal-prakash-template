@@ -172,9 +172,9 @@ export function GalleryLightbox({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors py-2 px-3 rounded-full hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors py-2 px-3 rounded-full hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-accent-signal"
             >
-              {copied ? <IconCheck size={14} className="text-[#93c5fd]" /> : <IconCopy size={14} />}
+              {copied ? <IconCheck size={14} className="text-accent-signal" /> : <IconCopy size={14} />}
               <span>{copied ? "Copied" : "Copy link"}</span>
             </button>
 
@@ -182,7 +182,7 @@ export function GalleryLightbox({
               <a
                 href={currentPhoto.src}
                 download
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors py-2 px-3 rounded-full hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors py-2 px-3 rounded-full hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-accent-signal"
               >
                 <IconDownload size={14} />
                 <span>Download</span>
@@ -193,7 +193,7 @@ export function GalleryLightbox({
               type="button"
               onClick={onClose}
               aria-label="Close lightbox"
-              className="w-11 h-11 flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors focus-visible:outline-2 focus-visible:outline-[#93c5fd] cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors focus-visible:outline-2 focus-visible:outline-accent-signal cursor-pointer"
             >
               <IconX size={22} />
             </button>
@@ -207,7 +207,7 @@ export function GalleryLightbox({
             type="button"
             onClick={handlePrev}
             aria-label="Previous photo"
-            className="hidden md:flex absolute left-2 lg:left-4 z-20 w-12 h-12 items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/15 text-white/80 hover:text-white transition-all focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="hidden md:flex absolute left-2 lg:left-4 z-20 w-12 h-12 items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/15 text-white/80 hover:text-white transition-all focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <IconChevronLeft size={24} />
           </button>
@@ -248,7 +248,7 @@ export function GalleryLightbox({
             type="button"
             onClick={handleNext}
             aria-label="Next photo"
-            className="hidden md:flex absolute right-2 lg:right-4 z-20 w-12 h-12 items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/15 text-white/80 hover:text-white transition-all focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="hidden md:flex absolute right-2 lg:right-4 z-20 w-12 h-12 items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/15 text-white/80 hover:text-white transition-all focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
             <IconChevronRight size={24} />
           </button>

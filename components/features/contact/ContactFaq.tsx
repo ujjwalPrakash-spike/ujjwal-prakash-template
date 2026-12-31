@@ -14,7 +14,7 @@ export function ContactFaq() {
   return (
     <section
       aria-label="Frequently Asked Questions"
-      className="relative w-full bg-neutral-50 text-neutral-950 pt-20 sm:pt-28 pb-32 sm:pb-40 overflow-hidden"
+      className="relative w-full bg-paper text-neutral-950 pt-20 sm:pt-28 pb-32 sm:pb-40 overflow-hidden"
     >
       <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-16">
         <ChapterHeader
@@ -22,7 +22,7 @@ export function ContactFaq() {
           title="Frequently Asked Questions"
           count={accordionItems.length}
           surface="light"
-          lead="Key guidelines regarding response cycles, private studio visits, custom fabrication schedules, and privacy practices."
+          lead="About this concept website and its demonstration features."
         />
 
         <div className="w-full max-w-4xl">

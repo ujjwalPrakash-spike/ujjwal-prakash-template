@@ -2,9 +2,8 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { useScrolled } from "@/hooks/useScrolled";
 import { SearchInput } from "@/components/shared/ui/SearchInput";
-import { NAV_INSET } from "@/lib/tokens";
+import { SubnavRail } from "@/components/shared/layout/SubnavRail";
 import type { NewsCategoryCount, NewsYearCount } from "@/lib/news/types";
 
 interface NewsFilterBarProps {
@@ -23,15 +22,17 @@ interface NewsFilterBarProps {
 
 export function NewsFilterBar({
   categories,
+  years = [],
   selectedCategory,
+  selectedYear = "all",
   searchQuery,
   selectedTag,
   onCategoryChange,
+  onYearChange,
   onSearchChange,
   onTagClear,
   filteredCount,
 }: NewsFilterBarProps) {
-  const isScrolled = useScrolled(24);
 
   // Sync state to URL via history.replaceState
   useEffect(() => {
@@ -42,6 +43,12 @@ export function NewsFilterBar({
       url.searchParams.set("category", selectedCategory);
     } else {
       url.searchParams.delete("category");
+    }
+
+    if (selectedYear !== "all") {
+      url.searchParams.set("year", selectedYear);
+    } else {
+      url.searchParams.delete("year");
     }
 
     if (searchQuery.trim()) {
@@ -57,91 +64,39 @@ export function NewsFilterBar({
     }
 
     window.history.replaceState(null, "", url.toString());
-  }, [selectedCategory, searchQuery, selectedTag]);
+  }, [selectedCategory, selectedYear, searchQuery, selectedTag]);
 
   return (
-    <div
-      style={{
-        top: isScrolled ? 56 : 64,
-        paddingInline: NAV_INSET,
-      }}
-      className="sticky z-40 w-full bg-neutral-950/98 backdrop-blur-md border-b border-white/10 py-2.5 sm:py-3 transition-[top] duration-250 select-none"
-    >
-      <div className="w-full max-w-[1920px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-        {/* Left: Category Plain Text Toggles */}
-        <div className="flex items-center gap-4 sm:gap-6 w-full md:w-auto overflow-x-auto no-scrollbar py-0.5">
-          <div role="tablist" aria-label="Filter by category" className="flex items-center gap-3 sm:gap-5 shrink-0">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === "all"}
-              onClick={() => onCategoryChange("all")}
-              className={`relative py-1 text-xs uppercase tracking-wider font-mono transition-colors cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm whitespace-nowrap ${
-                selectedCategory === "all" ? "text-white font-medium" : "text-white/55 hover:text-white"
-              }`}
-            >
-              <span>All Stories</span>
-              {selectedCategory === "all" && (
-                <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#93c5fd]" />
-              )}
+    <SubnavRail label="Journal filters">
+      <div className="flex items-center gap-5 min-w-0 w-full md:flex-1 md:w-auto overflow-x-auto no-scrollbar px-0.5">
+        <div role="group" aria-label="Filter by category" className="flex items-center gap-5 shrink-0 font-mono uppercase tracking-wide">
+          <button type="button" aria-pressed={selectedCategory === "all"} onClick={() => onCategoryChange("all")} className="rail-tab">All stories</button>
+          {categories.map((category) => (
+            <button key={category.name} type="button" aria-pressed={selectedCategory.toLowerCase() === category.name.toLowerCase()} onClick={() => onCategoryChange(category.name)} className="rail-tab">
+              {category.name} <span className="rail-muted tabular-nums">({category.count})</span>
             </button>
-
-            {categories.map((c) => {
-              const isSelected = selectedCategory.toLowerCase() === c.name.toLowerCase();
-              return (
-                <button
-                  key={c.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => onCategoryChange(c.name)}
-                  className={`relative py-1 text-xs uppercase tracking-wider font-mono transition-colors cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] rounded-sm whitespace-nowrap ${
-                    isSelected ? "text-white font-medium" : "text-white/55 hover:text-white"
-                  }`}
-                >
-                  <span>
-                    {c.name} <span className="text-white/40 tabular-nums">({c.count})</span>
-                  </span>
-                  {isSelected && (
-                    <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#93c5fd]" />
-                  )}
-                </button>
-              );
-            })}
+          ))}
+        </div>
+        {onYearChange && years.length > 1 && (
+          <label className="flex items-center gap-2 text-xs font-mono rail-muted whitespace-nowrap">
+            Year
+            <select value={selectedYear} onChange={(event) => onYearChange(event.target.value)} className="rail-select">
+              <option value="all">All</option>
+              {years.map((year) => <option key={year.year} value={year.year}>{year.year}</option>)}
+            </select>
+          </label>
+        )}
+        {selectedTag && (
+          <div className="inline-flex items-center gap-1.5 px-2 py-1 border border-[var(--rail-line)] text-xs font-mono shrink-0">
+            <span>#{selectedTag}</span>
+            <button type="button" onClick={onTagClear} aria-label="Remove tag filter" className="rail-muted cursor-pointer">✕</button>
           </div>
-
-          {/* Active Tag indicator if filtered by tag */}
-          {selectedTag && (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-white/10 rounded-full font-mono text-xs text-white shrink-0">
-              <span>#{selectedTag}</span>
-              <button
-                type="button"
-                onClick={onTagClear}
-                aria-label="Remove tag filter"
-                className="text-white/60 hover:text-white text-xs cursor-pointer ml-1"
-              >
-                ✕
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Right: SearchInput */}
-        <div className="w-full md:w-56 lg:w-64 shrink-0">
-          <SearchInput
-            value={searchQuery}
-            onChange={onSearchChange}
-            placeholder="Search stories & dispatches..."
-            label="Search stories"
-            tone="dark"
-            id="news-search"
-            ariaControls="news-archive-results"
-            resultCount={filteredCount}
-            className="w-full"
-          />
-        </div>
+        )}
       </div>
-    </div>
+      <div className="w-full md:w-56 lg:w-64 shrink-0">
+        <SearchInput value={searchQuery} onChange={onSearchChange} placeholder="Search the journal..." label="Search stories" tone="rail" id="news-search" ariaControls="news-archive-results" resultCount={filteredCount} />
+      </div>
+    </SubnavRail>
   );
 }
 

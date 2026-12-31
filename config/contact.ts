@@ -50,79 +50,29 @@ export interface ContactConfig {
 
 export const CONTACT_CONFIG: ContactConfig = {
   mockSubmit: true,
-  eyebrow: "INQUIRIES",
+  eyebrow: "Start a conversation",
   title: "Contact",
-  intro:
-    "Direct atelier commissions, engineering partner inquiries, and technical consultations. We review every brief within 24 hours.",
-  quickFacts: {
-    responseTime: "Under 24 hours",
-    email: "commissions@apexworks.io",
-    phone: "+41 44 215 88 00",
-    phoneHref: "tel:+41442158800",
-    hours: "09:00 – 18:00 CET",
-  },
+  intro: "Questions about the concept, the editorial direction or the website? This is a demonstration contact form; no messages are sent.",
+  quickFacts: { responseTime: "Preview only", email: "", phone: "", phoneHref: "", hours: "" },
   topics: [
-    { value: "bespoke", label: "Bespoke Digital Commission" },
-    { value: "engineering", label: "Aerodynamic Telemetry & Engineering" },
-    { value: "materials", label: "Material Research & Composites" },
-    { value: "press", label: "Press & Media Inquiries" },
-    { value: "general", label: "General Atelier Consultation" },
+    { value: "design", label: "Design and editorial" },
+    { value: "engineering", label: "Motorsport and engineering" },
+    { value: "photography", label: "Photography and film" },
+    { value: "general", label: "General inquiry" },
   ],
   address: {
-    name: "APEX WORKS ATELIER",
-    lines: [
-      "Badenerstrasse 565",
-      "8048 Zürich",
-      "Switzerland",
-    ],
-    phone: "+41 44 215 88 00",
-    phoneHref: "tel:+41442158800",
-    email: "commissions@apexworks.io",
-    emailHref: "mailto:commissions@apexworks.io",
-    hours: "Mon – Fri · 09:00 – 18:00 CET",
-    mapUrl: "https://maps.google.com/?q=Badenerstrasse+565+8048+Zurich+Switzerland",
-    mapLabel: "Get directions",
-    image: "/template/_ (9).jpeg",
+    name: "APEX WORKS · Concept", lines: [],
+    phone: "", phoneHref: "", email: "", emailHref: "", hours: "", mapUrl: "", mapLabel: "",
+    image: "/media/curated/engineering/workshop.webp",
   },
-  visitSection: {
-    title: "Atelier & Wind Tunnel Facility",
-    hours: "Appointments only · Mon – Fri 09:00 – 18:00 CET",
-    image: "/template/DSC03294.jpg.jpeg",
-  },
-  consentLabel: "I agree to the processing of project specifications and atelier contact policies.",
-  termsLink: { label: "Terms of Service", href: "#" },
-  privacyLink: { label: "Privacy Protocol", href: "#" },
-  channelsIntro: "Direct dispatches, community channels, and atelier broadcasting feeds.",
+  visitSection: { title: "Concept reference", hours: "", image: "/media/curated/architecture/atelier.webp" },
+  consentLabel: "I understand this is a demonstration form and no message will be sent.",
+  termsLink: { label: "", href: "" },
+  privacyLink: { label: "", href: "" },
+  channelsIntro: "",
   faqs: [
-    {
-      id: "reply-time",
-      question: "What is your typical initial response time?",
-      answer:
-        "Every inquiry received through our atelier dispatch is reviewed by a principal partner within 24 hours during standard studio hours (Monday through Friday, 09:00 to 18:00 CET). For urgent telemetry emergencies or time-sensitive racing homologation briefs, our WhatsApp concierge provides priority triage.",
-    },
-    {
-      id: "visiting",
-      question: "Can I schedule an in-person visit to the Zürich atelier?",
-      answer:
-        "Yes. We accommodate private studio visits, material sample evaluations, and wind tunnel consultations strictly by prior appointment. Please indicate your proposed dates and visit objectives in the brief so our engineering staff can prepare relevant documentation.",
-    },
-    {
-      id: "press-partnerships",
-      question: "How do you handle press, media, and technical partnerships?",
-      answer:
-        "Editorial press requests and high-resolution media kits can be coordinated directly with our communications director at press@apexworks.io. Technical partnerships involving composite prototyping or sensor telemetry are evaluated quarterly.",
-    },
-    {
-      id: "orders-shipping",
-      question: "Where are bespoke garments and hardware pieces fabricated?",
-      answer:
-        "All limited-run hardware, aerodynamic components, and bespoke garments are fabricated between our precision workshop in Zürich and specialist technical partners across northern Italy and Japan. International courier delivery is fully insured with end-to-end telemetry tracking.",
-    },
-    {
-      id: "unsubscribing",
-      question: "How do I update my project details or unsubscribe from feeds?",
-      answer:
-        "You may request immediate removal, redaction, or updates to your project data at any point by emailing privacy@apexworks.io. We enforce strict data minimization and zero third-party telemetry tracking across our communications stack.",
-    },
+    { id: "demo", question: "Does this form send a message?", answer: "No. It is a functional template demonstration. The form runs validation locally and simulates the confirmation state." },
+    { id: "collection", question: "Can I purchase an item in the collection?", answer: "The collection features independent photographic references and illustrative prices. It is not an active store." },
+    { id: "imagery", question: "Who created the photographs?", answer: "The editorial photography comes from stock contributors and existing project material. Image credits are recorded with the project's asset library." },
   ],
 };

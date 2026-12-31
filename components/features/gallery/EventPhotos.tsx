@@ -103,8 +103,7 @@ export function EventPhotos({ photos, onOpenLightbox }: EventPhotosProps) {
       {/* Quiet Toolbar: Photo count (Left) + Density Control S | M | L (Right) */}
       <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/10 text-xs font-mono">
         <span className="text-white/60 tracking-wider">
-          <strong className="text-white font-medium tabular-nums">{photos.length}</strong> ARTIFACTS
-          INDEXED
+          <strong className="text-white font-medium tabular-nums">{photos.length}</strong> STILLS
         </span>
 
         {/* Density Control */}
@@ -118,7 +117,7 @@ export function EventPhotos({ photos, onOpenLightbox }: EventPhotosProps) {
               type="button"
               onClick={() => handleDensityChange(d)}
               aria-pressed={density === d}
-              className={`px-2.5 py-1 rounded text-xs font-mono transition-colors cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] ${
+              className={`px-2.5 py-1 rounded text-xs font-mono transition-colors cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-accent-signal ${
                 density === d
                   ? "bg-white text-neutral-950 font-medium shadow-sm"
                   : "text-white/50 hover:text-white hover:bg-white/[0.06]"
@@ -143,7 +142,7 @@ export function EventPhotos({ photos, onOpenLightbox }: EventPhotosProps) {
                 onClick={() => onOpenLightbox(idx)}
                 aria-label={`Inspect photo ${idx + 1}: ${photo.alt}`}
                 style={{ aspectRatio: `${aspect}` }}
-                className="relative w-full rounded-md overflow-hidden bg-white/[0.06] group cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+                className="relative w-full rounded-md overflow-hidden bg-white/[0.06] group cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-accent-signal"
               >
                 {photo.src ? (
                   <Image
@@ -176,7 +175,7 @@ export function EventPhotos({ photos, onOpenLightbox }: EventPhotosProps) {
                         width: `${item.width}px`,
                         height: `${item.height}px`,
                       }}
-                      className="relative shrink-0 rounded-md overflow-hidden bg-white/[0.06] transition-opacity duration-300 outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] cursor-pointer"
+                      className="relative shrink-0 rounded-md overflow-hidden bg-white/[0.06] transition-opacity duration-300 outline-none focus-visible:outline-2 focus-visible:outline-accent-signal cursor-pointer"
                     >
                       {item.photo.src ? (
                         <Image
@@ -205,7 +204,7 @@ export function EventPhotos({ photos, onOpenLightbox }: EventPhotosProps) {
                       height: `${DENSITY_HEIGHTS[density]}px`,
                       aspectRatio: `${photo.width / photo.height}`,
                     }}
-                    className="relative shrink-0 rounded-md overflow-hidden bg-white/[0.06] outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd] cursor-pointer"
+                    className="relative shrink-0 rounded-md overflow-hidden bg-white/[0.06] outline-none focus-visible:outline-2 focus-visible:outline-accent-signal cursor-pointer"
                   >
                     {photo.src ? (
                       <Image
@@ -230,9 +229,9 @@ export function EventPhotos({ photos, onOpenLightbox }: EventPhotosProps) {
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, photos.length))}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 hover:border-white text-xs font-mono uppercase tracking-wider text-white hover:bg-white/[0.06] transition-all cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[#93c5fd]"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 hover:border-white text-xs font-mono uppercase tracking-wider text-white hover:bg-white/[0.06] transition-all cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-accent-signal"
           >
-            <span>Show {Math.min(BATCH_SIZE, remainingPhotos)} more artifacts</span>
+            <span>Show {Math.min(BATCH_SIZE, remainingPhotos)} more photographs</span>
             <span className="text-white/40 tabular-nums">({remainingPhotos} remaining)</span>
           </button>
         </div>

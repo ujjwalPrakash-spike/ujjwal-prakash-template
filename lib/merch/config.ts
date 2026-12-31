@@ -1,14 +1,14 @@
-// Editable configuration surface for the /merch editorial lookbook.
+// Editorial lookbook configuration.
 import type { MerchConfig } from "./types";
 
 export const MERCH_CONFIG: MerchConfig = {
-  eyebrow: "COLLECTION",
-  title: "Capsule & Lookbook",
-  lead: "Technical trackside uniforms, numbered race logistics gear, and limited endurance objects. Precision cut for velocity.",
+  eyebrow: "The paddock collection",
+  title: "Collection",
+  lead: "Six photographic references for what to wear and carry on a race weekend. A fictional lookbook, with illustrative prices rather than live products.",
   currency: "USD",
   currencySymbol: "$",
   locale: "en-US",
-  contactLink: "mailto:concierge@apexworks.io",
-  closingHeading: "Bespoke Paddock Allocation",
-  closingActionText: "Transmit Inquiries to the Atelier Concierge",
+  contactLink: "/contact",
+  closingHeading: "A closer look at the concept.",
+  closingActionText: "Get in touch",
 };

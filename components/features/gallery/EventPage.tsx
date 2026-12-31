@@ -2,21 +2,20 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Navbar } from "@/components/features/navigation/Navbar";
 import { EventHero } from "./EventHero";
 import { EventPhotos } from "./EventPhotos";
 import { GalleryFilms } from "./GalleryFilms";
 import { MoreEvents } from "./MoreEvents";
 import { GalleryLightbox } from "./GalleryLightbox";
-import { FILMS } from "@/lib/gallery/films";
 import { getAdjacentEvents } from "@/lib/gallery/utils";
-import type { GalleryEvent } from "@/lib/gallery/types";
+import type { FilmItem, GalleryEvent } from "@/lib/gallery/types";
 
 interface EventPageProps {
   event: GalleryEvent;
+  films: FilmItem[];
 }
 
-export function EventPage({ event }: EventPageProps) {
+export function EventPage({ event, films = [] }: EventPageProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(() => {
     if (typeof window === "undefined") return null;
     try {
@@ -39,12 +38,11 @@ export function EventPage({ event }: EventPageProps) {
   // Filter films assigned to this specific event
   const eventFilms = useMemo(() => {
     if (!event.videos || event.videos.length === 0) return [];
-    return FILMS.filter((f) => event.videos?.includes(f.id));
-  }, [event.videos]);
+    return films.filter((f) => event.videos?.includes(f.id));
+  }, [event.videos, films]);
 
   return (
     <div className="relative w-full min-h-screen bg-neutral-950 text-white flex flex-col">
-      <Navbar tone="dark" variant="bar" />
       <EventHero event={event} />
       <EventPhotos
         photos={event.photos}

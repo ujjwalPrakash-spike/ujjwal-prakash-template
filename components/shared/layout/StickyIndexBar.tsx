@@ -1,10 +1,12 @@
+// In-page chapter links and search docked to the shared navigation rail.
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useEffect, useState, useRef, useMemo } from "react";
+import { useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
-import { TOKENS } from "@/lib/tokens";
+import { NAV_HEIGHT } from "@/lib/tokens";
+import { SubnavRail } from "./SubnavRail";
 
 export interface IndexBarItem {
   id: string;
@@ -19,7 +21,7 @@ interface StickyIndexBarProps {
 }
 
 export function StickyIndexBar({ items, trailing }: StickyIndexBarProps) {
-  const onPageItems = items.filter((it) => !it.isExternalLink && !it.href?.startsWith("/"));
+  const onPageItems = useMemo(() => items.filter((it) => !it.isExternalLink && !it.href?.startsWith("/")), [items]);
   const [activeId, setActiveId] = useState<string>(onPageItems[0]?.id || "");
   const shouldReduceMotion = useReducedMotion();
   const navRef = useRef<HTMLElement>(null);
@@ -60,7 +62,8 @@ export function StickyIndexBar({ items, trailing }: StickyIndexBarProps) {
     e.preventDefault();
     const el = document.getElementById(id);
     if (!el) return;
-    const yOffset = -120;
+    const railHeight = navRef.current?.closest(".site-subnav")?.getBoundingClientRect().height ?? 0;
+    const yOffset = -(NAV_HEIGHT + railHeight);
     const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
     window.scrollTo({
       top: y,
@@ -71,77 +74,24 @@ export function StickyIndexBar({ items, trailing }: StickyIndexBarProps) {
   };
 
   return (
-    <aside
-      aria-label="Section chapters and search"
-      className="sticky top-[var(--nav-h)] z-40 w-full bg-neutral-950 border-b border-white/10"
-    >
-      <div
-        className="mx-auto max-w-[1440px]"
-        style={{ paddingInline: TOKENS.paddingInline }}
-      >
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 py-3">
-          <nav
-            ref={navRef}
-            className="flex items-center gap-6 overflow-x-auto no-scrollbar py-1"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {items.map((sec, idx) => {
-              const isExternal = Boolean(sec.isExternalLink || sec.href?.startsWith("/"));
-              const isActive = !isExternal && activeId === sec.id;
-
-              if (isExternal && sec.href) {
-                return (
-                  <Link
-                    key={sec.id}
-                    ref={(el) => {
-                      itemRefs.current[sec.id] = el;
-                    }}
-                    href={sec.href}
-                    className="relative shrink-0 text-[13px] py-1 text-white/50 hover:text-white transition-colors flex items-center gap-1"
-                  >
-                    <span className="font-mono text-white/40 mr-1.5">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span>{sec.label}</span>
-                    <IconArrowUpRight size={13} className="text-white/40" />
-                  </Link>
-                );
-              }
-
-              return (
-                <a
-                  key={sec.id}
-                  ref={(el) => {
-                    itemRefs.current[sec.id] = el;
-                  }}
-                  href={`#${sec.id}`}
-                  onClick={(e) => scrollToSection(e, sec.id)}
-                  className={`relative shrink-0 text-[13px] py-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-4 rounded ${
-                    isActive ? "text-white font-medium" : "text-white/50 hover:text-white/80"
-                  }`}
-                >
-                  <span className="font-mono text-white/40 mr-1.5">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span>{sec.label}</span>
-                  {isActive ? (
-                    <motion.div
-                      layoutId="activeSubnavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#93c5fd]"
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0 }
-                          : { duration: 0.3, ease: TOKENS.ease }
-                      }
-                    />
-                  ) : null}
-                </a>
-              );
-            })}
-          </nav>
-          {trailing ? <div className="shrink-0">{trailing}</div> : null}
-        </div>
-      </div>
-    </aside>
+    <SubnavRail label="Section chapters and search">
+      <nav ref={navRef} aria-label="Section chapters" className="flex items-center gap-5 flex-1 min-w-0 overflow-x-auto no-scrollbar px-0.5">
+        {items.map((section, index) => {
+          const external = Boolean(section.isExternalLink || section.href?.startsWith("/"));
+          const active = !external && activeId === section.id;
+          const label = <><span className="font-mono rail-muted">{String(index + 1).padStart(2, "0")}</span><span>{section.label}</span></>;
+          return external && section.href ? (
+            <Link key={section.id} ref={(element) => { itemRefs.current[section.id] = element; }} href={section.href} className="rail-tab">
+              {label}<IconArrowUpRight size={13} className="rail-muted" />
+            </Link>
+          ) : (
+            <a key={section.id} ref={(element) => { itemRefs.current[section.id] = element; }} href={`#${section.id}`} onClick={(event) => scrollToSection(event, section.id)} aria-current={active ? "location" : undefined} className="rail-tab">
+              {label}
+            </a>
+          );
+        })}
+      </nav>
+      {trailing ? <div className="w-full md:w-56 lg:w-64 shrink-0">{trailing}</div> : null}
+    </SubnavRail>
   );
 }

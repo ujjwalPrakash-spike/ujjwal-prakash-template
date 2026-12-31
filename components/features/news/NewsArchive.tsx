@@ -74,11 +74,11 @@ export function NewsArchive({
           paddingRight: TOKENS.paddingInline,
           paddingBlock: "clamp(64px, 10vh, 120px)",
         }}
-        className="w-full bg-neutral-50 text-neutral-950"
+        className="w-full bg-paper text-neutral-950"
       >
         <div className="w-full max-w-[1440px] mx-auto">
           <EmptyResults
-            message="No field reports or dispatches matching your active filters."
+            message="No journal stories match these filters."
             onClear={onClearFilters}
           />
         </div>
@@ -95,7 +95,7 @@ export function NewsArchive({
         paddingRight: TOKENS.paddingInline,
         paddingBlock: "clamp(64px, 10vh, 120px)",
       }}
-      className="relative w-full bg-neutral-50 text-neutral-950"
+      className="relative w-full bg-paper text-neutral-950"
     >
       <div className="w-full max-w-[1440px] mx-auto">
         {renderedGroups.map((group, groupIdx) => (
@@ -106,13 +106,7 @@ export function NewsArchive({
             }}
             className="relative mb-16 last:mb-0"
           >
-            {/* Sticky Month Heading (sticks below filter bar and nav) */}
-            <div
-              style={{
-                top: "124px",
-              }}
-              className="sticky z-20 bg-neutral-50/98 backdrop-blur-md py-4 border-b border-neutral-950/10 flex items-center justify-between select-none mb-4 scroll-mt-[136px]"
-            >
+            <div className="py-4 border-b border-neutral-950/10 flex items-center justify-between mb-4">
               <h2 className="font-mono text-sm uppercase tracking-widest font-medium text-neutral-950">
                 {group.monthLabel}
               </h2>
@@ -165,9 +159,9 @@ function NewsArchiveRow({ post }: { post: NewsPost }) {
         className="absolute inset-y-0 -inset-x-4 pointer-events-none transition-colors duration-200 group-hover:bg-neutral-950/[0.04] rounded-lg"
       />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+      <div className="relative z-10 grid grid-cols-[minmax(0,1fr)_96px] sm:grid-cols-[minmax(0,1fr)_140px] md:grid-cols-12 gap-4 md:gap-8 items-center">
         {/* Cols 1-2: Date & Category */}
-        <div className="md:col-span-2 flex md:flex-col justify-between md:justify-start gap-1">
+        <div className="col-span-2 md:col-span-2 flex md:flex-col justify-between md:justify-start gap-1">
           <span className="font-mono text-xs text-neutral-950/50 tabular-nums">
             {dateStr}
           </span>
@@ -177,7 +171,7 @@ function NewsArchiveRow({ post }: { post: NewsPost }) {
         </div>
 
         {/* Cols 3-8: Title & Excerpt */}
-        <div className="md:col-span-6 flex flex-col justify-center">
+        <div className="min-w-0 md:col-span-6 flex flex-col justify-center">
           <h3
             className="font-sans font-medium tracking-[-0.02em] leading-[1.15] text-neutral-950 transition-transform duration-300 ease-out group-hover:translate-x-2 line-clamp-3"
             style={{ fontSize: "clamp(1.5rem, 2.4vw, 2.25rem)" }}
@@ -192,7 +186,7 @@ function NewsArchiveRow({ post }: { post: NewsPost }) {
         {/* Cols 9-11: Thumbnail (aspect 3:2, token radius, tonal placeholder if no cover) */}
         <div className="md:col-span-3 flex justify-end md:justify-center">
           <div
-            className="relative w-24 md:w-full aspect-[3/2] overflow-hidden bg-neutral-950/[0.06] shrink-0"
+            className="relative w-full aspect-[3/2] overflow-hidden bg-neutral-950/[0.06] shrink-0"
             style={{ borderRadius: TOKENS.radiusPortrait }}
           >
             {post.cover ? (
@@ -200,8 +194,8 @@ function NewsArchiveRow({ post }: { post: NewsPost }) {
                 src={post.cover}
                 alt={post.coverAlt || post.title}
                 fill
-                sizes="(max-width: 768px) 96px, 280px"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                sizes="(max-width: 640px) 96px, (max-width: 768px) 140px, 280px"
+                className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
               />
             ) : (
               <div className="w-full h-full bg-neutral-950/[0.06]" />

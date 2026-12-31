@@ -14,7 +14,7 @@ export function MerchDetailsStrip() {
             key={idx}
             className="flex flex-col py-8 sm:py-0 px-0 md:px-8 first:pl-0 last:pr-0 space-y-4"
           >
-            <div className="font-mono text-xs text-[#93c5fd] tracking-widest uppercase">
+            <div className="font-mono text-xs text-accent-signal tracking-widest uppercase">
               {col.index}
             </div>
             <h3

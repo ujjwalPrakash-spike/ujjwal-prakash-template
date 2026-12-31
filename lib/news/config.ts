@@ -1,14 +1,14 @@
-// Editorial configuration for News dispatches, hero text, and closing CTA.
+// Editorial identity and navigation copy for the Journal.
 
 export const NEWS_CONFIG = {
   locale: "en-US",
-  eyebrow: "DISPATCHES",
-  title: "News",
+  eyebrow: "THE APEX WORKS JOURNAL",
+  title: "Journal.",
   intro:
-    "Field notes on material trials, aerodynamic telemetry, and limited fabrication runs from the APEX atelier.",
+    "Stories about the people, machines and ideas behind motorsport. An editorial view of the track and the work that happens beyond it.",
   closing: {
-    heading: "Stay connected to the technical atelier dispatches.",
-    linkLabel: "Inquire or Join Dispatch Protocol",
-    linkHref: "/contact",
+    heading: "See the other side of the story.",
+    linkLabel: "Explore the visual archive",
+    linkHref: "/gallery",
   },
 } as const;

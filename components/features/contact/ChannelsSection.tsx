@@ -18,7 +18,7 @@ export function ChannelsSection() {
   return (
     <section
       aria-label="Social Channels Directory"
-      className="relative w-full bg-neutral-50 text-neutral-950 py-20 sm:py-28 lg:py-36 overflow-hidden"
+      className="relative w-full bg-paper text-neutral-950 py-20 sm:py-28 lg:py-36 overflow-hidden"
     >
       <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-16">
         <ChapterHeader

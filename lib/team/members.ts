@@ -1,13 +1,13 @@
-// Team roster, car architecture specifications, and factory racing pilots data.
+// Visual car study and role directory for the fictional Apex Works racing concept.
 
 export interface TeamMember {
+  id: string;
   name: string;
-  email: string;
-  phone: string;
-  department?: string;
+  department: string;
   role: string;
-  photo?: string;
-  linkedin?: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface CarSpecItem {
@@ -19,8 +19,8 @@ export interface CarSpecItem {
 export interface CarData {
   title: string;
   line: string;
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
   specs: CarSpecItem[];
 }
 
@@ -29,207 +29,164 @@ export interface DriverHighlight {
   detail: string;
 }
 
-export interface DriverStats {
-  starts: number;
-  wins: number;
-  podiums: number;
+export interface DriverData extends TeamMember {
+  number: string;
+  highlights: DriverHighlight[];
 }
 
-export interface DriverData {
-  slug: string;
-  name: string;
-  number: string;
-  class: string;
-  nationality: string;
-  role: string;
-  bio: string;
-  image?: string;
-  imageAlt?: string;
-  highlights: DriverHighlight[];
-  stats?: DriverStats;
-  email: string;
-}
+const TRACK_MEDIA = "/media/curated/track";
+const ENGINEERING_MEDIA = "/media/curated/engineering";
 
 export const CAR_DATA: CarData = {
-  title: "APEX GT-01",
-  line: "A high-downforce endurance architecture engineered for extreme thermal efficiency and high-speed telemetry research.",
-  image: "/images/team/mercedes-amg-gt3.png",
-  imageAlt: "APEX GT-01 High-Downforce Prototype Architecture",
+  title: "GT3",
+  line: "A visual study of the modern GT3 race car: broad tyres, sculpted bodywork and a purposeful aerodynamic platform.",
+  image: `${TRACK_MEDIA}/gt-profile.webp`,
+  imageAlt: "Side profile of a Mercedes-AMG GT3 race car",
   specs: [
-    { label: "POWER", value: "550", unit: "bhp" },
-    { label: "WEIGHT", value: "1285", unit: "kg" },
-    { label: "TRANSMISSION", value: "6-Speed", unit: "Sequential" },
-    { label: "DISPLACEMENT", value: "4.0", unit: "litres" },
-    { label: "DOWNFORCE", value: "820", unit: "kg" },
+    { label: "CLASS", value: "GT3" },
+    { label: "DISCIPLINE", value: "Endurance" },
+    { label: "FORM", value: "Aero" },
+    { label: "SETUP", value: "Balance" },
+    { label: "PRIORITY", value: "Consistency" },
   ],
 };
 
-// Aliases for backward compatibility
-export const CAR_SPEC = CAR_DATA;
-export type CarSpec = CarData;
-
 export const DRIVERS_DATA: DriverData[] = [
   {
-    slug: "marcus-vance",
-    number: "77",
-    name: "Marcus Vance",
-    class: "Factory Pro",
-    nationality: "United Kingdom",
-    role: "Lead Factory Pilot & Calibration Driver",
-    bio: "Over a decade anchoring vehicle feedback for high-speed balance, suspension damping, and multi-stint endurance limits.",
-    image: "/template/_ (8).jpeg",
-    imageAlt: "Marcus Vance, Lead Factory Pilot",
+    id: "race-driver",
+    number: "01",
+    name: "Race driver",
+    department: "On-track programme",
+    role: "Racecraft, pace and consistency",
+    description:
+      "The race driver's task is to connect the preparation in the garage to what happens on circuit. In endurance racing, managing traffic, conditions and workload across a stint is as important as peak pace.",
+    image: `${TRACK_MEDIA}/driver.webp`,
+    imageAlt: "A racing driver adjusting their helmet",
     highlights: [
-      { label: "Coastline 24 Hours", detail: "Overall Winner (Pro Class)" },
-      { label: "Harbor 12 Hours", detail: "Class Pole & Lap Record" },
-      { label: "Apex Aero Development", detail: "Lead Track Evaluation Pilot" },
+      { label: "Focus", detail: "Repeatable pace" },
+      { label: "Method", detail: "Racecraft and judgement" },
+      { label: "Interface", detail: "Driver and race engineer" },
     ],
-    stats: {
-      starts: 48,
-      wins: 14,
-      podiums: 29,
-    },
-    email: "m.vance@apexworks.io",
   },
   {
-    slug: "elena-rostova",
-    number: "88",
-    name: "Elena Rostova",
-    class: "Factory Pro",
-    nationality: "Germany",
-    role: "Pro Factory Co-Driver & Development Pilot",
-    bio: "Combining computational fluid dynamics expertise with razor-sharp telemetry feedback to bridge wind-tunnel models with on-track limits.",
-    image: "/template/_.jpeg",
-    imageAlt: "Elena Rostova, Pro Factory Co-Driver",
+    id: "development-driver",
+    number: "02",
+    name: "Development driver",
+    department: "Technical programme",
+    role: "Vehicle feedback and evaluation",
+    description:
+      "A development driver builds a clear picture of the car, articulates changes in its behaviour and works with engineers to evaluate the next adjustment. The emphasis is on observation, clarity and purposeful repetition.",
+    image: `${TRACK_MEDIA}/driver-gloves.webp`,
+    imageAlt: "Gloved hands and racing suit detail",
     highlights: [
-      { label: "Highland 24 Hours", detail: "Overall Pole Position" },
-      { label: "Continental Endurance", detail: "Championship Runner-Up" },
-      { label: "High-G Simulation", detail: "Lead Telemetry Correlation" },
+      { label: "Focus", detail: "Vehicle behaviour" },
+      { label: "Method", detail: "Structured feedback" },
+      { label: "Interface", detail: "Track and engineering" },
     ],
-    stats: {
-      starts: 36,
-      wins: 11,
-      podiums: 22,
-    },
-    email: "e.rostova@apexworks.io",
   },
 ];
 
-// Aliases for backward compatibility
-export const FACTORY_DRIVERS = DRIVERS_DATA;
-export type FactoryDriver = DriverData;
-
 export const PRINCIPALS: TeamMember[] = [
   {
-    name: "Alexander Vance",
-    role: "Technical Director & Founder",
-    department: "Executive Directorate",
-    email: "a.vance@apexworks.io",
-    phone: "+44 20 7946 0912",
-    linkedin: "https://linkedin.com",
+    id: "team-management",
+    name: "Team management",
+    role: "Programme direction",
+    department: "Operations",
+    description: "Coordinate the people, priorities and preparation that make a focused race weekend possible.",
+    image: `${TRACK_MEDIA}/pitlane.webp`,
+    imageAlt: "Rear view of a race car inside a motorsport garage",
   },
   {
-    name: "Elena Rostova",
-    role: "Chief Aerodynamicist",
-    department: "Aero Dynamics Lab",
-    email: "e.rostova@apexworks.io",
-    phone: "+44 20 7946 0913",
-    linkedin: "https://linkedin.com",
+    id: "technical-direction",
+    name: "Technical direction",
+    role: "Vehicle development",
+    department: "Engineering",
+    description: "Bring the different technical disciplines together around a coherent development programme.",
+    image: `${ENGINEERING_MEDIA}/workshop.webp`,
+    imageAlt: "Crew standing behind racing tyres inside a garage",
   },
   {
-    name: "Marcus Lindqvist",
-    role: "Creative Director & Architecture",
-    department: "Design Atelier",
-    email: "m.lindqvist@apexworks.io",
-    phone: "+44 20 7946 0914",
-    linkedin: "https://linkedin.com",
+    id: "race-operations",
+    name: "Race operations",
+    role: "Preparation and execution",
+    department: "Trackside",
+    description: "Make preparation, communication and pit operations a repeatable part of the race process.",
+    image: `${TRACK_MEDIA}/crew.webp`,
+    imageAlt: "Motorsport crew members at work",
   },
   {
-    name: "Kenji Takahashi",
-    role: "Director of Powertrain & Telemetry",
-    department: "Telemetry & Systems",
-    email: "k.takahashi@apexworks.io",
-    phone: "+44 20 7946 0915",
-    linkedin: "https://linkedin.com",
+    id: "creative-direction",
+    name: "Creative direction",
+    role: "Visual identity and editorial",
+    department: "Studio",
+    description: "Translate the character of the machines and the circuit into a consistent visual language.",
+    image: `${TRACK_MEDIA}/headlights.webp`,
+    imageAlt: "Sculpted race car bodywork and headlights",
   },
 ];
 
 export const RACE_ENGINEERS: TeamMember[] = [
   {
-    name: "Lucas Meyer",
-    role: "Lead Carbon Monocoque Engineer",
-    department: "Composite Structures",
-    email: "l.meyer@apexworks.io",
-    phone: "+44 20 7946 0920",
-    linkedin: "https://linkedin.com",
+    id: "aerodynamics",
+    name: "Aerodynamics",
+    role: "Airflow and balance",
+    department: "Vehicle performance",
+    description: "Investigate how the shape of the car contributes to stability and efficient grip.",
   },
   {
-    name: "Siddharth Rao",
-    role: "Senior Telemetry Systems Architect",
-    department: "Data Engineering",
-    email: "s.rao@apexworks.io",
-    phone: "+44 20 7946 0921",
-    linkedin: "https://linkedin.com",
+    id: "vehicle-dynamics",
+    name: "Vehicle dynamics",
+    role: "Setup and mechanical grip",
+    department: "Vehicle performance",
+    description: "Understand suspension behaviour and the changing interaction between car and circuit.",
   },
   {
-    name: "Camille Dubois",
-    role: "Computational Fluid Dynamics Specialist",
-    department: "Aero Dynamics Lab",
-    email: "c.dubois@apexworks.io",
-    phone: "+44 20 7946 0922",
-    linkedin: "https://linkedin.com",
+    id: "data-analysis",
+    name: "Performance analysis",
+    role: "Telemetry and timing",
+    department: "Data engineering",
+    description: "Connect measured patterns with driver observations to support setup decisions.",
   },
   {
-    name: "Henrik Lindholm",
-    role: "Suspension & Kinetic Dynamics Lead",
-    department: "Vehicle Dynamics",
-    email: "h.lindholm@apexworks.io",
-    phone: "+44 20 7946 0923",
-    linkedin: "https://linkedin.com",
+    id: "mechanical-preparation",
+    name: "Mechanical preparation",
+    role: "Assembly and reliability",
+    department: "Garage operations",
+    description: "Inspect, prepare and maintain the machine so that it performs as intended.",
   },
 ];
 
 export const CREATIVE_ATELIER: TeamMember[] = [
   {
-    name: "Chloe Dupont",
-    role: "Head of Editorial Merch & Apparel",
-    department: "Apparel Studio",
-    email: "c.dupont@apexworks.io",
-    phone: "+44 20 7946 0930",
-    linkedin: "https://linkedin.com",
+    id: "photography",
+    name: "Photography & film",
+    role: "Trackside documentation",
+    department: "Editorial",
+    description: "Observe the atmosphere, forms and human detail of the racing environment.",
   },
   {
-    name: "Matteo Bianchi",
-    role: "Spatial & Industrial Designer",
-    department: "Spatial Design",
-    email: "m.bianchi@apexworks.io",
-    phone: "+44 20 7946 0931",
-    linkedin: "https://linkedin.com",
+    id: "visual-design",
+    name: "Visual design",
+    role: "Typography and identity",
+    department: "Creative studio",
+    description: "Establish a visual system that makes technical culture feel tangible and accessible.",
   },
   {
-    name: "Julian Thorne",
-    role: "Digital Systems & Interactive Motion Lead",
-    department: "Digital Architecture",
-    email: "j.thorne@apexworks.io",
-    phone: "+44 20 7946 0932",
-    linkedin: "https://linkedin.com",
+    id: "objects-kit",
+    name: "Objects & kit",
+    role: "Apparel and equipment studies",
+    department: "Design studio",
+    description: "Explore clothing and useful objects influenced by trackside materials and utility.",
   },
 ];
 
 export const ALL_TEAM_MEMBERS: TeamMember[] = [
-  ...DRIVERS_DATA.map((d) => ({
-    name: d.name,
-    role: d.role,
-    department: "Racing Directorate",
-    email: d.email,
-    phone: "",
-    photo: d.image,
-  })),
+  ...DRIVERS_DATA,
   ...PRINCIPALS,
   ...RACE_ENGINEERS,
   ...CREATIVE_ATELIER,
 ];
 
 export function getTeamSearchText(member: TeamMember): string {
-  return `${member.name} ${member.role} ${member.department || ""} ${member.email}`;
+  return `${member.name} ${member.role} ${member.department} ${member.description}`;
 }

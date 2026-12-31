@@ -178,7 +178,7 @@ export function ContactForm() {
         role="region"
         aria-label="Submission Confirmation"
       >
-        <div className="w-12 h-12 rounded-full border border-[#93c5fd] text-[#93c5fd] flex items-center justify-center mb-6">
+        <div className="w-12 h-12 rounded-full border border-accent-signal text-accent-signal flex items-center justify-center mb-6">
           <IconCheck size={24} stroke={2} />
         </div>
         <h2
@@ -186,34 +186,33 @@ export function ContactForm() {
           tabIndex={-1}
           className="text-3xl sm:text-4xl font-medium tracking-tight text-white mb-4 outline-none"
         >
-          Message sent
+          {successResult.devMode ? "Preview complete" : "Message sent"}
         </h2>
         <p className="text-white/70 text-lg leading-relaxed mb-6 max-w-[50ch]">
-          Thank you for reaching out. We have logged your project brief and will follow up within{" "}
-          <span className="text-white">{CONTACT_CONFIG.quickFacts.responseTime.toLowerCase()}</span>.
+          {successResult.devMode ? "The form passed validation and the demonstration is complete. No message was sent." : "Thank you for reaching out."}
         </p>
 
         <div className="border border-white/10 bg-white/[0.02] p-6 mb-8 max-w-md">
           <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/45 mb-1.5">
             Transmission Reference ID
           </span>
-          <span className="font-mono text-xl sm:text-2xl text-[#93c5fd] tracking-wider">
+          <span className="font-mono text-xl sm:text-2xl text-accent-signal tracking-wider">
             {successResult.id}
           </span>
         </div>
 
         {successResult.devMode && (
           <p className="text-[13px] text-white/55 mb-6">
-            Preview mode: messages are not sent yet.
+            Preview mode: this form does not send messages.
           </p>
         )}
 
         <button
           type="button"
           onClick={handleReset}
-          className="text-[15px] font-medium text-white hover:text-[#93c5fd] underline underline-offset-4 cursor-pointer"
+          className="text-[15px] font-medium text-white hover:text-accent-signal underline underline-offset-4 cursor-pointer"
         >
-          Send another inquiry
+          Try another inquiry
         </button>
       </motion.div>
     );
@@ -325,7 +324,7 @@ export function ContactForm() {
         error={errors.message}
         onChange={(e) => updateField("message", e.target.value)}
         onBlur={() => handleBlur("message")}
-        placeholder="Detail your program schedule, fabrication requirements, and desired delivery timeframe..."
+        placeholder="Describe the idea or brief you want to try."
       />
 
       <Checkbox
@@ -335,25 +334,7 @@ export function ContactForm() {
         checked={form.consent}
         error={errors.consent}
         onChange={(e) => updateField("consent", e.target.checked)}
-        label={
-          <span>
-            {CONTACT_CONFIG.consentLabel}{" "}
-            <a
-              href={CONTACT_CONFIG.termsLink.href}
-              className="underline underline-offset-4 text-white hover:text-[#93c5fd]"
-            >
-              {CONTACT_CONFIG.termsLink.label}
-            </a>{" "}
-            and{" "}
-            <a
-              href={CONTACT_CONFIG.privacyLink.href}
-              className="underline underline-offset-4 text-white hover:text-[#93c5fd]"
-            >
-              {CONTACT_CONFIG.privacyLink.label}
-            </a>
-            .
-          </span>
-        }
+        label={CONTACT_CONFIG.consentLabel}
       />
 
       {/* Submit Bar */}
@@ -366,11 +347,11 @@ export function ContactForm() {
           {isSubmitting ? (
             <>
               <IconLoader2 size={18} className="animate-spin" />
-              <span>Transmitting...</span>
+              <span>Validating…</span>
             </>
           ) : (
             <>
-              <span>Dispatch Brief</span>
+              <span>Preview inquiry</span>
               <IconArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </>
           )}
@@ -383,7 +364,7 @@ export function ContactForm() {
 
       {CONTACT_CONFIG.mockSubmit && (
         <p className="text-[13px] text-white/55 pt-1">
-          Preview mode: messages are not sent yet.
+          Preview mode: this form does not send messages.
         </p>
       )}
     </form>

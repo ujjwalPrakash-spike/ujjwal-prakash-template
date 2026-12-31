@@ -1,6 +1,6 @@
 "use client";
 
-// Chapter 04: Notable Alumni on light surface with expandable list.
+// Chapter 04: Race programme on a light surface with an expandable index.
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -28,7 +28,7 @@ export function AlumniSection({
     <section
       id={content.id}
       aria-label={content.title}
-      className="w-full bg-neutral-50 text-neutral-950 scroll-mt-[var(--header-stack-h)]"
+      className="w-full bg-paper text-neutral-950 scroll-mt-[var(--header-stack-h)]"
       style={{
         paddingInline: ABOUT_TOKENS.paddingInline,
         paddingTop: ABOUT_TOKENS.paddingVertical,
@@ -62,10 +62,10 @@ export function AlumniSection({
           </div>
         </div>
 
-        {/* Notable Alumni Name Roll */}
+        {/* Race programme index */}
         <div className="w-full">
           <h3 className="text-[13px] uppercase tracking-[0.12em] text-neutral-950/50 mb-6">
-            Notable Alumni
+            A race weekend, session by session
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 border-t border-neutral-950/10">
@@ -85,7 +85,7 @@ export function AlumniSection({
             ))}
           </div>
 
-          {/* Expandable remaining alumni */}
+          {/* Expandable race programme index */}
           {remainingList.length > 0 ? (
             <div>
               <AnimatePresence initial={false}>
@@ -128,7 +128,7 @@ export function AlumniSection({
                 <button
                   type="button"
                   onClick={() => setShowAll(!showAll)}
-                  className="px-6 py-2.5 rounded-md border border-neutral-950/20 text-neutral-950 text-sm font-medium hover:bg-neutral-950/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#93c5fd] focus-visible:outline-offset-4"
+                  className="px-6 py-2.5 rounded-md border border-neutral-950/20 text-neutral-950 text-sm font-medium hover:bg-neutral-950/10 transition-colors focus-visible:outline-2 focus-visible:outline-accent-signal focus-visible:outline-offset-4"
                 >
                   {showAll ? "Show less" : `Show all (${alumni.length})`}
                 </button>

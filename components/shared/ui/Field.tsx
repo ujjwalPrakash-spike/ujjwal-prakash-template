@@ -44,7 +44,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           className={`w-full bg-transparent text-[17px] text-white py-3 border-b transition-all duration-200 outline-none rounded-none placeholder:text-white/25 ${
             hasError
               ? "border-b-2 border-[var(--danger,#FF6B6B)]"
-              : "border-white/20 focus:border-b-2 focus:border-[#93c5fd]"
+              : "border-white/20 focus:border-b-2 focus:border-accent-signal"
           } ${className}`}
           {...props}
         />

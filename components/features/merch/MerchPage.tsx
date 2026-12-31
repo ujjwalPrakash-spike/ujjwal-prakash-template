@@ -14,7 +14,7 @@ import { MerchClosing } from "./MerchClosing";
 
 export function MerchPage() {
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
-    if (typeof window === "undefined") return "list";
+    if (typeof window === "undefined") return "grid";
     const urlView = new URLSearchParams(window.location.search).get("view");
     if (urlView === "list" || urlView === "grid") return urlView;
     try {
@@ -23,7 +23,7 @@ export function MerchPage() {
     } catch {
       // Ignore localStorage read errors
     }
-    return "list";
+    return "grid";
   });
 
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>(() => {
@@ -57,7 +57,7 @@ export function MerchPage() {
       if (cat !== "all") params.set("category", cat);
       if (sort !== "featured") params.set("sort", sort);
       if (q.trim()) params.set("q", q.trim());
-      if (vMode !== "list") params.set("view", vMode);
+      if (vMode !== "grid") params.set("view", vMode);
       if (slug) params.set("product", slug);
 
       const queryStr = params.toString();

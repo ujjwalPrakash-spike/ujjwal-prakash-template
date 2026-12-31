@@ -1,4 +1,4 @@
-// Chapter 02: Academics at IIT Kanpur on light surface.
+// Chapter 02: Engineering philosophy on a light surface.
 
 import React from "react";
 import Image from "next/image";
@@ -20,7 +20,7 @@ export function AcademicsSection({
     <section
       id={content.id}
       aria-label={content.title}
-      className="w-full bg-neutral-50 text-neutral-950 scroll-mt-[var(--header-stack-h)]"
+      className="w-full bg-paper text-neutral-950 scroll-mt-[var(--header-stack-h)]"
       style={{
         paddingInline: ABOUT_TOKENS.paddingInline,
         paddingTop: ABOUT_TOKENS.paddingVertical,
@@ -30,7 +30,7 @@ export function AcademicsSection({
       <div className="mx-auto max-w-[1440px]">
         <ChapterHeader index={content.index} title={content.title} tone="light" />
 
-        {/* Lead text and Lecture Hall Image */}
+        {/* Lead text and car image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16 lg:mb-24">
           <div className="lg:col-span-7">
             <RevealText>
@@ -56,7 +56,7 @@ export function AcademicsSection({
           </div>
         </div>
 
-        {/* Programme Accordion list */}
+        {/* Engineering principles accordion */}
         <div className="w-full">
           <ProgrammeAccordion programmes={programmes} />
         </div>

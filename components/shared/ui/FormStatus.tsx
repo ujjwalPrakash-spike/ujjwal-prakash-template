@@ -30,7 +30,7 @@ export function FormStatus({
         aria-live="assertive"
         className={`w-full p-4 border border-white/15 bg-white/[0.02] flex items-center gap-3 text-white/80 text-[14px] ${className}`}
       >
-        <IconAlertCircle size={18} className="text-[#93c5fd] shrink-0" />
+        <IconAlertCircle size={18} className="text-accent-signal shrink-0" />
         <p className="flex-1">
           You are currently offline. Check your network connection before dispatching.
         </p>
@@ -46,7 +46,7 @@ export function FormStatus({
         className={`w-full p-4 border border-[var(--danger,#FF6B6B)]/40 bg-white/[0.02] flex items-start sm:items-center justify-between gap-4 text-[14px] ${className}`}
       >
         <div className="flex items-center gap-3 text-white/90">
-          <IconClock size={18} className="text-[#93c5fd] shrink-0" />
+          <IconClock size={18} className="text-accent-signal shrink-0" />
           <p>
             {message || "Transmission rate limit reached."}{" "}
             {typeof retryAfterSeconds === "number" && (
@@ -60,7 +60,7 @@ export function FormStatus({
           <button
             type="button"
             onClick={onRetry}
-            className="text-[13px] text-[#93c5fd] hover:underline underline-offset-4 shrink-0 cursor-pointer font-medium"
+            className="text-[13px] text-accent-signal hover:underline underline-offset-4 shrink-0 cursor-pointer font-medium"
           >
             Retry Now
           </button>
@@ -85,7 +85,7 @@ export function FormStatus({
                 , or email{" "}
                 <a
                   href={`mailto:${supportEmail}`}
-                  className="text-[#93c5fd] underline underline-offset-4 hover:text-white"
+                  className="text-accent-signal underline underline-offset-4 hover:text-white"
                 >
                   {supportEmail}
                 </a>{" "}
@@ -100,7 +100,7 @@ export function FormStatus({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center gap-1.5 text-[13px] text-[#93c5fd] hover:underline underline-offset-4 self-end sm:self-auto shrink-0 cursor-pointer font-medium"
+            className="inline-flex items-center gap-1.5 text-[13px] text-accent-signal hover:underline underline-offset-4 self-end sm:self-auto shrink-0 cursor-pointer font-medium"
           >
             <IconRefresh size={14} />
             <span>Try again</span>

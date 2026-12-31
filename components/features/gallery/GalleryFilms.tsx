@@ -1,4 +1,4 @@
-// Light band Films section with ChapterHeader, deferred LiteVideo player, and accessible internal scrolling playlist.
+// Local film section with poster-first player and keyboard-accessible playlist.
 "use client";
 
 import React, { useState, useRef } from "react";
@@ -47,21 +47,21 @@ export function GalleryFilms({
   return (
     <section
       id={id}
-      aria-label="Films and Documentaries"
+      aria-label="Moving images"
       style={{
         paddingLeft: TOKENS.paddingInline,
         paddingRight: TOKENS.paddingInline,
       }}
-      className="w-full bg-neutral-50 text-neutral-950 py-20 sm:py-28 lg:py-36 border-y border-neutral-950/10 select-none"
+      className="w-full bg-paper text-neutral-950 py-20 sm:py-28 lg:py-36 border-y border-neutral-950/10 select-none"
     >
       <div className="w-full max-w-[1440px] mx-auto">
         {/* Chapter Header */}
         <ChapterHeader
           index={indexPrefix}
-          title="Documentary Archive"
+          title="Moving images"
           count={films.length}
           surface="light"
-          lead="Direct cinematography and aerodynamic telemetry recordings from wind tunnels, fabrication autoclaves, and field trials."
+          lead="Select a film to watch it directly here."
         />
 
         {/* 12-Column Grid: Left 8 cols player, Right 4 cols playlist */}
@@ -73,9 +73,9 @@ export function GalleryFilms({
               <span className="text-neutral-950 font-medium text-sm sm:text-base">
                 {activeFilm.title}
               </span>
-              <span className="shrink-0 tracking-wider">
-                DURATION {activeFilm.duration}
-              </span>
+              {activeFilm.duration && (
+                <span className="shrink-0 tracking-wider">DURATION {activeFilm.duration}</span>
+              )}
             </div>
           </div>
 
@@ -99,11 +99,7 @@ export function GalleryFilms({
             >
               {films.map((film, idx) => {
                 const isActive = idx === activeFilmIndex;
-                const thumbSrc =
-                  film.poster ||
-                  (film.provider === "youtube"
-                    ? `https://i.ytimg.com/vi/${film.videoId}/mqdefault.jpg`
-                    : undefined);
+                const thumbSrc = film.poster;
 
                 return (
                   <button
@@ -130,17 +126,13 @@ export function GalleryFilms({
 
                     {/* 96px Thumbnail */}
                     <div className="relative w-24 h-16 shrink-0 rounded-md overflow-hidden bg-neutral-200">
-                      {thumbSrc ? (
-                        <Image
-                          src={thumbSrc}
-                          alt=""
-                          fill
-                          sizes="96px"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-neutral-300" />
-                      )}
+                      <Image
+                        src={thumbSrc}
+                        alt=""
+                        fill
+                        sizes="96px"
+                        className="object-cover"
+                      />
                     </div>
 
                     {/* Metadata & Title (wraps to 3 lines, never truncated) */}
@@ -149,7 +141,7 @@ export function GalleryFilms({
                         {film.title}
                       </span>
                       <span className="font-mono text-[11px] text-neutral-500 mt-1">
-                        {film.duration} · {film.provider.toUpperCase()}
+                        {film.duration ? `${film.duration} · FILM` : "FILM"}
                       </span>
                     </div>
                   </button>

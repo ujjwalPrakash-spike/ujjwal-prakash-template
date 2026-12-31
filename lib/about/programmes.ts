@@ -1,7 +1,4 @@
-/**
- * All 9 academic programmes ported verbatim from the old About page.
- * To reorder or add programmes: edit the ACADEMIC_PROGRAMMES list.
- */
+// Accordion content outlining the engineering principles behind the concept.
 
 export interface AcademicProgramme {
   id: string;
@@ -16,74 +13,46 @@ export interface AcademicProgramme {
 
 export const ACADEMIC_PROGRAMMES: AcademicProgramme[] = [
   {
-    id: "btech-bs",
-    name: "B.Tech / B.S.",
-    admission: "Joint Entrance Exam (JEE) Advanced",
-    duration: "4 years",
-    internships: "Upto 5 internships of 1-3 months (voluntary)",
+    id: "aerodynamics",
+    name: "Aerodynamics",
+    admission: "Balance & stability",
     description:
-      "Includes a core programme common to all students; provides a foundation in introductory Mathematics, Physics, Chemistry, Engineering Sciences, Technical Arts and Humanities and Social Sciences, and professionally trains the students in their individual disciplines.",
+      "Shape the airflow around the car to complement mechanical grip. The objective is a predictable platform that allows the driver to build confidence, not simply a headline downforce figure.",
+    example: "Compare aero balance across different ride heights and corner conditions.",
   },
   {
-    id: "minor",
-    name: "Minor",
+    id: "chassis",
+    name: "Chassis & dynamics",
+    admission: "Mechanical balance",
     description:
-      "Our B.Tech/B.S. students can take 3 or 4 courses to gain specialization in a specific field of a department, other than their parent departments to get a minor.",
-    example: "BS in Mathematics and Scientific Computing with a minor in Economics.",
+      "The chassis is the driver’s connection to the surface. Suspension geometry, damping and compliance are considered as a system, with the emphasis on communicating clearly what the car is doing.",
   },
   {
-    id: "dual-degree",
-    name: "Bachelor-Master Dual Degree",
-    duration: "5 years",
+    id: "powertrain",
+    name: "Powertrain",
+    admission: "Efficiency & delivery",
     description:
-      "Our B.Tech/B.S. students can choose to convert to a dual degree (with Masters in the parent or any other department) till the end of 7th semester. Two degrees (BTech/BS+MTech/MS) are awarded at the end of 5-year coursework. No student is initially admitted in a dual degree program because we believe it is too early for them to decide their specializations. We want them to get a flavour of the department before they make such a crucial choice.",
-    example: "BS in Mathematics and Scientific Computing with MS in Economics.",
+      "Usable power, controlled temperatures and reliable operation matter over a race distance. A well-integrated powertrain makes a car easier to drive and easier to keep in its operating window.",
   },
   {
-    id: "double-major",
-    name: "Double Major",
-    duration: "5 years",
+    id: "materials",
+    name: "Materials & fabrication",
+    admission: "Precision & durability",
     description:
-      "Our B.Tech/B.S. students can major in 2 departments, meaning a B Tech/BS degree in parent department along with a second major in department of their choice, in duration of 5 years. This requires the student to complete all department core courses of their second major.",
-    example: "BS in Mathematics and Scientific Computing with second major in Economics.",
+      "Each surface and fastening point needs a reason to exist. Material selection balances weight, strength, inspection, serviceability and the reality of intensive track use.",
   },
   {
-    id: "msc",
-    name: "M.Sc.",
-    admission: "Joint Admission Test for M.Sc. (JAM)",
-    duration: "2 years",
-    eligibility: "Student with B.Sc.(Hons.)",
+    id: "telemetry",
+    name: "Data & telemetry",
+    admission: "Measurement & feedback",
     description:
-      "Offered in Physics, Chemistry, Mathematics and Statistics. M.Sc. students of The Department of Physics are allowed to continue for a Ph.D.",
+      "Track data gives context to the driver’s experience. Looking at repeatable patterns instead of isolated numbers helps engineers make useful changes and understand their consequences.",
   },
   {
-    id: "mtech-msr",
-    name: "M.Tech. / M.S.(R)",
-    admission: "Graduate Aptitude Test in Engineering (GATE)",
-    duration: "2 years",
+    id: "human",
+    name: "Human performance",
+    admission: "Clarity & confidence",
     description:
-      "Acquaints the students with the various aspects of engineering through several courses, both introductory and in the specialized area followed by research, leading to a thesis on a topic in their area of specialization.",
-  },
-  {
-    id: "phd",
-    name: "Ph.D.",
-    description:
-      "The Ph.D. program is aimed and designed to facilitate students in acquiring proficiency in the chosen area through coursework with a creative ability to solve new problems and a capacity to learn continually and interact with multidisciplinary groups, followed by doctoral research. PhD program is offered in all disciplines of Sciences, Engineering, Humanities & Social Sciences, and Management.",
-  },
-  {
-    id: "mba",
-    name: "M.B.A.",
-    admission: "Joint Management Entrance Test (JMET)",
-    duration: "2 years",
-    description:
-      "Carefully structured and integrated with classroom teaching, case discussions, hands-on industry experience with internship and project work. Continuous industrial interaction, seminars and live projects are a part of the curriculum.",
-  },
-  {
-    id: "mdes",
-    name: "Master of Design (M.Des.)",
-    admission: "Common Entrance Exam for Design (CEED)",
-    duration: "2 years",
-    description:
-      "The programme is interdisciplinary in nature with a strong emphasis on a balanced curriculum of theory and practice. The programme has three sub-groups: Product Design, User Interface Design and Visual Communication Design. Students are required to conduct a project and prepare a thesis as a part of their curriculum. Various workshops are also held to broaden the outlook of students and also in helping them in deciding their career.",
+      "The driver, the engineers and the pit crew must share a clear picture of the task at hand. Good systems reduce cognitive load and leave more attention for the decisions that matter.",
   },
 ];

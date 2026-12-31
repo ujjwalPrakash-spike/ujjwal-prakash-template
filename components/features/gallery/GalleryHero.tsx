@@ -1,7 +1,7 @@
-// Gallery index hero section with monumental title, bottom-anchored layout, and computed statistics strip.
+// Image-led editorial introduction with a compact archive index.
 "use client";
 
-import React from "react";
+import Image from "next/image";
 import { RevealLine, RevealTitleLine } from "@/components/shared/motion/Reveal";
 import { CountUp } from "@/components/shared/motion/CountUp";
 import { GALLERY_CONFIG } from "@/lib/gallery/config";
@@ -14,52 +14,55 @@ interface GalleryHeroProps {
 
 export function GalleryHero({ stats }: GalleryHeroProps) {
   const statItems = [
-    { label: "EXHIBITIONS", value: stats.eventsCount },
-    { label: "PHOTOGRAPHS", value: stats.photosCount },
-    { label: "DOCUMENTARIES", value: stats.filmsCount },
-    { label: "ACTIVE YEARS", value: stats.yearsCount },
+    { label: "COLLECTIONS", value: stats.eventsCount },
+    { label: "STILLS", value: stats.photosCount },
+    ...(stats.filmsCount > 0 ? [{ label: "FILMS", value: stats.filmsCount }] : []),
   ];
 
   return (
     <section
-      aria-label="Gallery Hero"
-      style={{
-        paddingLeft: TOKENS.paddingInline,
-        paddingRight: TOKENS.paddingInline,
-      }}
-      className="relative w-full min-h-[70svh] bg-neutral-950 text-white flex flex-col justify-end pt-24 pb-12 sm:pb-16 select-none"
+      aria-label="Gallery introduction"
+      style={{ paddingInline: TOKENS.paddingInline }}
+      className="relative w-full bg-neutral-950 pt-24 pb-10 text-white sm:pt-32 sm:pb-14"
     >
-      <div className="w-full max-w-[1440px] mx-auto flex flex-col justify-end">
-        {/* Eyebrow */}
-        <div className="mb-4 sm:mb-6">
-          <span className="text-[13px] font-mono uppercase tracking-[0.12em] text-white/50 block">
-            {GALLERY_CONFIG.eyebrow}
-          </span>
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid items-end gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <div>
+            <p className="mb-5 font-mono text-xs tracking-[0.12em] text-white/60">
+              {GALLERY_CONFIG.eyebrow}
+            </p>
+            <h1 className="font-sans text-[clamp(4.4rem,12vw,12rem)] font-medium leading-[0.83] tracking-[-0.065em]">
+              <RevealTitleLine>{GALLERY_CONFIG.title}</RevealTitleLine>
+            </h1>
+            <p className="mt-7 max-w-[36ch] text-[17px] leading-relaxed text-white/70 sm:text-lg">
+              {GALLERY_CONFIG.subtitle}
+            </p>
+          </div>
+          <figure className="relative">
+            <div className="relative aspect-[16/9] overflow-hidden bg-neutral-900 lg:aspect-[16/10]">
+              <Image
+                src={GALLERY_CONFIG.heroImage}
+                alt={GALLERY_CONFIG.heroImageAlt}
+                fill
+                preload
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 flex justify-between gap-4 font-mono text-[11px] text-white/50">
+              <span>VISUAL STUDY / 2026</span>
+              <span>MOTION &amp; FORM</span>
+            </figcaption>
+          </figure>
         </div>
-
-        {/* Monumental Title */}
-        <h1
-          className="font-sans font-medium tracking-[-0.05em] leading-[0.85] text-white"
-          style={{ fontSize: "clamp(4rem, 17vw, 17rem)" }}
-        >
-          <RevealTitleLine>{GALLERY_CONFIG.title}</RevealTitleLine>
-        </h1>
-
-        {/* 1px Hairline */}
-        <div className="mt-8 sm:mt-12 mb-8">
-          <RevealLine tone="dark" />
-        </div>
-
-        {/* Computed Statistics Strip: 4 items, 2x2 below 640px */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-          {statItems.map((item, idx) => (
-            <div key={idx} className="flex flex-col gap-1">
-              <span className="font-mono text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white tabular-nums">
+        <div className="mt-10 sm:mt-14 mb-6"><RevealLine tone="dark" /></div>
+        <div className={stats.filmsCount > 0 ? "grid grid-cols-3 gap-4" : "grid grid-cols-2 gap-4"}>
+          {statItems.map((item) => (
+            <div key={item.label} className="flex flex-col gap-1">
+              <span className="font-mono text-2xl font-medium tabular-nums tracking-tight sm:text-3xl">
                 <CountUp value={item.value} />
               </span>
-              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-white/50">
-                {item.label}
-              </span>
+              <span className="font-mono text-[10px] tracking-wider text-white/55 sm:text-xs">{item.label}</span>
             </div>
           ))}
         </div>

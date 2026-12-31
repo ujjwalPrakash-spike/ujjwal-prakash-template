@@ -1,26 +1,25 @@
 "use client";
 
-import React from "react";
+// Searchable directory of the disciplines represented in the Apex Works concept.
+
 import { DirectoryProvider, useDirectory } from "@/components/directory/DirectoryProvider";
 import { SearchInput } from "@/components/shared/ui/SearchInput";
 import { StickyIndexBar } from "@/components/shared/layout/StickyIndexBar";
 import { Section } from "@/components/shared/layout/Section";
 import { ChapterHeader } from "@/components/shared/layout/ChapterHeader";
-import { PortraitGrid } from "@/components/directory/PortraitGrid";
-import { RowList } from "@/components/directory/RowList";
 import { EmptyResults } from "@/components/directory/EmptyResults";
-import { ContactLinks } from "@/components/shared/ui/ContactLinks";
 import {
   PRINCIPALS,
   RACE_ENGINEERS,
   CREATIVE_ATELIER,
   ALL_TEAM_MEMBERS,
-  DRIVERS_DATA,
   getTeamSearchText,
   type TeamMember,
 } from "@/lib/team/members";
 import { TEAM_SECTIONS } from "@/lib/team/sections";
 import { DriversSection } from "./DriversSection";
+import { TeamRoleCard } from "./TeamRoleCard";
+import { TeamRoleList } from "./TeamRoleList";
 
 function TeamDirectorySections() {
   const { query, setQuery, filterList, resultCount, isSearching } = useDirectory<TeamMember>();
@@ -28,26 +27,10 @@ function TeamDirectorySections() {
   const principals = filterList(PRINCIPALS);
   const engineers = filterList(RACE_ENGINEERS);
   const creative = filterList(CREATIVE_ATELIER);
-
-  const driversMatch =
-    isSearching && query
-      ? DRIVERS_DATA.some((d) =>
-          `${d.name} ${d.role} ${d.class} ${d.nationality} ${d.number}`
-            .toLowerCase()
-            .includes(query.toLowerCase().trim())
-        )
-      : false;
-
-  const indexItems = TEAM_SECTIONS.map((sec) => ({
-    id: sec.id,
-    label: sec.title,
+  const indexItems = TEAM_SECTIONS.map((section) => ({
+    id: section.id,
+    label: section.title,
   }));
-
-  const hasAnyMatches =
-    principals.length > 0 ||
-    engineers.length > 0 ||
-    creative.length > 0 ||
-    driversMatch;
 
   return (
     <>
@@ -58,150 +41,66 @@ function TeamDirectorySections() {
             value={query}
             onChange={setQuery}
             resultCount={resultCount}
+            tone="rail"
+            id="team-directory-search"
+            ariaControls="team-directory-results"
           />
         }
       />
 
       <div id="team-directory-results">
-        {/* 01. Drivers */}
         <DriversSection />
 
-        {isSearching && !hasAnyMatches ? (
+        {isSearching && resultCount === 0 ? (
           <Section surface="dark">
             <EmptyResults
-              message={`No team members matching "${query}"`}
+              message={`No roles matching "${query}"`}
               onClear={() => setQuery("")}
             />
           </Section>
         ) : null}
 
-        {/* 02. Principals & Directors */}
         <Section id="principals" surface="light">
           <ChapterHeader
             index="02"
-            title="Principals & Directorate"
-            count={`${principals.length} directors`}
+            title="Team direction"
+            count={`${principals.length} roles`}
             tone="light"
           />
           {principals.length > 0 ? (
-            <PortraitGrid
-              items={principals}
-              columns={4}
-              tone="light"
-              getPortraitProps={(p) => ({
-                name: p.name,
-                role: p.role,
-                department: p.department,
-                photo: p.photo,
-                linkedin: p.linkedin,
-                email: p.email,
-                phone: p.phone,
-              })}
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+              {principals.map((principal) => (
+                <TeamRoleCard key={principal.id} member={principal} />
+              ))}
+            </div>
           ) : (
             <EmptyResults message="No match in this section." />
           )}
         </Section>
 
-        {/* 03. Engineering & Aerodynamics */}
         <Section id="engineering" surface="dark">
           <ChapterHeader
             index="03"
-            title="Engineering & Aerodynamics"
-            count={`${engineers.length} specialists`}
+            title="Engineering"
+            count={`${engineers.length} roles`}
             tone="dark"
           />
           {engineers.length > 0 ? (
-            <RowList
-              items={engineers}
-              tone="dark"
-              columns={[
-                {
-                  key: "index",
-                  className: "md:col-span-1 font-mono text-sm text-white/40",
-                  render: (_, idx) => String(idx + 1).padStart(2, "0"),
-                },
-                {
-                  key: "name",
-                  className: "md:col-span-3 font-medium text-white",
-                  render: (m) => (
-                    <div>
-                      <span className="block text-base">{m.name}</span>
-                      <span className="block text-xs font-mono text-white/50">{m.role}</span>
-                    </div>
-                  ),
-                },
-                {
-                  key: "department",
-                  className: "md:col-span-4 text-sm text-white/70",
-                  render: (m) => m.department ?? "Engineering",
-                },
-                {
-                  key: "contacts",
-                  className: "md:col-span-4 flex justify-end",
-                  render: (m) => (
-                    <ContactLinks
-                      name={m.name}
-                      email={m.email}
-                      phone={m.phone}
-                      tone="dark"
-                    />
-                  ),
-                },
-              ]}
-            />
+            <TeamRoleList items={engineers} tone="dark" />
           ) : (
             <EmptyResults message="No match in this section." />
           )}
         </Section>
 
-        {/* 04. Creative & Brand Atelier */}
         <Section id="creative" surface="light">
           <ChapterHeader
             index="04"
-            title="Creative & Brand Atelier"
-            count={`${creative.length} designers`}
+            title="Creative studio"
+            count={`${creative.length} roles`}
             tone="light"
           />
           {creative.length > 0 ? (
-            <RowList
-              items={creative}
-              tone="light"
-              columns={[
-                {
-                  key: "index",
-                  className: "md:col-span-1 font-mono text-sm text-neutral-400",
-                  render: (_, idx) => String(idx + 1).padStart(2, "0"),
-                },
-                {
-                  key: "name",
-                  className: "md:col-span-3 font-medium text-neutral-950",
-                  render: (m) => (
-                    <div>
-                      <span className="block text-base">{m.name}</span>
-                      <span className="block text-xs font-mono text-neutral-500">{m.role}</span>
-                    </div>
-                  ),
-                },
-                {
-                  key: "department",
-                  className: "md:col-span-4 text-sm text-neutral-600",
-                  render: (m) => m.department ?? "Design",
-                },
-                {
-                  key: "contacts",
-                  className: "md:col-span-4 flex justify-end",
-                  render: (m) => (
-                    <ContactLinks
-                      name={m.name}
-                      email={m.email}
-                      phone={m.phone}
-                      tone="light"
-                    />
-                  ),
-                },
-              ]}
-            />
+            <TeamRoleList items={creative} tone="light" />
           ) : (
             <EmptyResults message="No match in this section." />
           )}

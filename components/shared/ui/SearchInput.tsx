@@ -1,3 +1,4 @@
+// Reusable search field with standalone and navigation-rail surface variants.
 "use client";
 
 import React, { useRef, useEffect } from "react";
@@ -11,7 +12,7 @@ interface SearchInputProps {
   className?: string;
   placeholder?: string;
   label?: string;
-  tone?: Surface;
+  tone?: Surface | "rail";
   id?: string;
   ariaControls?: string;
 }
@@ -29,6 +30,7 @@ export function SearchInput({
 }: SearchInputProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const isDark = tone === "dark";
+  const isRail = tone === "rail";
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -51,8 +53,8 @@ export function SearchInput({
       </label>
       <IconSearch
         size={16}
-        className={`absolute left-3.5 pointer-events-none ${
-          isDark ? "text-white/40" : "text-neutral-950/40"
+        className={`absolute ${isRail ? "left-2.5" : "left-3.5"} pointer-events-none ${
+          isRail ? "rail-muted" : isDark ? "text-white/40" : "text-neutral-950/40"
         }`}
       />
       <input
@@ -63,9 +65,9 @@ export function SearchInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-controls={ariaControls}
-        className={`h-11 w-full pl-10 pr-9 rounded-full text-[13px] transition-all focus:outline-none focus:ring-1 ${
-          isDark
-            ? "bg-white/5 border border-white/15 text-white placeholder:text-white/40 focus:ring-[#93c5fd]"
+        className={`w-full min-w-0 transition-all ${isRail ? `rail-field pl-8 ${value ? "pr-9" : "pr-2"}` : "h-11 rounded-full pl-10 pr-9 text-[13px] focus:outline-none focus:ring-1"} ${
+          isRail ? "" : isDark
+            ? "bg-white/5 border border-white/15 text-white placeholder:text-white/40 focus:ring-accent-signal"
             : "bg-neutral-950/5 border border-neutral-950/15 text-neutral-950 placeholder:text-neutral-950/40 focus:ring-neutral-950"
         }`}
       />
@@ -75,7 +77,7 @@ export function SearchInput({
           onClick={() => onChange("")}
           aria-label="Clear search"
           className={`absolute right-3 ${
-            isDark ? "text-white/50 hover:text-white" : "text-neutral-950/50 hover:text-neutral-950"
+            isRail ? "rail-muted hover:opacity-70" : isDark ? "text-white/50 hover:text-white" : "text-neutral-950/50 hover:text-neutral-950"
           }`}
         >
           <IconX size={14} />

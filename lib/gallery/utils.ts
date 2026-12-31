@@ -1,8 +1,7 @@
 // Pure helper utilities for gallery statistics, date formatting, layout computation, and event pagination.
 import { GALLERY_EVENTS } from "./data";
-import { FILMS } from "./films";
 import { GALLERY_CONFIG } from "./config";
-import type { GalleryEvent, GalleryPhoto } from "./types";
+import type { FilmItem, GalleryEvent, GalleryPhoto } from "./types";
 
 export interface GalleryStats {
   eventsCount: number;
@@ -13,7 +12,7 @@ export interface GalleryStats {
 
 export function computeGalleryStats(
   events: GalleryEvent[] = GALLERY_EVENTS,
-  films = FILMS
+  films: FilmItem[] = []
 ): GalleryStats {
   const eventsCount = events.length;
   const photosCount = events.reduce((acc, ev) => acc + ev.photos.length, 0);

@@ -1,20 +1,17 @@
-// Root homepage rendering Hero, Why Recruit, Leadership Stacking Cards, and News + Recruiters.
-
+// Homepage: cinematic masthead, scroll-linked archive, frame dossier and journal.
+import { getHeroScenes, getFrameStudies } from "@/lib/media/local-films";
 import { HeroSection } from "@/components/features/home/HeroSection";
-import { WhyRecruitHorizontalScroll } from "@/components/features/why-recruit/WhyRecruitHorizontalScroll";
 import { LeadershipStackSection } from "@/components/features/leadership/LeadershipStackSection";
-import { HomeScrollConfig } from "@/components/ui/HomeScrollConfig";
-import { NewsAndRecruiters } from "@/components/features/home/NewsAndRecruiters";
+import { FrameDossier } from "@/components/features/home/FrameDossier";
+import { NewsSection } from "@/components/features/home/NewsSection";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen w-full bg-white text-black selection:bg-[#93c5fd] selection:text-black">
-      <HomeScrollConfig />
-      <HeroSection />
-      <WhyRecruitHorizontalScroll />
+    <main className="relative min-h-screen w-full bg-paper text-black selection:bg-accent-signal selection:text-black">
+      <HeroSection scenes={getHeroScenes()} />
       <LeadershipStackSection />
-      <NewsAndRecruiters />
+      <FrameDossier studies={getFrameStudies()} />
+      <NewsSection />
     </main>
   );
 }
-
