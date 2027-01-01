@@ -1,0 +1,23 @@
+{
+  "headline": "Race with purpose.",
+  "introduction": "Build a partnership around the race programme: meaningful access, thoughtful storytelling and a shared ambition to perform. The packages below illustrate how an independent team can present its commercial opportunities.",
+  "email": "",
+  "partners": [],
+  "opportunities": [
+    {
+      "title": "Principal partnership",
+      "description": "A season-long relationship built around team identity and a shared race programme.",
+      "benefits": ["Negotiated car and apparel branding", "Collaborative content and press assets", "Race-weekend hospitality opportunities"]
+    },
+    {
+      "title": "Technical partnership",
+      "description": "A collaborative programme for engineering, equipment or technology partners.",
+      "benefits": ["Product integration where applicable", "Engineering stories and technical features", "Joint activation planning"]
+    },
+    {
+      "title": "Event partnership",
+      "description": "A campaign around a particular race weekend or dedicated track experience.",
+      "benefits": ["Event-specific visibility options", "Guest experience planning", "Post-event content opportunities"]
+    }
+  ]
+}

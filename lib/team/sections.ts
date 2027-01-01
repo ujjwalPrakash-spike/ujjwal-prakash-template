@@ -9,7 +9,7 @@ export interface TeamSection {
 export const TEAM_SECTIONS: TeamSection[] = [
   {
     id: "drivers",
-    title: "Driving programme",
+    title: "Drivers",
     subtitle: "Racecraft, consistency and clear vehicle feedback.",
   },
   {

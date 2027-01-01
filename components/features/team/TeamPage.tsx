@@ -15,13 +15,14 @@ import {
   ALL_TEAM_MEMBERS,
   getTeamSearchText,
   type TeamMember,
+  type DriverData,
 } from "@/lib/team/members";
 import { TEAM_SECTIONS } from "@/lib/team/sections";
 import { DriversSection } from "./DriversSection";
 import { TeamRoleCard } from "./TeamRoleCard";
 import { TeamRoleList } from "./TeamRoleList";
 
-function TeamDirectorySections() {
+function TeamDirectorySections({ drivers, demoMode }: { drivers: DriverData[]; demoMode: boolean }) {
   const { query, setQuery, filterList, resultCount, isSearching } = useDirectory<TeamMember>();
 
   const principals = filterList(PRINCIPALS);
@@ -49,7 +50,7 @@ function TeamDirectorySections() {
       />
 
       <div id="team-directory-results">
-        <DriversSection />
+        <DriversSection drivers={drivers} demoMode={demoMode} />
 
         {isSearching && resultCount === 0 ? (
           <Section surface="dark">
@@ -110,10 +111,10 @@ function TeamDirectorySections() {
   );
 }
 
-export function TeamPage() {
+export function TeamPage({ drivers, demoMode }: { drivers: DriverData[]; demoMode: boolean }) {
   return (
-    <DirectoryProvider items={ALL_TEAM_MEMBERS} getSearchText={getTeamSearchText}>
-      <TeamDirectorySections />
+    <DirectoryProvider items={[...drivers, ...ALL_TEAM_MEMBERS]} getSearchText={getTeamSearchText}>
+      <TeamDirectorySections drivers={drivers} demoMode={demoMode} />
     </DirectoryProvider>
   );
 }

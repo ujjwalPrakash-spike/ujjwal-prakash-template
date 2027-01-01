@@ -14,7 +14,7 @@ interface NavigationDrawerProps {
 
 export function NavigationDrawer({ dialogRef, pathname, onClose }: NavigationDrawerProps) {
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const handleResize = () => {
       if (desktop.matches) dialogRef.current?.close();
     };

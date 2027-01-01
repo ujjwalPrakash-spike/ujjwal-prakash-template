@@ -1,0 +1,14 @@
+{
+  "name": "Demo driver 02",
+  "number": "27",
+  "nationality": "",
+  "role": "Development driver",
+  "image": "/media/curated/track/driver-gloves.webp",
+  "imageAlt": "Illustrative close-up of driving gloves, not a driver portrait",
+  "bio": "An example profile for a development driver, including the role's vehicle feedback, evaluation and collaboration with engineering.",
+  "stats": [
+    { "label": "Programme", "value": "GT Endurance" },
+    { "label": "Car number", "value": "27" },
+    { "label": "Focus", "value": "Vehicle development" }
+  ]
+}

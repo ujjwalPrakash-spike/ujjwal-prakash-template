@@ -55,6 +55,8 @@ export const CONTACT_CONFIG: ContactConfig = {
   intro: "Questions about the concept, the editorial direction or the website? This is a demonstration contact form; no messages are sent.",
   quickFacts: { responseTime: "Preview only", email: "", phone: "", phoneHref: "", hours: "" },
   topics: [
+    { value: "partnership", label: "Commercial partnership" },
+    { value: "race-seat", label: "Race seat and driver enquiries" },
     { value: "design", label: "Design and editorial" },
     { value: "engineering", label: "Motorsport and engineering" },
     { value: "photography", label: "Photography and film" },

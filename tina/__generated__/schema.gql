@@ -61,10 +61,16 @@ type Query {
   globalConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: GlobalFilter): GlobalConnection!
   hero(relativePath: String): Hero!
   heroConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: HeroFilter): HeroConnection!
+  racingProgramme(relativePath: String): RacingProgramme!
+  racingProgrammeConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: RacingProgrammeFilter): RacingProgrammeConnection!
+  raceEvents(relativePath: String): RaceEvents!
+  raceEventsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: RaceEventsFilter): RaceEventsConnection!
   car(relativePath: String): Car!
   carConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: CarFilter): CarConnection!
   drivers(relativePath: String): Drivers!
   driversConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: DriversFilter): DriversConnection!
+  partnerships(relativePath: String): Partnerships!
+  partnershipsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PartnershipsFilter): PartnershipsConnection!
   news(relativePath: String): News!
   newsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: NewsFilter): NewsConnection!
   merch(relativePath: String): Merch!
@@ -76,8 +82,11 @@ type Query {
 input DocumentFilter {
   global: GlobalFilter
   hero: HeroFilter
+  racingProgramme: RacingProgrammeFilter
+  raceEvents: RaceEventsFilter
   car: CarFilter
   drivers: DriversFilter
+  partnerships: PartnershipsFilter
   news: NewsFilter
   merch: MerchFilter
   gallery: GalleryFilter
@@ -106,7 +115,7 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Global | Hero | Car | Drivers | News | Merch | Gallery | Folder
+union DocumentNode = Global | Hero | RacingProgramme | RaceEvents | Car | Drivers | Partnerships | News | Merch | Gallery | Folder
 
 type Global implements Node & Document {
   brandName: String
@@ -190,23 +199,70 @@ type HeroConnection implements Connection {
   edges: [HeroConnectionEdges]
 }
 
-type CarSpecs {
-  label: String
-  value: Float
-  unit: String
-  detail: String
-}
-
-type Car implements Node & Document {
-  giantTitle: String
-  modelName: String
-  badge: String
-  description: String
-  carCutoutImage: String
-  specs: [CarSpecs]
+type RacingProgramme implements Node & Document {
+  name: String!
+  description: String!
+  demoMode: Boolean
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input BooleanFilter {
+  eq: Boolean
+  exists: Boolean
+}
+
+input RacingProgrammeFilter {
+  name: StringFilter
+  description: StringFilter
+  demoMode: BooleanFilter
+}
+
+type RacingProgrammeConnectionEdges {
+  cursor: String!
+  node: RacingProgramme
+}
+
+type RacingProgrammeConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [RacingProgrammeConnectionEdges]
+}
+
+type RaceEventsResults {
+  carNumber: String!
+  drivers: String!
+  finishStatus: String!
+  overallPosition: Float
+  classPosition: Float
+  points: Float
+}
+
+type RaceEvents implements Node & Document {
+  name: String!
+  series: String!
+  round: String!
+  venue: String!
+  location: String!
+  start: String!
+  end: String!
+  status: String!
+  image: String
+  imageAlt: String
+  detailsUrl: String
+  results: [RaceEventsResults]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input DatetimeFilter {
+  after: String
+  before: String
+  eq: String
+  exists: Boolean
+  in: [String]
 }
 
 input NumberFilter {
@@ -219,19 +275,75 @@ input NumberFilter {
   in: [Float]
 }
 
+input RaceEventsResultsFilter {
+  carNumber: StringFilter
+  drivers: StringFilter
+  finishStatus: StringFilter
+  overallPosition: NumberFilter
+  classPosition: NumberFilter
+  points: NumberFilter
+}
+
+input RaceEventsFilter {
+  name: StringFilter
+  series: StringFilter
+  round: StringFilter
+  venue: StringFilter
+  location: StringFilter
+  start: DatetimeFilter
+  end: DatetimeFilter
+  status: StringFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  detailsUrl: StringFilter
+  results: RaceEventsResultsFilter
+}
+
+type RaceEventsConnectionEdges {
+  cursor: String!
+  node: RaceEvents
+}
+
+type RaceEventsConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [RaceEventsConnectionEdges]
+}
+
+type CarSpecs {
+  label: String!
+  value: String!
+  unit: String
+}
+
+type Car implements Node & Document {
+  modelName: String!
+  giantTitle: String!
+  number: String!
+  badge: String
+  description: String!
+  carCutoutImage: String
+  imageAlt: String
+  specs: [CarSpecs]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
 input CarSpecsFilter {
   label: StringFilter
-  value: NumberFilter
+  value: StringFilter
   unit: StringFilter
-  detail: StringFilter
 }
 
 input CarFilter {
-  giantTitle: StringFilter
   modelName: StringFilter
+  giantTitle: StringFilter
+  number: StringFilter
   badge: StringFilter
   description: StringFilter
   carCutoutImage: ImageFilter
+  imageAlt: StringFilter
   specs: CarSpecsFilter
 }
 
@@ -247,16 +359,17 @@ type CarConnection implements Connection {
 }
 
 type DriversStats {
-  label: String
-  value: String
+  label: String!
+  value: String!
 }
 
 type Drivers implements Node & Document {
   name: String!
-  number: String
+  number: String!
   nationality: String
   role: String
   image: String
+  imageAlt: String
   bio: String
   stats: [DriversStats]
   id: ID!
@@ -275,6 +388,7 @@ input DriversFilter {
   nationality: StringFilter
   role: StringFilter
   image: ImageFilter
+  imageAlt: StringFilter
   bio: StringFilter
   stats: DriversStatsFilter
 }
@@ -290,6 +404,62 @@ type DriversConnection implements Connection {
   edges: [DriversConnectionEdges]
 }
 
+type PartnershipsPartners {
+  name: String!
+  category: String!
+  logo: String
+  website: String
+}
+
+type PartnershipsOpportunities {
+  title: String!
+  description: String!
+  benefits: [String]
+}
+
+type Partnerships implements Node & Document {
+  headline: String!
+  introduction: String!
+  email: String
+  partners: [PartnershipsPartners]
+  opportunities: [PartnershipsOpportunities]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input PartnershipsPartnersFilter {
+  name: StringFilter
+  category: StringFilter
+  logo: ImageFilter
+  website: StringFilter
+}
+
+input PartnershipsOpportunitiesFilter {
+  title: StringFilter
+  description: StringFilter
+  benefits: StringFilter
+}
+
+input PartnershipsFilter {
+  headline: StringFilter
+  introduction: StringFilter
+  email: StringFilter
+  partners: PartnershipsPartnersFilter
+  opportunities: PartnershipsOpportunitiesFilter
+}
+
+type PartnershipsConnectionEdges {
+  cursor: String!
+  node: Partnerships
+}
+
+type PartnershipsConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [PartnershipsConnectionEdges]
+}
+
 type News implements Node & Document {
   title: String!
   date: String
@@ -300,14 +470,6 @@ type News implements Node & Document {
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
-}
-
-input DatetimeFilter {
-  after: String
-  before: String
-  eq: String
-  exists: Boolean
-  in: [String]
 }
 
 input RichTextFilter {
@@ -349,11 +511,6 @@ type Merch implements Node & Document {
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
-}
-
-input BooleanFilter {
-  eq: Boolean
-  exists: Boolean
 }
 
 input MerchFilter {
@@ -449,10 +606,16 @@ type Mutation {
   createGlobal(relativePath: String!, params: GlobalMutation!): Global!
   updateHero(relativePath: String!, params: HeroMutation!): Hero!
   createHero(relativePath: String!, params: HeroMutation!): Hero!
+  updateRacingProgramme(relativePath: String!, params: RacingProgrammeMutation!): RacingProgramme!
+  createRacingProgramme(relativePath: String!, params: RacingProgrammeMutation!): RacingProgramme!
+  updateRaceEvents(relativePath: String!, params: RaceEventsMutation!): RaceEvents!
+  createRaceEvents(relativePath: String!, params: RaceEventsMutation!): RaceEvents!
   updateCar(relativePath: String!, params: CarMutation!): Car!
   createCar(relativePath: String!, params: CarMutation!): Car!
   updateDrivers(relativePath: String!, params: DriversMutation!): Drivers!
   createDrivers(relativePath: String!, params: DriversMutation!): Drivers!
+  updatePartnerships(relativePath: String!, params: PartnershipsMutation!): Partnerships!
+  createPartnerships(relativePath: String!, params: PartnershipsMutation!): Partnerships!
   updateNews(relativePath: String!, params: NewsMutation!): News!
   createNews(relativePath: String!, params: NewsMutation!): News!
   updateMerch(relativePath: String!, params: MerchMutation!): Merch!
@@ -464,8 +627,11 @@ type Mutation {
 input DocumentUpdateMutation {
   global: GlobalMutation
   hero: HeroMutation
+  racingProgramme: RacingProgrammeMutation
+  raceEvents: RaceEventsMutation
   car: CarMutation
   drivers: DriversMutation
+  partnerships: PartnershipsMutation
   news: NewsMutation
   merch: MerchMutation
   gallery: GalleryMutation
@@ -475,8 +641,11 @@ input DocumentUpdateMutation {
 input DocumentMutation {
   global: GlobalMutation
   hero: HeroMutation
+  racingProgramme: RacingProgrammeMutation
+  raceEvents: RaceEventsMutation
   car: CarMutation
   drivers: DriversMutation
+  partnerships: PartnershipsMutation
   news: NewsMutation
   merch: MerchMutation
   gallery: GalleryMutation
@@ -502,19 +671,50 @@ input HeroMutation {
   primaryCtaHref: String
 }
 
+input RacingProgrammeMutation {
+  name: String
+  description: String
+  demoMode: Boolean
+}
+
+input RaceEventsResultsMutation {
+  carNumber: String
+  drivers: String
+  finishStatus: String
+  overallPosition: Float
+  classPosition: Float
+  points: Float
+}
+
+input RaceEventsMutation {
+  name: String
+  series: String
+  round: String
+  venue: String
+  location: String
+  start: String
+  end: String
+  status: String
+  image: String
+  imageAlt: String
+  detailsUrl: String
+  results: [RaceEventsResultsMutation]
+}
+
 input CarSpecsMutation {
   label: String
-  value: Float
+  value: String
   unit: String
-  detail: String
 }
 
 input CarMutation {
-  giantTitle: String
   modelName: String
+  giantTitle: String
+  number: String
   badge: String
   description: String
   carCutoutImage: String
+  imageAlt: String
   specs: [CarSpecsMutation]
 }
 
@@ -529,8 +729,30 @@ input DriversMutation {
   nationality: String
   role: String
   image: String
+  imageAlt: String
   bio: String
   stats: [DriversStatsMutation]
+}
+
+input PartnershipsPartnersMutation {
+  name: String
+  category: String
+  logo: String
+  website: String
+}
+
+input PartnershipsOpportunitiesMutation {
+  title: String
+  description: String
+  benefits: [String]
+}
+
+input PartnershipsMutation {
+  headline: String
+  introduction: String
+  email: String
+  partners: [PartnershipsPartnersMutation]
+  opportunities: [PartnershipsOpportunitiesMutation]
 }
 
 input NewsMutation {

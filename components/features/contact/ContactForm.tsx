@@ -28,17 +28,20 @@ export function ContactForm() {
   const searchParams = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
 
-  // Initialize draft state from sessionStorage
+  const requestedTopic = searchParams.get("topic");
+  const topic = CONTACT_CONFIG.topics.find((option) => option.value === requestedTopic)?.value;
+
+  // Initialize draft state from sessionStorage, honouring explicit enquiry links.
   const [form, setForm] = useState<ContactInput>(() => {
-    if (typeof window === "undefined") return INITIAL_FORM;
+    if (typeof window === "undefined") return { ...INITIAL_FORM, topic: topic ?? "" };
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return { ...INITIAL_FORM, ...parsed, company: "" };
+        return { ...INITIAL_FORM, ...parsed, company: "", topic: topic ?? parsed.topic ?? "" };
       }
     } catch {}
-    return INITIAL_FORM;
+    return { ...INITIAL_FORM, topic: topic ?? "" };
   });
 
   const [errors, setErrors] = useState<ContactErrors>({});

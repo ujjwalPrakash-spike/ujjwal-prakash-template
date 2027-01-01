@@ -1,0 +1,13 @@
+{
+  "name": "Spring endurance round",
+  "series": "Example GT Endurance Series",
+  "round": "01",
+  "venue": "Circuit de Barcelona-Catalunya",
+  "location": "Barcelona, Spain",
+  "start": "2027-03-20T12:00:00.000Z",
+  "end": "2027-03-20T18:00:00.000Z",
+  "status": "scheduled",
+  "image": "/media/curated/track/race-corner.webp",
+  "imageAlt": "Two racing cars navigating a track corner",
+  "results": []
+}

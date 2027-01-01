@@ -58,6 +58,10 @@ fetch_photo 'engineering/components' 'https://images.pexels.com/photos/28752153/
 fetch_photo 'architecture/atelier' 'https://images.pexels.com/photos/11725215/pexels-photo-11725215.jpeg?cs=srgb&dl=pexels-zechen-li-187261660-11725215.jpg&fm=jpg'
 fetch_photo 'track/crew-service' 'https://images.pexels.com/photos/16743656/pexels-photo-16743656.jpeg?cs=srgb&dl=pexels-lasanhasculture-16743656.jpg&fm=jpg'
 
+fetch_photo 'track/gt-profile' 'https://unsplash.com/photos/gXD2olA0O_c/download?force=true&w=1600'
+fetch_photo 'track/headlights' 'https://images.pexels.com/photos/20507027/pexels-photo-20507027.jpeg?auto=compress&cs=tinysrgb&w=1600'
+fetch_photo 'track/night-race' 'https://images.pexels.com/photos/33169328/pexels-photo-33169328.jpeg?auto=compress&cs=tinysrgb&w=1600'
+
 if (( failures > 0 )); then
   echo "$failures media download(s) failed; no existing good media was deleted." >&2
   exit 1

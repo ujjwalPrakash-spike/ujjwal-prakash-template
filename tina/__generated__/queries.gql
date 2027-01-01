@@ -108,6 +108,116 @@ query heroConnection($before: String, $after: String, $first: Float, $last: Floa
   }
 }
 
+query racingProgramme($relativePath: String!) {
+  racingProgramme(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...RacingProgrammeParts
+  }
+}
+
+query racingProgrammeConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: RacingProgrammeFilter) {
+  racingProgrammeConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...RacingProgrammeParts
+      }
+    }
+  }
+}
+
+query raceEvents($relativePath: String!) {
+  raceEvents(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...RaceEventsParts
+  }
+}
+
+query raceEventsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: RaceEventsFilter) {
+  raceEventsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...RaceEventsParts
+      }
+    }
+  }
+}
+
 query car($relativePath: String!) {
   car(relativePath: $relativePath) {
     ... on Document {
@@ -213,6 +323,61 @@ query driversConnection($before: String, $after: String, $first: Float, $last: F
           id
         }
         ...DriversParts
+      }
+    }
+  }
+}
+
+query partnerships($relativePath: String!) {
+  partnerships(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PartnershipsParts
+  }
+}
+
+query partnershipsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PartnershipsFilter) {
+  partnershipsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PartnershipsParts
       }
     }
   }

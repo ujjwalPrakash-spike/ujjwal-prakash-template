@@ -1,0 +1,13 @@
+{
+  "name": "Summer endurance round",
+  "series": "Example GT Endurance Series",
+  "round": "02",
+  "venue": "Circuit de Spa-Francorchamps",
+  "location": "Stavelot, Belgium",
+  "start": "2027-06-12T12:00:00.000Z",
+  "end": "2027-06-12T18:00:00.000Z",
+  "status": "scheduled",
+  "image": "/media/curated/track/race-speed.webp",
+  "imageAlt": "A racing car passing at speed",
+  "results": []
+}

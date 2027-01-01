@@ -2,7 +2,7 @@
 
 <!-- Authentic photo provenance, packaging procedure and rights caveats. -->
 
-All paths below are relative to `public/media/curated/`. No generative imagery was used in these assets. Stock photo pages were checked for the free license on 2026-12-31 and their official download links returned the actual JPEG/PNG image bytes. The packaged WebPs were inspected visually and decoded successfully. These are optimized 1000px renditions from the retrieval service, not original full-resolution files.
+All paths below are relative to `public/media/curated/`. No generative imagery was used in these curated stock assets. Stock photo pages were checked for the free license on 2026-12-31 and their official download links returned the actual JPEG/PNG image bytes. The packaged WebPs were inspected visually and decoded successfully. These are optimized 1000px renditions from the retrieval service, not original full-resolution files.
 
 ## Verified Pexels photographs
 
@@ -29,17 +29,19 @@ All listed photographs use the [Pexels License](https://www.pexels.com/license/)
 | `architecture/atelier.webp` | Zechen Li — modern concrete architecture | [Photo](https://www.pexels.com/photo/low-angle-shot-of-modern-building-11725215/) · [Download](https://images.pexels.com/photos/11725215/pexels-photo-11725215.jpeg?cs=srgb&dl=pexels-zechen-li-187261660-11725215.jpg&fm=jpg) |
 | `track/crew-service.webp` | Caio Renato de Campos — crew servicing an orange race car | [Photo](https://www.pexels.com/photo/car-mechanics-fixing-a-race-car-16743656/) · [Download](https://images.pexels.com/photos/16743656/pexels-photo-16743656.jpeg?cs=srgb&dl=pexels-lasanhasculture-16743656.jpg&fm=jpg) |
 
-## Removed legacy footage and remaining legacy stills
+## Replaced legacy stills — 2027-01-01
 
-The AO Racing-era videos and their identified derivative frames and posters have been removed from the public assets and replaced in the live site by verified stock photographs. Their commercial redistribution license was not established. The following still images are from other pre-existing assets and still require a rights review before commercial packaging.
+The AO Racing-era footage and derivative frames and the three formerly uncertain legacy stills have been replaced. The following three stock photographs were downloaded from the listed sources, visually checked, and converted to WebP. The original unverified template photographs were removed from the public directory.
 
-| Local asset(s) | Existing source |
-| --- | --- |
-| `track/gt-profile.webp` | `public/images/team/mercedes-amg-gt3.png` |
-| `track/headlights.webp` | `public/template/_ (9).jpeg` |
-| `track/night-race.webp` | `public/template/_ (8).jpeg` (corrected rotation) |
+| Local asset | Creator and source | Previous source |
+| --- | --- | --- |
+| `track/gt-profile.webp` | Victor Ackermann — [Porsche in the pit lane, Unsplash](https://unsplash.com/photos/a-race-car-parked-on-the-side-of-a-race-track-gXD2olA0O_c) ([Unsplash License](https://unsplash.com/license)) | `public/images/team/mercedes-amg-gt3.png` |
+| `track/headlights.webp` | Kerem Kaplan — [Headlight of Racing Car at Night, Pexels](https://www.pexels.com/photo/headlight-of-racing-car-at-night-20507027/) | `public/template/_ (9).jpeg` |
+| `track/night-race.webp` | Quentin Martinez — [Vintage Race Car at Night on Track, Pexels](https://www.pexels.com/photo/vintage-race-car-at-night-on-track-33169328/) | `public/template/_ (8).jpeg` |
 
-Avoid presenting photographed marque assets as endorsements by their owners.
+The unused CMS gallery and apparel sample records were also updated to already credited pit-lane, jacket and woven-fabric photos. The homepage's `public/images/racing/gt3-concept.webp` is user-supplied illustrative livery artwork, not a stock photograph. Retain its concept designation, and obtain any necessary third-party vehicle, logo and likeness permissions for client-specific commercial use.
+
+Stock copyright licences do not convey endorsement or all trademark, privacy or publicity rights. Use the photographs as illustrative editorial references, not as actual team or sponsor imagery.
 
 ## Selected replacement films — installed
 

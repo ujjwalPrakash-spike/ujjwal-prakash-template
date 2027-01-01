@@ -1,0 +1,13 @@
+{
+  "name": "Example summer round",
+  "series": "Example GT Endurance Series",
+  "round": "02",
+  "venue": "Circuit de Spa-Francorchamps",
+  "location": "Stavelot, Belgium",
+  "start": "2026-06-13T12:00:00.000Z",
+  "end": "2026-06-13T18:00:00.000Z",
+  "status": "completed",
+  "results": [
+    { "carNumber": "27", "drivers": "Demo driver 01 / Demo driver 02", "finishStatus": "dnf", "points": 0 }
+  ]
+}

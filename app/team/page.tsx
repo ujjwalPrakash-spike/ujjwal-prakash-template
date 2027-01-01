@@ -1,23 +1,21 @@
-// Composes the visual car study and the role directory.
+// Composes the CMS-backed racing entries and driver line-up.
 import type { Metadata } from "next";
 import { TeamHero, CarSection, TeamPage } from "@/components/features/team";
+import { getRacingProgramme, getTeamCars, getTeamDrivers } from "@/lib/racing/content";
 
-export const metadata: Metadata = {
-  title: "Team & Roster",
-  description:
-    "An editorial concept roster of driving, engineering, operations and creative disciplines in motorsport.",
-  openGraph: {
-    title: "Team & Roster | APEX.WORKS",
-    description: "Explore the roles and disciplines behind the Apex Works motorsport concept.",
-  },
-};
+export const metadata: Metadata = { title: "Team & Roster", description: "Explore the race cars, driver line-up and people behind the programme." };
 
 export default function TeamRoute() {
+  const { demoMode } = getRacingProgramme();
+  const cars = getTeamCars();
+  const drivers = getTeamDrivers();
   return (
     <main className="relative w-full bg-neutral-950 text-white selection:bg-accent-signal selection:text-neutral-950">
-      <TeamHero />
-      <CarSection />
-      <TeamPage />
+      <TeamHero carCount={cars.length} driverCount={drivers.length} demoMode={demoMode} />
+      <div id="cars" className="scroll-mt-24">
+        {cars.length ? cars.map((car) => <CarSection key={car.id} car={car} demoMode={demoMode} />) : <p className="max-w-[1600px] px-[var(--nav-inset)] mx-auto py-20 text-white/60">Race entries have not been published yet.</p>}
+      </div>
+      <TeamPage drivers={drivers} demoMode={demoMode} />
     </main>
   );
 }

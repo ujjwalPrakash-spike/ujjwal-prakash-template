@@ -88,10 +88,16 @@ export type Query = {
   globalConnection: GlobalConnection;
   hero: Hero;
   heroConnection: HeroConnection;
+  racingProgramme: RacingProgramme;
+  racingProgrammeConnection: RacingProgrammeConnection;
+  raceEvents: RaceEvents;
+  raceEventsConnection: RaceEventsConnection;
   car: Car;
   carConnection: CarConnection;
   drivers: Drivers;
   driversConnection: DriversConnection;
+  partnerships: Partnerships;
+  partnershipsConnection: PartnershipsConnection;
   news: News;
   newsConnection: NewsConnection;
   merch: Merch;
@@ -152,6 +158,36 @@ export type QueryHeroConnectionArgs = {
 };
 
 
+export type QueryRacingProgrammeArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryRacingProgrammeConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<RacingProgrammeFilter>;
+};
+
+
+export type QueryRaceEventsArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryRaceEventsConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<RaceEventsFilter>;
+};
+
+
 export type QueryCarArgs = {
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
@@ -179,6 +215,21 @@ export type QueryDriversConnectionArgs = {
   last?: InputMaybe<Scalars['Float']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
   filter?: InputMaybe<DriversFilter>;
+};
+
+
+export type QueryPartnershipsArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryPartnershipsConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PartnershipsFilter>;
 };
 
 
@@ -229,8 +280,11 @@ export type QueryGalleryConnectionArgs = {
 export type DocumentFilter = {
   global?: InputMaybe<GlobalFilter>;
   hero?: InputMaybe<HeroFilter>;
+  racingProgramme?: InputMaybe<RacingProgrammeFilter>;
+  raceEvents?: InputMaybe<RaceEventsFilter>;
   car?: InputMaybe<CarFilter>;
   drivers?: InputMaybe<DriversFilter>;
+  partnerships?: InputMaybe<PartnershipsFilter>;
   news?: InputMaybe<NewsFilter>;
   merch?: InputMaybe<MerchFilter>;
   gallery?: InputMaybe<GalleryFilter>;
@@ -273,7 +327,7 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = Global | Hero | Car | Drivers | News | Merch | Gallery | Folder;
+export type DocumentNode = Global | Hero | RacingProgramme | RaceEvents | Car | Drivers | Partnerships | News | Merch | Gallery | Folder;
 
 export type Global = Node & Document & {
   __typename?: 'Global';
@@ -363,25 +417,75 @@ export type HeroConnection = Connection & {
   edges?: Maybe<Array<Maybe<HeroConnectionEdges>>>;
 };
 
-export type CarSpecs = {
-  __typename?: 'CarSpecs';
-  label?: Maybe<Scalars['String']['output']>;
-  value?: Maybe<Scalars['Float']['output']>;
-  unit?: Maybe<Scalars['String']['output']>;
-  detail?: Maybe<Scalars['String']['output']>;
-};
-
-export type Car = Node & Document & {
-  __typename?: 'Car';
-  giantTitle?: Maybe<Scalars['String']['output']>;
-  modelName?: Maybe<Scalars['String']['output']>;
-  badge?: Maybe<Scalars['String']['output']>;
-  description?: Maybe<Scalars['String']['output']>;
-  carCutoutImage?: Maybe<Scalars['String']['output']>;
-  specs?: Maybe<Array<Maybe<CarSpecs>>>;
+export type RacingProgramme = Node & Document & {
+  __typename?: 'RacingProgramme';
+  name: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  demoMode?: Maybe<Scalars['Boolean']['output']>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
+};
+
+export type BooleanFilter = {
+  eq?: InputMaybe<Scalars['Boolean']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type RacingProgrammeFilter = {
+  name?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+  demoMode?: InputMaybe<BooleanFilter>;
+};
+
+export type RacingProgrammeConnectionEdges = {
+  __typename?: 'RacingProgrammeConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<RacingProgramme>;
+};
+
+export type RacingProgrammeConnection = Connection & {
+  __typename?: 'RacingProgrammeConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<RacingProgrammeConnectionEdges>>>;
+};
+
+export type RaceEventsResults = {
+  __typename?: 'RaceEventsResults';
+  carNumber: Scalars['String']['output'];
+  drivers: Scalars['String']['output'];
+  finishStatus: Scalars['String']['output'];
+  overallPosition?: Maybe<Scalars['Float']['output']>;
+  classPosition?: Maybe<Scalars['Float']['output']>;
+  points?: Maybe<Scalars['Float']['output']>;
+};
+
+export type RaceEvents = Node & Document & {
+  __typename?: 'RaceEvents';
+  name: Scalars['String']['output'];
+  series: Scalars['String']['output'];
+  round: Scalars['String']['output'];
+  venue: Scalars['String']['output'];
+  location: Scalars['String']['output'];
+  start: Scalars['String']['output'];
+  end: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  detailsUrl?: Maybe<Scalars['String']['output']>;
+  results?: Maybe<Array<Maybe<RaceEventsResults>>>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type DatetimeFilter = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  eq?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type NumberFilter = {
@@ -394,19 +498,79 @@ export type NumberFilter = {
   in?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
 };
 
+export type RaceEventsResultsFilter = {
+  carNumber?: InputMaybe<StringFilter>;
+  drivers?: InputMaybe<StringFilter>;
+  finishStatus?: InputMaybe<StringFilter>;
+  overallPosition?: InputMaybe<NumberFilter>;
+  classPosition?: InputMaybe<NumberFilter>;
+  points?: InputMaybe<NumberFilter>;
+};
+
+export type RaceEventsFilter = {
+  name?: InputMaybe<StringFilter>;
+  series?: InputMaybe<StringFilter>;
+  round?: InputMaybe<StringFilter>;
+  venue?: InputMaybe<StringFilter>;
+  location?: InputMaybe<StringFilter>;
+  start?: InputMaybe<DatetimeFilter>;
+  end?: InputMaybe<DatetimeFilter>;
+  status?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  detailsUrl?: InputMaybe<StringFilter>;
+  results?: InputMaybe<RaceEventsResultsFilter>;
+};
+
+export type RaceEventsConnectionEdges = {
+  __typename?: 'RaceEventsConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<RaceEvents>;
+};
+
+export type RaceEventsConnection = Connection & {
+  __typename?: 'RaceEventsConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<RaceEventsConnectionEdges>>>;
+};
+
+export type CarSpecs = {
+  __typename?: 'CarSpecs';
+  label: Scalars['String']['output'];
+  value: Scalars['String']['output'];
+  unit?: Maybe<Scalars['String']['output']>;
+};
+
+export type Car = Node & Document & {
+  __typename?: 'Car';
+  modelName: Scalars['String']['output'];
+  giantTitle: Scalars['String']['output'];
+  number: Scalars['String']['output'];
+  badge?: Maybe<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  carCutoutImage?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  specs?: Maybe<Array<Maybe<CarSpecs>>>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
 export type CarSpecsFilter = {
   label?: InputMaybe<StringFilter>;
-  value?: InputMaybe<NumberFilter>;
+  value?: InputMaybe<StringFilter>;
   unit?: InputMaybe<StringFilter>;
-  detail?: InputMaybe<StringFilter>;
 };
 
 export type CarFilter = {
-  giantTitle?: InputMaybe<StringFilter>;
   modelName?: InputMaybe<StringFilter>;
+  giantTitle?: InputMaybe<StringFilter>;
+  number?: InputMaybe<StringFilter>;
   badge?: InputMaybe<StringFilter>;
   description?: InputMaybe<StringFilter>;
   carCutoutImage?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
   specs?: InputMaybe<CarSpecsFilter>;
 };
 
@@ -425,17 +589,18 @@ export type CarConnection = Connection & {
 
 export type DriversStats = {
   __typename?: 'DriversStats';
-  label?: Maybe<Scalars['String']['output']>;
-  value?: Maybe<Scalars['String']['output']>;
+  label: Scalars['String']['output'];
+  value: Scalars['String']['output'];
 };
 
 export type Drivers = Node & Document & {
   __typename?: 'Drivers';
   name: Scalars['String']['output'];
-  number?: Maybe<Scalars['String']['output']>;
+  number: Scalars['String']['output'];
   nationality?: Maybe<Scalars['String']['output']>;
   role?: Maybe<Scalars['String']['output']>;
   image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
   bio?: Maybe<Scalars['String']['output']>;
   stats?: Maybe<Array<Maybe<DriversStats>>>;
   id: Scalars['ID']['output'];
@@ -454,6 +619,7 @@ export type DriversFilter = {
   nationality?: InputMaybe<StringFilter>;
   role?: InputMaybe<StringFilter>;
   image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
   bio?: InputMaybe<StringFilter>;
   stats?: InputMaybe<DriversStatsFilter>;
 };
@@ -471,6 +637,67 @@ export type DriversConnection = Connection & {
   edges?: Maybe<Array<Maybe<DriversConnectionEdges>>>;
 };
 
+export type PartnershipsPartners = {
+  __typename?: 'PartnershipsPartners';
+  name: Scalars['String']['output'];
+  category: Scalars['String']['output'];
+  logo?: Maybe<Scalars['String']['output']>;
+  website?: Maybe<Scalars['String']['output']>;
+};
+
+export type PartnershipsOpportunities = {
+  __typename?: 'PartnershipsOpportunities';
+  title: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  benefits?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+};
+
+export type Partnerships = Node & Document & {
+  __typename?: 'Partnerships';
+  headline: Scalars['String']['output'];
+  introduction: Scalars['String']['output'];
+  email?: Maybe<Scalars['String']['output']>;
+  partners?: Maybe<Array<Maybe<PartnershipsPartners>>>;
+  opportunities?: Maybe<Array<Maybe<PartnershipsOpportunities>>>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type PartnershipsPartnersFilter = {
+  name?: InputMaybe<StringFilter>;
+  category?: InputMaybe<StringFilter>;
+  logo?: InputMaybe<ImageFilter>;
+  website?: InputMaybe<StringFilter>;
+};
+
+export type PartnershipsOpportunitiesFilter = {
+  title?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+  benefits?: InputMaybe<StringFilter>;
+};
+
+export type PartnershipsFilter = {
+  headline?: InputMaybe<StringFilter>;
+  introduction?: InputMaybe<StringFilter>;
+  email?: InputMaybe<StringFilter>;
+  partners?: InputMaybe<PartnershipsPartnersFilter>;
+  opportunities?: InputMaybe<PartnershipsOpportunitiesFilter>;
+};
+
+export type PartnershipsConnectionEdges = {
+  __typename?: 'PartnershipsConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Partnerships>;
+};
+
+export type PartnershipsConnection = Connection & {
+  __typename?: 'PartnershipsConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<PartnershipsConnectionEdges>>>;
+};
+
 export type News = Node & Document & {
   __typename?: 'News';
   title: Scalars['String']['output'];
@@ -482,14 +709,6 @@ export type News = Node & Document & {
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
-};
-
-export type DatetimeFilter = {
-  after?: InputMaybe<Scalars['String']['input']>;
-  before?: InputMaybe<Scalars['String']['input']>;
-  eq?: InputMaybe<Scalars['String']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type RichTextFilter = {
@@ -534,11 +753,6 @@ export type Merch = Node & Document & {
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
-};
-
-export type BooleanFilter = {
-  eq?: InputMaybe<Scalars['Boolean']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type MerchFilter = {
@@ -642,10 +856,16 @@ export type Mutation = {
   createGlobal: Global;
   updateHero: Hero;
   createHero: Hero;
+  updateRacingProgramme: RacingProgramme;
+  createRacingProgramme: RacingProgramme;
+  updateRaceEvents: RaceEvents;
+  createRaceEvents: RaceEvents;
   updateCar: Car;
   createCar: Car;
   updateDrivers: Drivers;
   createDrivers: Drivers;
+  updatePartnerships: Partnerships;
+  createPartnerships: Partnerships;
   updateNews: News;
   createNews: News;
   updateMerch: Merch;
@@ -712,6 +932,30 @@ export type MutationCreateHeroArgs = {
 };
 
 
+export type MutationUpdateRacingProgrammeArgs = {
+  relativePath: Scalars['String']['input'];
+  params: RacingProgrammeMutation;
+};
+
+
+export type MutationCreateRacingProgrammeArgs = {
+  relativePath: Scalars['String']['input'];
+  params: RacingProgrammeMutation;
+};
+
+
+export type MutationUpdateRaceEventsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: RaceEventsMutation;
+};
+
+
+export type MutationCreateRaceEventsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: RaceEventsMutation;
+};
+
+
 export type MutationUpdateCarArgs = {
   relativePath: Scalars['String']['input'];
   params: CarMutation;
@@ -733,6 +977,18 @@ export type MutationUpdateDriversArgs = {
 export type MutationCreateDriversArgs = {
   relativePath: Scalars['String']['input'];
   params: DriversMutation;
+};
+
+
+export type MutationUpdatePartnershipsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PartnershipsMutation;
+};
+
+
+export type MutationCreatePartnershipsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PartnershipsMutation;
 };
 
 
@@ -774,8 +1030,11 @@ export type MutationCreateGalleryArgs = {
 export type DocumentUpdateMutation = {
   global?: InputMaybe<GlobalMutation>;
   hero?: InputMaybe<HeroMutation>;
+  racingProgramme?: InputMaybe<RacingProgrammeMutation>;
+  raceEvents?: InputMaybe<RaceEventsMutation>;
   car?: InputMaybe<CarMutation>;
   drivers?: InputMaybe<DriversMutation>;
+  partnerships?: InputMaybe<PartnershipsMutation>;
   news?: InputMaybe<NewsMutation>;
   merch?: InputMaybe<MerchMutation>;
   gallery?: InputMaybe<GalleryMutation>;
@@ -785,8 +1044,11 @@ export type DocumentUpdateMutation = {
 export type DocumentMutation = {
   global?: InputMaybe<GlobalMutation>;
   hero?: InputMaybe<HeroMutation>;
+  racingProgramme?: InputMaybe<RacingProgrammeMutation>;
+  raceEvents?: InputMaybe<RaceEventsMutation>;
   car?: InputMaybe<CarMutation>;
   drivers?: InputMaybe<DriversMutation>;
+  partnerships?: InputMaybe<PartnershipsMutation>;
   news?: InputMaybe<NewsMutation>;
   merch?: InputMaybe<MerchMutation>;
   gallery?: InputMaybe<GalleryMutation>;
@@ -812,19 +1074,50 @@ export type HeroMutation = {
   primaryCtaHref?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type RacingProgrammeMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  demoMode?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type RaceEventsResultsMutation = {
+  carNumber?: InputMaybe<Scalars['String']['input']>;
+  drivers?: InputMaybe<Scalars['String']['input']>;
+  finishStatus?: InputMaybe<Scalars['String']['input']>;
+  overallPosition?: InputMaybe<Scalars['Float']['input']>;
+  classPosition?: InputMaybe<Scalars['Float']['input']>;
+  points?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type RaceEventsMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  series?: InputMaybe<Scalars['String']['input']>;
+  round?: InputMaybe<Scalars['String']['input']>;
+  venue?: InputMaybe<Scalars['String']['input']>;
+  location?: InputMaybe<Scalars['String']['input']>;
+  start?: InputMaybe<Scalars['String']['input']>;
+  end?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  detailsUrl?: InputMaybe<Scalars['String']['input']>;
+  results?: InputMaybe<Array<InputMaybe<RaceEventsResultsMutation>>>;
+};
+
 export type CarSpecsMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
-  value?: InputMaybe<Scalars['Float']['input']>;
+  value?: InputMaybe<Scalars['String']['input']>;
   unit?: InputMaybe<Scalars['String']['input']>;
-  detail?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type CarMutation = {
-  giantTitle?: InputMaybe<Scalars['String']['input']>;
   modelName?: InputMaybe<Scalars['String']['input']>;
+  giantTitle?: InputMaybe<Scalars['String']['input']>;
+  number?: InputMaybe<Scalars['String']['input']>;
   badge?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   carCutoutImage?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
   specs?: InputMaybe<Array<InputMaybe<CarSpecsMutation>>>;
 };
 
@@ -839,8 +1132,30 @@ export type DriversMutation = {
   nationality?: InputMaybe<Scalars['String']['input']>;
   role?: InputMaybe<Scalars['String']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
   bio?: InputMaybe<Scalars['String']['input']>;
   stats?: InputMaybe<Array<InputMaybe<DriversStatsMutation>>>;
+};
+
+export type PartnershipsPartnersMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  category?: InputMaybe<Scalars['String']['input']>;
+  logo?: InputMaybe<Scalars['String']['input']>;
+  website?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PartnershipsOpportunitiesMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  benefits?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type PartnershipsMutation = {
+  headline?: InputMaybe<Scalars['String']['input']>;
+  introduction?: InputMaybe<Scalars['String']['input']>;
+  email?: InputMaybe<Scalars['String']['input']>;
+  partners?: InputMaybe<Array<InputMaybe<PartnershipsPartnersMutation>>>;
+  opportunities?: InputMaybe<Array<InputMaybe<PartnershipsOpportunitiesMutation>>>;
 };
 
 export type NewsMutation = {
@@ -921,6 +1236,25 @@ export type HeroFilter = {
   primaryCtaHref?: StringFilter | null | undefined;
 };
 
+export type BooleanFilter = {
+  eq?: boolean | null | undefined;
+  exists?: boolean | null | undefined;
+};
+
+export type RacingProgrammeFilter = {
+  name?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  demoMode?: BooleanFilter | null | undefined;
+};
+
+export type DatetimeFilter = {
+  after?: string | null | undefined;
+  before?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
+
 export type NumberFilter = {
   lt?: number | null | undefined;
   lte?: number | null | undefined;
@@ -931,19 +1265,44 @@ export type NumberFilter = {
   in?: Array<number | null | undefined> | null | undefined;
 };
 
+export type RaceEventsResultsFilter = {
+  carNumber?: StringFilter | null | undefined;
+  drivers?: StringFilter | null | undefined;
+  finishStatus?: StringFilter | null | undefined;
+  overallPosition?: NumberFilter | null | undefined;
+  classPosition?: NumberFilter | null | undefined;
+  points?: NumberFilter | null | undefined;
+};
+
+export type RaceEventsFilter = {
+  name?: StringFilter | null | undefined;
+  series?: StringFilter | null | undefined;
+  round?: StringFilter | null | undefined;
+  venue?: StringFilter | null | undefined;
+  location?: StringFilter | null | undefined;
+  start?: DatetimeFilter | null | undefined;
+  end?: DatetimeFilter | null | undefined;
+  status?: StringFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  detailsUrl?: StringFilter | null | undefined;
+  results?: RaceEventsResultsFilter | null | undefined;
+};
+
 export type CarSpecsFilter = {
   label?: StringFilter | null | undefined;
-  value?: NumberFilter | null | undefined;
+  value?: StringFilter | null | undefined;
   unit?: StringFilter | null | undefined;
-  detail?: StringFilter | null | undefined;
 };
 
 export type CarFilter = {
-  giantTitle?: StringFilter | null | undefined;
   modelName?: StringFilter | null | undefined;
+  giantTitle?: StringFilter | null | undefined;
+  number?: StringFilter | null | undefined;
   badge?: StringFilter | null | undefined;
   description?: StringFilter | null | undefined;
   carCutoutImage?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
   specs?: CarSpecsFilter | null | undefined;
 };
 
@@ -958,16 +1317,30 @@ export type DriversFilter = {
   nationality?: StringFilter | null | undefined;
   role?: StringFilter | null | undefined;
   image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
   bio?: StringFilter | null | undefined;
   stats?: DriversStatsFilter | null | undefined;
 };
 
-export type DatetimeFilter = {
-  after?: string | null | undefined;
-  before?: string | null | undefined;
-  eq?: string | null | undefined;
-  exists?: boolean | null | undefined;
-  in?: Array<string | null | undefined> | null | undefined;
+export type PartnershipsPartnersFilter = {
+  name?: StringFilter | null | undefined;
+  category?: StringFilter | null | undefined;
+  logo?: ImageFilter | null | undefined;
+  website?: StringFilter | null | undefined;
+};
+
+export type PartnershipsOpportunitiesFilter = {
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  benefits?: StringFilter | null | undefined;
+};
+
+export type PartnershipsFilter = {
+  headline?: StringFilter | null | undefined;
+  introduction?: StringFilter | null | undefined;
+  email?: StringFilter | null | undefined;
+  partners?: PartnershipsPartnersFilter | null | undefined;
+  opportunities?: PartnershipsOpportunitiesFilter | null | undefined;
 };
 
 export type RichTextFilter = {
@@ -983,11 +1356,6 @@ export type NewsFilter = {
   excerpt?: StringFilter | null | undefined;
   heroImage?: ImageFilter | null | undefined;
   body?: RichTextFilter | null | undefined;
-};
-
-export type BooleanFilter = {
-  eq?: boolean | null | undefined;
-  exists?: boolean | null | undefined;
 };
 
 export type MerchFilter = {
@@ -1029,9 +1397,15 @@ export type GlobalPartsFragment = { __typename: 'Global', brandName: string | nu
 
 export type HeroPartsFragment = { __typename: 'Hero', eyebrow: string | null, headlineLine1: string | null, headlineLine2: string | null, subcopy: string | null, backgroundVideo: string | null, posterImage: string | null, primaryCtaText: string | null, primaryCtaHref: string | null };
 
-export type CarPartsFragment = { __typename: 'Car', giantTitle: string | null, modelName: string | null, badge: string | null, description: string | null, carCutoutImage: string | null, specs: Array<{ __typename: 'CarSpecs', label: string | null, value: number | null, unit: string | null, detail: string | null } | null> | null };
+export type RacingProgrammePartsFragment = { __typename: 'RacingProgramme', name: string, description: string, demoMode: boolean | null };
 
-export type DriversPartsFragment = { __typename: 'Drivers', name: string, number: string | null, nationality: string | null, role: string | null, image: string | null, bio: string | null, stats: Array<{ __typename: 'DriversStats', label: string | null, value: string | null } | null> | null };
+export type RaceEventsPartsFragment = { __typename: 'RaceEvents', name: string, series: string, round: string, venue: string, location: string, start: string, end: string, status: string, image: string | null, imageAlt: string | null, detailsUrl: string | null, results: Array<{ __typename: 'RaceEventsResults', carNumber: string, drivers: string, finishStatus: string, overallPosition: number | null, classPosition: number | null, points: number | null } | null> | null };
+
+export type CarPartsFragment = { __typename: 'Car', modelName: string, giantTitle: string, number: string, badge: string | null, description: string, carCutoutImage: string | null, imageAlt: string | null, specs: Array<{ __typename: 'CarSpecs', label: string, value: string, unit: string | null } | null> | null };
+
+export type DriversPartsFragment = { __typename: 'Drivers', name: string, number: string, nationality: string | null, role: string | null, image: string | null, imageAlt: string | null, bio: string | null, stats: Array<{ __typename: 'DriversStats', label: string, value: string } | null> | null };
+
+export type PartnershipsPartsFragment = { __typename: 'Partnerships', headline: string, introduction: string, email: string | null, partners: Array<{ __typename: 'PartnershipsPartners', name: string, category: string, logo: string | null, website: string | null } | null> | null, opportunities: Array<{ __typename: 'PartnershipsOpportunities', title: string, description: string, benefits: Array<string | null> | null } | null> | null };
 
 export type NewsPartsFragment = { __typename: 'News', title: string, date: string | null, category: string | null, excerpt: string | null, heroImage: string | null, body: TinaMarkdownContent | null };
 
@@ -1077,12 +1451,50 @@ export type HeroConnectionQueryVariables = Exact<{
 
 export type HeroConnectionQuery = { heroConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Hero', id: string, eyebrow: string | null, headlineLine1: string | null, headlineLine2: string | null, subcopy: string | null, backgroundVideo: string | null, posterImage: string | null, primaryCtaText: string | null, primaryCtaHref: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
+export type RacingProgrammeQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type RacingProgrammeQuery = { racingProgramme: { __typename: 'RacingProgramme', id: string, name: string, description: string, demoMode: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+
+export type RacingProgrammeConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: RacingProgrammeFilter | null | undefined;
+}>;
+
+
+export type RacingProgrammeConnectionQuery = { racingProgrammeConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'RacingProgramme', id: string, name: string, description: string, demoMode: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+
+export type RaceEventsQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type RaceEventsQuery = { raceEvents: { __typename: 'RaceEvents', id: string, name: string, series: string, round: string, venue: string, location: string, start: string, end: string, status: string, image: string | null, imageAlt: string | null, detailsUrl: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, results: Array<{ __typename: 'RaceEventsResults', carNumber: string, drivers: string, finishStatus: string, overallPosition: number | null, classPosition: number | null, points: number | null } | null> | null } };
+
+export type RaceEventsConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: RaceEventsFilter | null | undefined;
+}>;
+
+
+export type RaceEventsConnectionQuery = { raceEventsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'RaceEvents', id: string, name: string, series: string, round: string, venue: string, location: string, start: string, end: string, status: string, image: string | null, imageAlt: string | null, detailsUrl: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, results: Array<{ __typename: 'RaceEventsResults', carNumber: string, drivers: string, finishStatus: string, overallPosition: number | null, classPosition: number | null, points: number | null } | null> | null } | null } | null> | null } };
+
 export type CarQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type CarQuery = { car: { __typename: 'Car', id: string, giantTitle: string | null, modelName: string | null, badge: string | null, description: string | null, carCutoutImage: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, specs: Array<{ __typename: 'CarSpecs', label: string | null, value: number | null, unit: string | null, detail: string | null } | null> | null } };
+export type CarQuery = { car: { __typename: 'Car', id: string, modelName: string, giantTitle: string, number: string, badge: string | null, description: string, carCutoutImage: string | null, imageAlt: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, specs: Array<{ __typename: 'CarSpecs', label: string, value: string, unit: string | null } | null> | null } };
 
 export type CarConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1094,14 +1506,14 @@ export type CarConnectionQueryVariables = Exact<{
 }>;
 
 
-export type CarConnectionQuery = { carConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Car', id: string, giantTitle: string | null, modelName: string | null, badge: string | null, description: string | null, carCutoutImage: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, specs: Array<{ __typename: 'CarSpecs', label: string | null, value: number | null, unit: string | null, detail: string | null } | null> | null } | null } | null> | null } };
+export type CarConnectionQuery = { carConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Car', id: string, modelName: string, giantTitle: string, number: string, badge: string | null, description: string, carCutoutImage: string | null, imageAlt: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, specs: Array<{ __typename: 'CarSpecs', label: string, value: string, unit: string | null } | null> | null } | null } | null> | null } };
 
 export type DriversQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type DriversQuery = { drivers: { __typename: 'Drivers', id: string, name: string, number: string | null, nationality: string | null, role: string | null, image: string | null, bio: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, stats: Array<{ __typename: 'DriversStats', label: string | null, value: string | null } | null> | null } };
+export type DriversQuery = { drivers: { __typename: 'Drivers', id: string, name: string, number: string, nationality: string | null, role: string | null, image: string | null, imageAlt: string | null, bio: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, stats: Array<{ __typename: 'DriversStats', label: string, value: string } | null> | null } };
 
 export type DriversConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1113,7 +1525,26 @@ export type DriversConnectionQueryVariables = Exact<{
 }>;
 
 
-export type DriversConnectionQuery = { driversConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Drivers', id: string, name: string, number: string | null, nationality: string | null, role: string | null, image: string | null, bio: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, stats: Array<{ __typename: 'DriversStats', label: string | null, value: string | null } | null> | null } | null } | null> | null } };
+export type DriversConnectionQuery = { driversConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Drivers', id: string, name: string, number: string, nationality: string | null, role: string | null, image: string | null, imageAlt: string | null, bio: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, stats: Array<{ __typename: 'DriversStats', label: string, value: string } | null> | null } | null } | null> | null } };
+
+export type PartnershipsQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type PartnershipsQuery = { partnerships: { __typename: 'Partnerships', id: string, headline: string, introduction: string, email: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, partners: Array<{ __typename: 'PartnershipsPartners', name: string, category: string, logo: string | null, website: string | null } | null> | null, opportunities: Array<{ __typename: 'PartnershipsOpportunities', title: string, description: string, benefits: Array<string | null> | null } | null> | null } };
+
+export type PartnershipsConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: PartnershipsFilter | null | undefined;
+}>;
+
+
+export type PartnershipsConnectionQuery = { partnershipsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Partnerships', id: string, headline: string, introduction: string, email: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, partners: Array<{ __typename: 'PartnershipsPartners', name: string, category: string, logo: string | null, website: string | null } | null> | null, opportunities: Array<{ __typename: 'PartnershipsOpportunities', title: string, description: string, benefits: Array<string | null> | null } | null> | null } | null } | null> | null } };
 
 export type NewsQueryVariables = Exact<{
   relativePath: string;
@@ -1196,20 +1627,54 @@ export const HeroPartsFragmentDoc = gql`
   primaryCtaHref
 }
     `;
+export const RacingProgrammePartsFragmentDoc = gql`
+    fragment RacingProgrammeParts on RacingProgramme {
+  __typename
+  name
+  description
+  demoMode
+}
+    `;
+export const RaceEventsPartsFragmentDoc = gql`
+    fragment RaceEventsParts on RaceEvents {
+  __typename
+  name
+  series
+  round
+  venue
+  location
+  start
+  end
+  status
+  image
+  imageAlt
+  detailsUrl
+  results {
+    __typename
+    carNumber
+    drivers
+    finishStatus
+    overallPosition
+    classPosition
+    points
+  }
+}
+    `;
 export const CarPartsFragmentDoc = gql`
     fragment CarParts on Car {
   __typename
-  giantTitle
   modelName
+  giantTitle
+  number
   badge
   description
   carCutoutImage
+  imageAlt
   specs {
     __typename
     label
     value
     unit
-    detail
   }
 }
     `;
@@ -1221,11 +1686,33 @@ export const DriversPartsFragmentDoc = gql`
   nationality
   role
   image
+  imageAlt
   bio
   stats {
     __typename
     label
     value
+  }
+}
+    `;
+export const PartnershipsPartsFragmentDoc = gql`
+    fragment PartnershipsParts on Partnerships {
+  __typename
+  headline
+  introduction
+  email
+  partners {
+    __typename
+    name
+    category
+    logo
+    website
+  }
+  opportunities {
+    __typename
+    title
+    description
+    benefits
   }
 }
     `;
@@ -1391,6 +1878,120 @@ export const HeroConnectionDocument = gql`
   }
 }
     ${HeroPartsFragmentDoc}`;
+export const RacingProgrammeDocument = gql`
+    query racingProgramme($relativePath: String!) {
+  racingProgramme(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...RacingProgrammeParts
+  }
+}
+    ${RacingProgrammePartsFragmentDoc}`;
+export const RacingProgrammeConnectionDocument = gql`
+    query racingProgrammeConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: RacingProgrammeFilter) {
+  racingProgrammeConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...RacingProgrammeParts
+      }
+    }
+  }
+}
+    ${RacingProgrammePartsFragmentDoc}`;
+export const RaceEventsDocument = gql`
+    query raceEvents($relativePath: String!) {
+  raceEvents(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...RaceEventsParts
+  }
+}
+    ${RaceEventsPartsFragmentDoc}`;
+export const RaceEventsConnectionDocument = gql`
+    query raceEventsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: RaceEventsFilter) {
+  raceEventsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...RaceEventsParts
+      }
+    }
+  }
+}
+    ${RaceEventsPartsFragmentDoc}`;
 export const CarDocument = gql`
     query car($relativePath: String!) {
   car(relativePath: $relativePath) {
@@ -1505,6 +2106,63 @@ export const DriversConnectionDocument = gql`
   }
 }
     ${DriversPartsFragmentDoc}`;
+export const PartnershipsDocument = gql`
+    query partnerships($relativePath: String!) {
+  partnerships(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PartnershipsParts
+  }
+}
+    ${PartnershipsPartsFragmentDoc}`;
+export const PartnershipsConnectionDocument = gql`
+    query partnershipsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PartnershipsFilter) {
+  partnershipsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PartnershipsParts
+      }
+    }
+  }
+}
+    ${PartnershipsPartsFragmentDoc}`;
 export const NewsDocument = gql`
     query news($relativePath: String!) {
   news(relativePath: $relativePath) {
@@ -1691,6 +2349,18 @@ export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) 
     heroConnection(variables?: HeroConnectionQueryVariables, options?: C): Promise<{data: HeroConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HeroConnectionQueryVariables, query: string}> {
         return requester<{data: HeroConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HeroConnectionQueryVariables, query: string}, HeroConnectionQueryVariables>(HeroConnectionDocument, variables, options);
       },
+    racingProgramme(variables: RacingProgrammeQueryVariables, options?: C): Promise<{data: RacingProgrammeQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RacingProgrammeQueryVariables, query: string}> {
+        return requester<{data: RacingProgrammeQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RacingProgrammeQueryVariables, query: string}, RacingProgrammeQueryVariables>(RacingProgrammeDocument, variables, options);
+      },
+    racingProgrammeConnection(variables?: RacingProgrammeConnectionQueryVariables, options?: C): Promise<{data: RacingProgrammeConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RacingProgrammeConnectionQueryVariables, query: string}> {
+        return requester<{data: RacingProgrammeConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RacingProgrammeConnectionQueryVariables, query: string}, RacingProgrammeConnectionQueryVariables>(RacingProgrammeConnectionDocument, variables, options);
+      },
+    raceEvents(variables: RaceEventsQueryVariables, options?: C): Promise<{data: RaceEventsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RaceEventsQueryVariables, query: string}> {
+        return requester<{data: RaceEventsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RaceEventsQueryVariables, query: string}, RaceEventsQueryVariables>(RaceEventsDocument, variables, options);
+      },
+    raceEventsConnection(variables?: RaceEventsConnectionQueryVariables, options?: C): Promise<{data: RaceEventsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RaceEventsConnectionQueryVariables, query: string}> {
+        return requester<{data: RaceEventsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: RaceEventsConnectionQueryVariables, query: string}, RaceEventsConnectionQueryVariables>(RaceEventsConnectionDocument, variables, options);
+      },
     car(variables: CarQueryVariables, options?: C): Promise<{data: CarQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: CarQueryVariables, query: string}> {
         return requester<{data: CarQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: CarQueryVariables, query: string}, CarQueryVariables>(CarDocument, variables, options);
       },
@@ -1702,6 +2372,12 @@ export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) 
       },
     driversConnection(variables?: DriversConnectionQueryVariables, options?: C): Promise<{data: DriversConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: DriversConnectionQueryVariables, query: string}> {
         return requester<{data: DriversConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: DriversConnectionQueryVariables, query: string}, DriversConnectionQueryVariables>(DriversConnectionDocument, variables, options);
+      },
+    partnerships(variables: PartnershipsQueryVariables, options?: C): Promise<{data: PartnershipsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PartnershipsQueryVariables, query: string}> {
+        return requester<{data: PartnershipsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PartnershipsQueryVariables, query: string}, PartnershipsQueryVariables>(PartnershipsDocument, variables, options);
+      },
+    partnershipsConnection(variables?: PartnershipsConnectionQueryVariables, options?: C): Promise<{data: PartnershipsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PartnershipsConnectionQueryVariables, query: string}> {
+        return requester<{data: PartnershipsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PartnershipsConnectionQueryVariables, query: string}, PartnershipsConnectionQueryVariables>(PartnershipsConnectionDocument, variables, options);
       },
     news(variables: NewsQueryVariables, options?: C): Promise<{data: NewsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: NewsQueryVariables, query: string}> {
         return requester<{data: NewsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: NewsQueryVariables, query: string}, NewsQueryVariables>(NewsDocument, variables, options);
@@ -1768,7 +2444,7 @@ export const ExperimentalGetTinaClient = () =>
   getSdk(
     generateRequester(
       createClient({
-        url: "https://content.tinajs.io/4.0/content/cc01855d-c4b0-4c14-9b75-360527291439/github/main",
+        url: "http://localhost:4001/graphql",
         queries,
       })
     )

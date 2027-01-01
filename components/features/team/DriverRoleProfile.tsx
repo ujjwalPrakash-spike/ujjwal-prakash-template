@@ -11,9 +11,10 @@ import { TOKENS } from "@/lib/tokens";
 interface DriverRoleProfileProps {
   driver: DriverData;
   index: number;
+  demoMode: boolean;
 }
 
-export function DriverRoleProfile({ driver, index }: DriverRoleProfileProps) {
+export function DriverRoleProfile({ driver, index, demoMode }: DriverRoleProfileProps) {
   const rowRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const mirrored = index % 2 === 1;
@@ -58,13 +59,13 @@ export function DriverRoleProfile({ driver, index }: DriverRoleProfileProps) {
               alt={driver.imageAlt ?? ""}
               aspectRatio="4:5"
               tone="light"
-              silent
               border={false}
               sizes="(max-width: 1024px) 100vw, 560px"
               className="w-full h-full !border-0 !shadow-none"
             />
           </motion.div>
         </motion.div>
+        {demoMode && driver.image && <p className="mt-2 font-mono text-xs text-neutral-500">Reference photography · illustrative profile</p>}
       </div>
 
       <motion.div
@@ -81,9 +82,9 @@ export function DriverRoleProfile({ driver, index }: DriverRoleProfileProps) {
         <span
           className="font-mono font-medium text-neutral-950 tracking-[-0.06em] leading-[0.85] tabular-nums block select-none"
           style={{ fontSize: "clamp(5rem, 11vw, 11rem)" }}
-          aria-hidden="true"
+          aria-label={`Car number ${driver.number}`}
         >
-          {driver.number}
+          #{driver.number}
         </span>
         <p className="font-sans text-[13px] uppercase tracking-[0.12em] text-neutral-950/55 mt-4 mb-2">
           {driver.department}

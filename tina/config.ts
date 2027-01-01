@@ -1,5 +1,7 @@
+// Tina CMS configuration and Git-backed content collections.
 import { defineConfig } from "tinacms";
 import dotenv from "dotenv";
+import { racingCollections } from "./collections/racing";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -12,12 +14,8 @@ const branch =
 
 export default defineConfig({
   branch,
-  clientId:
-    process.env.NEXT_PUBLIC_TINA_CLIENT_ID ||
-    "cc01855d-c4b0-4c14-9b75-360527291439",
-  token:
-    process.env.TINA_TOKEN ||
-    "c7baa131f9b0d90b0fbf7688cb332fda052f9b91",
+  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
+  token: process.env.TINA_TOKEN,
   build: {
     outputFolder: "admin",
     publicFolder: "public",
@@ -136,121 +134,7 @@ export default defineConfig({
         ],
       },
 
-      // 3. TEAM CAR SECTION
-      {
-        name: "car",
-        label: "Team Car Showcase",
-        path: "content/car",
-        format: "json",
-        ui: {
-          allowedActions: {
-            create: false,
-            delete: false,
-          },
-        },
-        fields: [
-          {
-            type: "string",
-            name: "giantTitle",
-            label: "Giant Backdrop Title (e.g. AMG GT3)",
-          },
-          {
-            type: "string",
-            name: "modelName",
-            label: "Car Model Name",
-          },
-          {
-            type: "string",
-            name: "badge",
-            label: "Specification Badge",
-          },
-          {
-            type: "string",
-            name: "description",
-            label: "Car Technical Description",
-            ui: {
-              component: "textarea",
-            },
-          },
-          {
-            type: "image",
-            name: "carCutoutImage",
-            label: "Car Cutout PNG (Transparent Background)",
-          },
-          {
-            type: "object",
-            name: "specs",
-            label: "Telemetry & Performance Specs",
-            list: true,
-            ui: {
-              itemProps: (item) => ({
-                label: `${item?.label || "Spec"}: ${item?.value || ""} ${item?.unit || ""}`,
-              }),
-            },
-            fields: [
-              { type: "string", name: "label", label: "Spec Label" },
-              { type: "number", name: "value", label: "Numeric Value" },
-              { type: "string", name: "unit", label: "Unit (e.g. HP, NM, KM/H, KG)" },
-              { type: "string", name: "detail", label: "Detail Description" },
-            ],
-          },
-        ],
-      },
-
-      // 4. FACTORY DRIVERS
-      {
-        name: "drivers",
-        label: "Factory Drivers",
-        path: "content/drivers",
-        format: "json",
-        fields: [
-          {
-            type: "string",
-            name: "name",
-            label: "Driver Name",
-            isTitle: true,
-            required: true,
-          },
-          {
-            type: "string",
-            name: "number",
-            label: "Car / Racing Number (e.g. 57)",
-          },
-          {
-            type: "string",
-            name: "nationality",
-            label: "Nationality",
-          },
-          {
-            type: "string",
-            name: "role",
-            label: "Driver Role / Category",
-          },
-          {
-            type: "image",
-            name: "image",
-            label: "Driver Portrait",
-          },
-          {
-            type: "string",
-            name: "bio",
-            label: "Driver Biography",
-            ui: {
-              component: "textarea",
-            },
-          },
-          {
-            type: "object",
-            name: "stats",
-            label: "Career Statistics",
-            list: true,
-            fields: [
-              { type: "string", name: "label", label: "Stat Label" },
-              { type: "string", name: "value", label: "Stat Value" },
-            ],
-          },
-        ],
-      },
+      ...racingCollections,
 
       // 5. NEWS DISPATCHES
       {

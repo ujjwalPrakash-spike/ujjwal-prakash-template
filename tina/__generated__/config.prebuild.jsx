@@ -1,13 +1,156 @@
 // tina/config.ts
 import { defineConfig } from "tinacms";
 import dotenv from "dotenv";
+
+// tina/collections/racing.ts
+var singleton = { allowedActions: { create: false, delete: false } };
+var racingCollections = [
+  {
+    name: "racingProgramme",
+    label: "Racing programme",
+    path: "content/racing-programme",
+    format: "json",
+    ui: singleton,
+    fields: [
+      { type: "string", name: "name", label: "Team name", required: true },
+      { type: "string", name: "description", label: "Programme introduction", required: true, ui: { component: "textarea" } },
+      { type: "boolean", name: "demoMode", label: "Show example-content disclosure", description: "Turn off only once the example entries, results, photos and partnership offers have been replaced." }
+    ]
+  },
+  {
+    name: "raceEvents",
+    label: "Calendar & race results",
+    path: "content/race-events",
+    format: "json",
+    fields: [
+      { type: "string", name: "name", label: "Event name", isTitle: true, required: true },
+      { type: "string", name: "series", label: "Championship", required: true },
+      { type: "string", name: "round", label: "Round", required: true },
+      { type: "string", name: "venue", label: "Circuit", required: true },
+      { type: "string", name: "location", label: "Location", required: true },
+      { type: "datetime", name: "start", label: "Race start (date and time)", required: true, ui: { dateFormat: "YYYY-MM-DD", timeFormat: "HH:mm" } },
+      { type: "datetime", name: "end", label: "Race end (date and time)", required: true, ui: { dateFormat: "YYYY-MM-DD", timeFormat: "HH:mm" } },
+      { type: "string", name: "status", label: "Event status", required: true, options: [{ label: "Scheduled", value: "scheduled" }, { label: "Completed", value: "completed" }, { label: "Cancelled", value: "cancelled" }] },
+      { type: "image", name: "image", label: "Event photograph" },
+      { type: "string", name: "imageAlt", label: "Photo description" },
+      { type: "string", name: "detailsUrl", label: "Official event or timing link" },
+      {
+        type: "object",
+        name: "results",
+        label: "Car results",
+        list: true,
+        ui: { itemProps: (item) => ({ label: item?.carNumber ? `Car #${item.carNumber}` : "New result" }) },
+        fields: [
+          { type: "string", name: "carNumber", label: "Car number", required: true },
+          { type: "string", name: "drivers", label: "Drivers (names)", required: true },
+          { type: "string", name: "finishStatus", label: "Finish status", required: true, options: [{ label: "Finished", value: "finished" }, { label: "DNF", value: "dnf" }, { label: "DNS", value: "dns" }, { label: "DSQ", value: "dsq" }] },
+          { type: "number", name: "overallPosition", label: "Overall finishing position" },
+          { type: "number", name: "classPosition", label: "Class finishing position" },
+          { type: "number", name: "points", label: "Championship points" }
+        ]
+      }
+    ]
+  },
+  {
+    name: "car",
+    label: "Race cars",
+    path: "content/car",
+    format: "json",
+    fields: [
+      { type: "string", name: "modelName", label: "Car model", isTitle: true, required: true },
+      { type: "string", name: "giantTitle", label: "Display name", required: true },
+      { type: "string", name: "number", label: "Car number", required: true },
+      { type: "string", name: "badge", label: "Class / discipline" },
+      { type: "string", name: "description", label: "Car description", required: true, ui: { component: "textarea" } },
+      { type: "image", name: "carCutoutImage", label: "Car photo or cutout" },
+      { type: "string", name: "imageAlt", label: "Photo description" },
+      {
+        type: "object",
+        name: "specs",
+        label: "Specifications",
+        list: true,
+        ui: { itemProps: (item) => ({ label: item?.label || "Specification" }) },
+        fields: [
+          { type: "string", name: "label", label: "Label", required: true },
+          { type: "string", name: "value", label: "Value", required: true },
+          { type: "string", name: "unit", label: "Unit (optional)" }
+        ]
+      }
+    ]
+  },
+  {
+    name: "drivers",
+    label: "Driver line-up",
+    path: "content/drivers",
+    format: "json",
+    fields: [
+      { type: "string", name: "name", label: "Driver name", isTitle: true, required: true },
+      { type: "string", name: "number", label: "Car number", required: true },
+      { type: "string", name: "nationality", label: "Nationality" },
+      { type: "string", name: "role", label: "Driver role" },
+      { type: "image", name: "image", label: "Driver portrait" },
+      { type: "string", name: "imageAlt", label: "Photo description" },
+      { type: "string", name: "bio", label: "Driver biography", ui: { component: "textarea" } },
+      {
+        type: "object",
+        name: "stats",
+        label: "Profile highlights",
+        list: true,
+        ui: { itemProps: (item) => ({ label: item?.label || "Highlight" }) },
+        fields: [
+          { type: "string", name: "label", label: "Label", required: true },
+          { type: "string", name: "value", label: "Value", required: true }
+        ]
+      }
+    ]
+  },
+  {
+    name: "partnerships",
+    label: "Partnerships & sponsors",
+    path: "content/partnerships",
+    format: "json",
+    ui: singleton,
+    fields: [
+      { type: "string", name: "headline", label: "Headline", required: true },
+      { type: "string", name: "introduction", label: "Introduction", required: true, ui: { component: "textarea" } },
+      { type: "string", name: "email", label: "Partnership enquiry email" },
+      {
+        type: "object",
+        name: "partners",
+        label: "Current partners",
+        list: true,
+        ui: { itemProps: (item) => ({ label: item?.name || "Partner" }) },
+        fields: [
+          { type: "string", name: "name", label: "Partner name", required: true },
+          { type: "string", name: "category", label: "Partner category", required: true },
+          { type: "image", name: "logo", label: "Approved partner logo" },
+          { type: "string", name: "website", label: "Partner website" }
+        ]
+      },
+      {
+        type: "object",
+        name: "opportunities",
+        label: "Available partnership opportunities",
+        list: true,
+        ui: { itemProps: (item) => ({ label: item?.title || "Opportunity" }) },
+        fields: [
+          { type: "string", name: "title", label: "Title", required: true },
+          { type: "string", name: "description", label: "Description", required: true, ui: { component: "textarea" } },
+          { type: "string", name: "benefits", label: "Potential benefits", list: true }
+        ]
+      }
+    ]
+  }
+];
+
+// tina/config.ts
 dotenv.config({ path: ".env.local" });
 dotenv.config();
 var branch = process.env.NEXT_PUBLIC_TINA_BRANCH || process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || process.env.HEAD || "main";
 var config_default = defineConfig({
   branch,
-  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID || "cc01855d-c4b0-4c14-9b75-360527291439",
-  token: process.env.TINA_TOKEN || "c7baa131f9b0d90b0fbf7688cb332fda052f9b91",
+  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
+  token: process.env.TINA_TOKEN,
   build: {
     outputFolder: "admin",
     publicFolder: "public"
@@ -124,120 +267,7 @@ var config_default = defineConfig({
           }
         ]
       },
-      // 3. TEAM CAR SECTION
-      {
-        name: "car",
-        label: "Team Car Showcase",
-        path: "content/car",
-        format: "json",
-        ui: {
-          allowedActions: {
-            create: false,
-            delete: false
-          }
-        },
-        fields: [
-          {
-            type: "string",
-            name: "giantTitle",
-            label: "Giant Backdrop Title (e.g. AMG GT3)"
-          },
-          {
-            type: "string",
-            name: "modelName",
-            label: "Car Model Name"
-          },
-          {
-            type: "string",
-            name: "badge",
-            label: "Specification Badge"
-          },
-          {
-            type: "string",
-            name: "description",
-            label: "Car Technical Description",
-            ui: {
-              component: "textarea"
-            }
-          },
-          {
-            type: "image",
-            name: "carCutoutImage",
-            label: "Car Cutout PNG (Transparent Background)"
-          },
-          {
-            type: "object",
-            name: "specs",
-            label: "Telemetry & Performance Specs",
-            list: true,
-            ui: {
-              itemProps: (item) => ({
-                label: `${item?.label || "Spec"}: ${item?.value || ""} ${item?.unit || ""}`
-              })
-            },
-            fields: [
-              { type: "string", name: "label", label: "Spec Label" },
-              { type: "number", name: "value", label: "Numeric Value" },
-              { type: "string", name: "unit", label: "Unit (e.g. HP, NM, KM/H, KG)" },
-              { type: "string", name: "detail", label: "Detail Description" }
-            ]
-          }
-        ]
-      },
-      // 4. FACTORY DRIVERS
-      {
-        name: "drivers",
-        label: "Factory Drivers",
-        path: "content/drivers",
-        format: "json",
-        fields: [
-          {
-            type: "string",
-            name: "name",
-            label: "Driver Name",
-            isTitle: true,
-            required: true
-          },
-          {
-            type: "string",
-            name: "number",
-            label: "Car / Racing Number (e.g. 57)"
-          },
-          {
-            type: "string",
-            name: "nationality",
-            label: "Nationality"
-          },
-          {
-            type: "string",
-            name: "role",
-            label: "Driver Role / Category"
-          },
-          {
-            type: "image",
-            name: "image",
-            label: "Driver Portrait"
-          },
-          {
-            type: "string",
-            name: "bio",
-            label: "Driver Biography",
-            ui: {
-              component: "textarea"
-            }
-          },
-          {
-            type: "object",
-            name: "stats",
-            label: "Career Statistics",
-            list: true,
-            fields: [
-              { type: "string", name: "label", label: "Stat Label" },
-              { type: "string", name: "value", label: "Stat Value" }
-            ]
-          }
-        ]
-      },
+      ...racingCollections,
       // 5. NEWS DISPATCHES
       {
         name: "news",

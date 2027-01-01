@@ -1,0 +1,14 @@
+{
+  "name": "Demo driver 01",
+  "number": "27",
+  "nationality": "",
+  "role": "Endurance driver",
+  "image": "/media/curated/track/driver.webp",
+  "imageAlt": "Illustrative stock photograph of a helmeted driver, not the person in this profile",
+  "bio": "An example profile demonstrating where the team's driver biography, race experience and responsibilities can be published.",
+  "stats": [
+    { "label": "Programme", "value": "GT Endurance" },
+    { "label": "Car number", "value": "27" },
+    { "label": "Focus", "value": "Racecraft and consistency" }
+  ]
+}

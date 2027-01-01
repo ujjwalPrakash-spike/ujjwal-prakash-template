@@ -5,14 +5,14 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { TOKENS } from "@/lib/tokens";
-import { CREATIVE_ATELIER, DRIVERS_DATA, PRINCIPALS, RACE_ENGINEERS } from "@/lib/team/members";
+import { CREATIVE_ATELIER, RACE_ENGINEERS } from "@/lib/team/members";
 
-export function TeamHero() {
+export function TeamHero({ driverCount, carCount, demoMode }: { driverCount: number; carCount: number; demoMode: boolean }) {
   const shouldReduceMotion = useReducedMotion();
 
   const stats = [
-    { value: DRIVERS_DATA.length, label: "Driving roles" },
-    { value: PRINCIPALS.length, label: "Team direction" },
+    { value: driverCount, label: "Race drivers" },
+    { value: carCount, label: "Race cars" },
     { value: RACE_ENGINEERS.length, label: "Engineering roles" },
     { value: CREATIVE_ATELIER.length, label: "Creative roles" },
   ];
@@ -74,7 +74,7 @@ export function TeamHero() {
           transition={{ duration: 0.8, delay: 0.22, ease: TOKENS.ease }}
           className="text-white/75 text-[17px] sm:text-[19px] leading-[1.6] max-w-[56ch] mb-12"
         >
-          Motorsport is a collective discipline. Explore the roles, perspectives and expertise that shape the Apex Works concept, from the cockpit to the creative studio.
+          Meet the race entries, drivers and disciplines behind the programme. {demoMode && "Example roster and reference photography; not a real team line-up."}
         </motion.p>
 
         <div className="w-full">

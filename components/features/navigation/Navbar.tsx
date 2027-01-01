@@ -26,7 +26,7 @@ export function Navbar() {
       <header className="site-chrome" data-tone={tone}>
         <div className="site-chrome-rail">
           <LogoBadge className="shrink-0" />
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center justify-center gap-[clamp(1rem,2vw,2.5rem)]">
+          <nav aria-label="Primary navigation" className="hidden xl:flex items-center justify-center gap-[clamp(0.65rem,1.4vw,1.6rem)]">
             {MAIN_NAV_LINKS.map((item) => {
               const active = isActiveNavLink(pathname, item.href);
               return (
@@ -34,10 +34,10 @@ export function Navbar() {
               );
             })}
           </nav>
-          <Link href={CONTACT_NAV_LINK.href} aria-current={isActiveNavLink(pathname, CONTACT_NAV_LINK.href) ? "page" : undefined} className="site-chrome-contact hidden lg:inline-flex">
+          <Link href={CONTACT_NAV_LINK.href} aria-current={isActiveNavLink(pathname, CONTACT_NAV_LINK.href) ? "page" : undefined} className="site-chrome-contact hidden xl:inline-flex">
             Contact <IconArrowUpRight size={17} stroke={1.75} />
           </Link>
-          <button type="button" aria-controls="site-index" aria-expanded={open} onClick={showIndex} className="lg:hidden flex items-center gap-3 min-h-11 pl-4 cursor-pointer font-mono text-xs uppercase tracking-wider">
+          <button type="button" aria-controls="site-index" aria-expanded={open} onClick={showIndex} className="xl:hidden flex items-center gap-3 min-h-11 pl-4 cursor-pointer font-mono text-xs uppercase tracking-wider">
             Index <IconMenu2 size={22} stroke={1.5} />
           </button>
         </div>

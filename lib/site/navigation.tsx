@@ -7,6 +7,8 @@ export interface NavItem {
 export const MAIN_NAV_LINKS: NavItem[] = [
   { title: "About", href: "/about" },
   { title: "Team", href: "/team" },
+  { title: "Racing", href: "/racing" },
+  { title: "Partners", href: "/partnerships" },
   { title: "Gallery", href: "/gallery" },
   { title: "Journal", href: "/news" },
   { title: "Collection", href: "/merch" },

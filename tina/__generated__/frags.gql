@@ -20,19 +20,51 @@ fragment HeroParts on Hero {
   primaryCtaHref
 }
 
+fragment RacingProgrammeParts on RacingProgramme {
+  __typename
+  name
+  description
+  demoMode
+}
+
+fragment RaceEventsParts on RaceEvents {
+  __typename
+  name
+  series
+  round
+  venue
+  location
+  start
+  end
+  status
+  image
+  imageAlt
+  detailsUrl
+  results {
+    __typename
+    carNumber
+    drivers
+    finishStatus
+    overallPosition
+    classPosition
+    points
+  }
+}
+
 fragment CarParts on Car {
   __typename
-  giantTitle
   modelName
+  giantTitle
+  number
   badge
   description
   carCutoutImage
+  imageAlt
   specs {
     __typename
     label
     value
     unit
-    detail
   }
 }
 
@@ -43,11 +75,32 @@ fragment DriversParts on Drivers {
   nationality
   role
   image
+  imageAlt
   bio
   stats {
     __typename
     label
     value
+  }
+}
+
+fragment PartnershipsParts on Partnerships {
+  __typename
+  headline
+  introduction
+  email
+  partners {
+    __typename
+    name
+    category
+    logo
+    website
+  }
+  opportunities {
+    __typename
+    title
+    description
+    benefits
   }
 }
 

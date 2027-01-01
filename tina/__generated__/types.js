@@ -29,20 +29,54 @@ export const HeroPartsFragmentDoc = gql`
   primaryCtaHref
 }
     `;
+export const RacingProgrammePartsFragmentDoc = gql`
+    fragment RacingProgrammeParts on RacingProgramme {
+  __typename
+  name
+  description
+  demoMode
+}
+    `;
+export const RaceEventsPartsFragmentDoc = gql`
+    fragment RaceEventsParts on RaceEvents {
+  __typename
+  name
+  series
+  round
+  venue
+  location
+  start
+  end
+  status
+  image
+  imageAlt
+  detailsUrl
+  results {
+    __typename
+    carNumber
+    drivers
+    finishStatus
+    overallPosition
+    classPosition
+    points
+  }
+}
+    `;
 export const CarPartsFragmentDoc = gql`
     fragment CarParts on Car {
   __typename
-  giantTitle
   modelName
+  giantTitle
+  number
   badge
   description
   carCutoutImage
+  imageAlt
   specs {
     __typename
     label
     value
     unit
-    detail
   }
 }
     `;
@@ -54,11 +88,33 @@ export const DriversPartsFragmentDoc = gql`
   nationality
   role
   image
+  imageAlt
   bio
   stats {
     __typename
     label
     value
+  }
+}
+    `;
+export const PartnershipsPartsFragmentDoc = gql`
+    fragment PartnershipsParts on Partnerships {
+  __typename
+  headline
+  introduction
+  email
+  partners {
+    __typename
+    name
+    category
+    logo
+    website
+  }
+  opportunities {
+    __typename
+    title
+    description
+    benefits
   }
 }
     `;
@@ -224,6 +280,120 @@ export const HeroConnectionDocument = gql`
   }
 }
     ${HeroPartsFragmentDoc}`;
+export const RacingProgrammeDocument = gql`
+    query racingProgramme($relativePath: String!) {
+  racingProgramme(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...RacingProgrammeParts
+  }
+}
+    ${RacingProgrammePartsFragmentDoc}`;
+export const RacingProgrammeConnectionDocument = gql`
+    query racingProgrammeConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: RacingProgrammeFilter) {
+  racingProgrammeConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...RacingProgrammeParts
+      }
+    }
+  }
+}
+    ${RacingProgrammePartsFragmentDoc}`;
+export const RaceEventsDocument = gql`
+    query raceEvents($relativePath: String!) {
+  raceEvents(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...RaceEventsParts
+  }
+}
+    ${RaceEventsPartsFragmentDoc}`;
+export const RaceEventsConnectionDocument = gql`
+    query raceEventsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: RaceEventsFilter) {
+  raceEventsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...RaceEventsParts
+      }
+    }
+  }
+}
+    ${RaceEventsPartsFragmentDoc}`;
 export const CarDocument = gql`
     query car($relativePath: String!) {
   car(relativePath: $relativePath) {
@@ -338,6 +508,63 @@ export const DriversConnectionDocument = gql`
   }
 }
     ${DriversPartsFragmentDoc}`;
+export const PartnershipsDocument = gql`
+    query partnerships($relativePath: String!) {
+  partnerships(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PartnershipsParts
+  }
+}
+    ${PartnershipsPartsFragmentDoc}`;
+export const PartnershipsConnectionDocument = gql`
+    query partnershipsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PartnershipsFilter) {
+  partnershipsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PartnershipsParts
+      }
+    }
+  }
+}
+    ${PartnershipsPartsFragmentDoc}`;
 export const NewsDocument = gql`
     query news($relativePath: String!) {
   news(relativePath: $relativePath) {
@@ -523,6 +750,18 @@ export function getSdk(requester) {
     heroConnection(variables, options) {
       return requester(HeroConnectionDocument, variables, options);
     },
+    racingProgramme(variables, options) {
+      return requester(RacingProgrammeDocument, variables, options);
+    },
+    racingProgrammeConnection(variables, options) {
+      return requester(RacingProgrammeConnectionDocument, variables, options);
+    },
+    raceEvents(variables, options) {
+      return requester(RaceEventsDocument, variables, options);
+    },
+    raceEventsConnection(variables, options) {
+      return requester(RaceEventsConnectionDocument, variables, options);
+    },
     car(variables, options) {
       return requester(CarDocument, variables, options);
     },
@@ -534,6 +773,12 @@ export function getSdk(requester) {
     },
     driversConnection(variables, options) {
       return requester(DriversConnectionDocument, variables, options);
+    },
+    partnerships(variables, options) {
+      return requester(PartnershipsDocument, variables, options);
+    },
+    partnershipsConnection(variables, options) {
+      return requester(PartnershipsConnectionDocument, variables, options);
     },
     news(variables, options) {
       return requester(NewsDocument, variables, options);
@@ -575,7 +820,7 @@ const generateRequester = (client) => {
 export const ExperimentalGetTinaClient = () => getSdk(
   generateRequester(
     createClient({
-      url: "https://content.tinajs.io/4.0/content/cc01855d-c4b0-4c14-9b75-360527291439/github/main",
+      url: "http://localhost:4001/graphql",
       queries
     })
   )
