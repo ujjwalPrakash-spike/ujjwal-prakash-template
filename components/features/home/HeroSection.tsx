@@ -26,9 +26,9 @@ export function HeroSection({ scenes }: { scenes: readonly HeroScene[] }) {
           </AnimatePresence>
           <div className="absolute inset-0 bg-linear-to-r from-black/45 via-transparent to-transparent pointer-events-none hidden lg:block" />
           <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
-          <span className="absolute bottom-4 right-4 bg-black/70 px-3 py-2 font-mono text-[10px] uppercase tracking-wider">{scene.video && !reduceMotion ? "Film study" : "Photographic study"}</span>
+          <span className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-black/70 px-3 py-2 font-mono text-[10px] uppercase tracking-wider">{scene.video && !reduceMotion ? "Film study" : "Photographic study"}</span>
         </div>
-        <div className="relative lg:flex-1 lg:flex lg:items-center -mt-10 sm:-mt-16 lg:mt-0 pb-8 lg:pb-4">
+        <div className="relative mt-6 sm:mt-8 lg:mt-0 lg:flex-1 lg:flex lg:items-center pb-8 lg:pb-4">
           <HeroContent />
         </div>
         <div className="relative flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4">

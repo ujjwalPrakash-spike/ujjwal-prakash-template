@@ -2,7 +2,7 @@
 // Scroll-driven presentation of the demonstration GT3 livery.
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const CONCEPT_CAR = {
   src: "/images/racing/gt3-concept.webp",
@@ -16,18 +16,26 @@ export function GridCarShowcase() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sceneRef,
-    offset: ["start end", "center center"],
+    offset: ["start end", "end start"],
   });
-  const x = useTransform(scrollYProgress, [0, 0.9, 1], ["9%", "0%", "0%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.4, 1], [0.55, 1, 1]);
+  // Keep the image centered and let depth, rather than a slide-in, convey motion.
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 28,
+    mass: 0.65,
+    restDelta: 0.001,
+  });
+  const y = useTransform(smoothProgress, [0, 1], ["3.5%", "-3.5%"]);
+  const lightY = useTransform(smoothProgress, [0, 1], ["-5%", "5%"]);
 
   return (
     <figure
       ref={sceneRef}
       className="relative isolate -mx-3 overflow-hidden pb-4 pt-5 sm:mx-0 md:pt-8"
     >
-      <div
+      <motion.div
         aria-hidden="true"
+        style={reduceMotion ? undefined : { y: lightY }}
         className="pointer-events-none absolute inset-x-[8%] top-[5%] bottom-[8%] -z-10 bg-[radial-gradient(ellipse_at_50%_60%,rgba(255,255,255,0.09),transparent_68%)]"
       />
       <div
@@ -35,7 +43,7 @@ export function GridCarShowcase() {
         className="pointer-events-none absolute bottom-[13%] left-[12%] right-[12%] -z-10 h-[8%] rounded-[50%] bg-black/70 blur-xl"
       />
       <motion.div
-        style={reduceMotion ? undefined : { x, opacity }}
+        style={reduceMotion ? undefined : { y }}
         className="mx-auto w-full max-w-[1320px]"
       >
         <Image
@@ -49,7 +57,7 @@ export function GridCarShowcase() {
           draggable={false}
         />
       </motion.div>
-      <figcaption className="mt-3 px-3 text-right font-mono text-[10px] tracking-wide text-white/45 sm:px-0 sm:text-xs">
+      <figcaption className="mt-5 px-3 text-right font-mono text-[10px] tracking-wide text-white/45 sm:px-0 sm:text-xs">
         Mercedes-AMG GT3 · Concept livery
       </figcaption>
     </figure>
